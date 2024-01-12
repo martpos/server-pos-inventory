@@ -23,6 +23,9 @@ export class MongoRepository implements ProductRepository {
     create_by: string
   ): Promise<any> {
     const products = await ProductModel.paginate({ folder_id: folder_uuid });
+    if (products.docs.length === 0) {
+      return products;
+    }
     if (products.docs[0]?.create_by !== create_by) return Unauthorized;
     return products;
   }
