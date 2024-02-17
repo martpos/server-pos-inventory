@@ -15,6 +15,8 @@ const {
   createProduct,
   updateProduct,
   deleteProduct,
+  deleteFolderProduct,
+  deleteInventoryProduct,
 } = new Controllers(folderUseCase);
 
 ProductRoute.post("/search/allProducts", searchAllProducts);
@@ -24,3 +26,5 @@ ProductRoute.post("/search/aProduct", searchAProduct);
 ProductRoute.post("/", createProduct);
 ProductRoute.put("/", updateProduct);
 ProductRoute.delete("/:product_uuid", deleteProduct);
+ProductRoute.post("/deleteFolderProduct", deleteFolderProduct);
+ProductRoute.post("/deleteInventoryProduct", deleteInventoryProduct);
