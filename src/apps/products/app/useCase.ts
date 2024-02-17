@@ -39,4 +39,17 @@ export class ProductUseCase {
   public useDeleteProduct = async (product_uuid: string) => {
     return await this.Products.deleteProduct(product_uuid);
   };
+  public useDeleteFolderProduct = async (
+    folder_uuid: string,
+    create_by: string
+  ) => {
+    return await this.Products.deleteFolderProduct(folder_uuid, create_by);
+  };
+
+  public useDeleteInventoryProduct = async (
+    inventory_id: string,
+    create_by: string
+  ) => {
+    return await this.Products.deleteInventoryProduct(inventory_id, create_by);
+  };
 }
