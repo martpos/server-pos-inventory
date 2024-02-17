@@ -14,4 +14,6 @@ export interface ProductRepository {
   createProduct(productData: Product): Promise<any>;
   updateProduct(productData: Product, product_uuid: string): Promise<any>;
   deleteProduct(product_uuid: string): Promise<any>;
+  deleteFolderProduct(folder_uuid: string, create_by: string): Promise<any>;
+  deleteInventoryProduct(inventory_id: string, create_by: string): Promise<any>;
 }
