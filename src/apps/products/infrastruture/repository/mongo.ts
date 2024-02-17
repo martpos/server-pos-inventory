@@ -7,6 +7,26 @@ const Unauthorized = {
 };
 
 export class MongoRepository implements ProductRepository {
+  async deleteFolderProduct(
+    folder_uuid: string,
+    create_by: string
+  ): Promise<any> {
+    const product = await ProductModel.findOne({ folder_id: folder_uuid });
+    const res = await ProductModel.deleteMany({ folder_id: folder_uuid });
+    if (product === null) return res;
+    if (product?.create_by !== create_by) return Unauthorized;
+    return res;
+  }
+  async deleteInventoryProduct(
+    inventory_id: string,
+    create_by: string
+  ): Promise<any> {
+    const product = await ProductModel.findOne({ inventory_id });
+    const res = await ProductModel.deleteMany({ inventory_id });
+    if (product === null) return res;
+    if (product?.create_by !== create_by) return Unauthorized;
+    return res;
+  }
   async searchAllProducts(create_by: string): Promise<any> {
     return await ProductModel.paginate({ create_by });
   }

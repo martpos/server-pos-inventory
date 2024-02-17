@@ -47,4 +47,18 @@ export class ProductControllers {
     const Product = await this.useCase.useDeleteProduct(params.product_uuid);
     return res.json(Product);
   };
+  public deleteFolderProduct = async ({ body }: Request, res: Response) => {
+    const data = await this.useCase.useDeleteFolderProduct(
+      body.folder_uuid,
+      body.create_by
+    );
+    return res.json(data);
+  };
+  public deleteInventoryProduct = async ({ body }: Request, res: Response) => {
+    const data = await this.useCase.useDeleteInventoryProduct(
+      body.inventory_id,
+      body.create_by
+    );
+    return res.json(data);
+  };
 }
