@@ -6,7 +6,7 @@ export class InventoryController {
   public findInventoryById = async (req: Request, res: Response) => {
     const { params } = req;
 
-    const Inventory : any = await this.useCase.useFindById(
+    const Inventory: any = await this.useCase.useFindById(
       params.id,
       params.create_by
     );
@@ -18,9 +18,9 @@ export class InventoryController {
 
     const Inventory = await this.useCase.useFindAll(body.create_by);
     return res.json({
-      status : 204,
-      message : "Complete search inventory.",
-      Inventory
+      status: 204,
+      message: "Complete search inventory.",
+      Inventory,
     });
   };
 
@@ -43,7 +43,7 @@ export class InventoryController {
   };
 
   public deleteInventory = async ({ params }: Request, res: Response) => {
-    const Inventory = await this.useCase.useDelete(params.uuid);
+    const Inventory = await this.useCase.useDelete(params.id);
     return res.json(Inventory);
   };
 }
