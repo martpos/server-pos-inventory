@@ -15,12 +15,14 @@ const {
   createFolder,
   updateFolder,
   deleteFolder,
+  deleteInventoryFolder,
 } = new Controllers(folderUseCase);
 
 FolderRoute.post("/search/allFolders", searchAllFolders);
 FolderRoute.post("/search/aFolder", SearchAFolder);
 FolderRoute.post("/search/forAnInventoryFolder", SearchForAnInventoryFolder);
 FolderRoute.post("/searchInventoryFolders", SearchInventoryFolders);
+FolderRoute.post("/deleteInventoryFolder", deleteInventoryFolder);
 FolderRoute.post("/", createFolder);
 FolderRoute.put("/", updateFolder);
 FolderRoute.delete("/:folder_uuid", deleteFolder);

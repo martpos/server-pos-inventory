@@ -45,4 +45,11 @@ export class FolderController {
     const Inventory = await this.useCase.useDelete(params.folder_uuid);
     return res.json(Inventory);
   };
+  public deleteInventoryFolder = async ({ body }: Request, res: Response) => {
+    const data = await this.useCase.useDeleteInventoryFolder(
+      body.inventory_id,
+      body.create_by
+    );
+    return res.json(data);
+  };
 }

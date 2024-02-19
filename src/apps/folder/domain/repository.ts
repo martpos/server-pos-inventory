@@ -15,4 +15,5 @@ export interface FolderRepository {
   createFolder(folderData: Folder): Promise<any>;
   updateFolder(folderData: Folder, folder_uuid: string): Promise<any>;
   deleteFolder(folder_uuid: string): Promise<any>;
+  deleteInventoryFolder(inventory_id: string, create_by: string): Promise<any>;
 }

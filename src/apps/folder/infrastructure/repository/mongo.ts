@@ -7,6 +7,16 @@ const Unauthorized = {
 };
 
 export class MongoRepository implements FolderRepository {
+  async deleteInventoryFolder(
+    inventory_id: string,
+    create_by: string
+  ): Promise<any> {
+    const product = await FolderModel.findOne({ inventory_id });
+    const res = await FolderModel.deleteMany({ inventory_id });
+    if (product === null) return res;
+    if (product?.create_by !== create_by) return Unauthorized;
+    return res;
+  }
   async searchAllFolders(create_by: string): Promise<any> {
     return await FolderModel.paginate({ create_by });
   }
