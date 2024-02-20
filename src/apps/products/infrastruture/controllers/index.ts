@@ -4,23 +4,31 @@ import { ProductUseCase } from "../../app/useCase";
 export class ProductControllers {
   constructor(private useCase: ProductUseCase) {}
   public searchAllProducts = async (req: Request, res: Response) => {
-    const { body } = req;
-    const Products = await this.useCase.useSearchAllProducts(body.create_by);
+    const { body, params } = req;
+    const Products = await this.useCase.useSearchAllProducts(body.create_by, {
+      page: Number(params.page),
+    });
     return res.json(Products);
   };
   public searchInventoryProducts = async (req: Request, res: Response) => {
-    const { body } = req;
+    const { body, params } = req;
     const Products = await this.useCase.useSearchInventoryProducts(
       body.create_by,
-      body.inventory_id
+      body.inventory_id,
+      {
+        page: Number(params.page),
+      }
     );
     return res.json(Products);
   };
   public searchFolderProducts = async (req: Request, res: Response) => {
-    const { body } = req;
+    const { body, params } = req;
     const Products = await this.useCase.useSearchFolderProducts(
       body.folder_uuid,
-      body.create_by
+      body.create_by,
+      {
+        page: Number(params.page),
+      }
     );
     return res.json(Products);
   };

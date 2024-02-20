@@ -19,9 +19,9 @@ const {
   deleteInventoryProduct,
 } = new Controllers(folderUseCase);
 
-ProductRoute.post("/search/allProducts", searchAllProducts);
-ProductRoute.post("/search/inventoryProducts", searchInventoryProducts);
-ProductRoute.post("/search/folderProducts", searchFolderProducts);
+ProductRoute.post("/search/allProducts/:page", searchAllProducts);
+ProductRoute.post("/search/inventoryProducts/:page", searchInventoryProducts);
+ProductRoute.post("/search/folderProducts/:page", searchFolderProducts);
 ProductRoute.post("/search/aProduct", searchAProduct);
 ProductRoute.post("/", createProduct);
 ProductRoute.put("/", updateProduct);

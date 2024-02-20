@@ -17,6 +17,7 @@ export class MongoRepository implements ProductRepository {
     if (product?.create_by !== create_by) return Unauthorized;
     return res;
   }
+
   async deleteInventoryProduct(
     inventory_id: string,
     create_by: string
@@ -27,31 +28,46 @@ export class MongoRepository implements ProductRepository {
     if (product?.create_by !== create_by) return Unauthorized;
     return res;
   }
-  async searchAllProducts(create_by: string): Promise<any> {
-    return await ProductModel.paginate({ create_by });
+
+  async searchAllProducts(
+    create_by: string,
+    paginate: { page: number }
+  ): Promise<any> {
+    return await ProductModel.paginate({ create_by }, { page: paginate.page });
   }
+
   async searchInventoryProducts(
     create_by: string,
-    inventory_id: string
+    inventory_id: string,
+    paginate: { page: number }
   ): Promise<any> {
-    const products = await ProductModel.paginate({ inventory_id });
+    const products = await ProductModel.paginate(
+      { inventory_id },
+      { page: paginate.page }
+    );
     if (products.docs.length === 0) {
       return products;
     }
     if (products.docs[0]?.create_by !== create_by) return Unauthorized;
     return products;
   }
+
   async searchFolderProducts(
     folder_uuid: string,
-    create_by: string
+    create_by: string,
+    paginate: { page: number }
   ): Promise<any> {
-    const products = await ProductModel.paginate({ folder_id: folder_uuid });
+    const products = await ProductModel.paginate(
+      { folder_id: folder_uuid },
+      { page: paginate.page }
+    );
     if (products.docs.length === 0) {
       return products;
     }
     if (products.docs[0]?.create_by !== create_by) return Unauthorized;
     return products;
   }
+
   async searchAProduct(product_uuid: string, create_by: string): Promise<any> {
     const products = await ProductModel.findOne({
       uuid: product_uuid,
@@ -60,9 +76,11 @@ export class MongoRepository implements ProductRepository {
     if (products?.create_by !== create_by) return Unauthorized;
     return products;
   }
+
   async createProduct(productData: Product): Promise<any> {
     return await ProductModel.create(productData);
   }
+
   async updateProduct(productData: Product, folder_uuid: string): Promise<any> {
     return await ProductModel.findOneAndUpdate(
       { uuid: folder_uuid },

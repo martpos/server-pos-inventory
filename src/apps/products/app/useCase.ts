@@ -5,20 +5,36 @@ import { ProductValue } from "../domain/value";
 export class ProductUseCase {
   constructor(private readonly Products: ProductRepository) {}
 
-  public useSearchAllProducts = async (create_by: string) => {
-    return await this.Products.searchAllProducts(create_by);
+  public useSearchAllProducts = async (
+    create_by: string,
+    paginate: { page: number }
+  ) => {
+    return await this.Products.searchAllProducts(
+      create_by,
+      (paginate = { page: paginate.page })
+    );
   };
   public useSearchInventoryProducts = async (
     create_by: string,
-    inventory_id: string
+    inventory_id: string,
+    paginate: { page: number }
   ) => {
-    return await this.Products.searchInventoryProducts(create_by, inventory_id);
+    return await this.Products.searchInventoryProducts(
+      create_by,
+      inventory_id,
+      (paginate = { page: paginate.page })
+    );
   };
   public useSearchFolderProducts = async (
     folder_uuid: string,
-    create_by: string
+    create_by: string,
+    paginate: { page: number }
   ) => {
-    return await this.Products.searchFolderProducts(folder_uuid, create_by);
+    return await this.Products.searchFolderProducts(
+      folder_uuid,
+      create_by,
+      (paginate = { page: paginate.page })
+    );
   };
   public useSearchAProduct = async (
     product_uuid: string,
