@@ -38,7 +38,7 @@ export class MongoRepository implements FolderRepository {
       return {
         status: 404,
         folder: null,
-        message: "Folder not found",
+        message: "Folder Not Found",
       };
     }
     if (folder?.create_by !== create_by) return Unauthorized;
