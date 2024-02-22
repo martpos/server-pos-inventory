@@ -3,6 +3,7 @@ import { FolderRepository } from "../../domain/repository";
 import { FolderModel } from "../models/folder.schema";
 
 const Unauthorized = {
+  status: 401,
   message: "Unauthorized access",
 };
 
@@ -33,6 +34,13 @@ export class MongoRepository implements FolderRepository {
   }
   async searchAFolder(folder_uuid: string, create_by: string): Promise<any> {
     const folder = await FolderModel.findOne({ uuid: folder_uuid });
+    if (folder === null) {
+      return {
+        status: 404,
+        folder: null,
+        message: "Folder not found",
+      };
+    }
     if (folder?.create_by !== create_by) return Unauthorized;
     return folder;
   }
