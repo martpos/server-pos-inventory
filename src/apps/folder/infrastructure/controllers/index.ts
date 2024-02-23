@@ -9,10 +9,13 @@ export class FolderController {
     return res.json(Inventory);
   };
   public SearchInventoryFolders = async (req: Request, res: Response) => {
-    const { body } = req;
+    const { body, params } = req;
     const Inventory = await this.useCase.useSearchInventoryFolders(
       body.inventory_id,
-      body.create_by
+      body.create_by,
+      {
+        page: Number(params.page),
+      }
     );
     return res.json(Inventory);
   };

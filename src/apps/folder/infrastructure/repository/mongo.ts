@@ -23,9 +23,13 @@ export class MongoRepository implements FolderRepository {
   }
   async searchInventoryFolders(
     inventory_id: string,
-    create_by: string
+    create_by: string,
+    paginate: { page: number }
   ): Promise<any> {
-    const folders = await FolderModel.paginate({ inventory_id });
+    const folders = await FolderModel.paginate(
+      { inventory_id },
+      { page: paginate.page }
+    );
     if (folders.docs.length === 0) {
       return folders;
     }

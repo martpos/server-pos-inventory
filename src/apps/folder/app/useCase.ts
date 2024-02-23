@@ -10,9 +10,14 @@ export class FoldersUseCase {
   };
   public useSearchInventoryFolders = async (
     inventory_id: string,
-    create_by: string
+    create_by: string,
+    paginate: { page: number }
   ) => {
-    return await this.Folder.searchInventoryFolders(inventory_id, create_by);
+    return await this.Folder.searchInventoryFolders(
+      inventory_id,
+      create_by,
+      (paginate = { page: paginate.page })
+    );
   };
   //search one
   public useSearchAFolder = async (folder_uuid: string, create_by: string) => {

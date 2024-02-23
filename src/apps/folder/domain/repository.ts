@@ -3,7 +3,11 @@ import { Folder } from "./entity";
 export interface FolderRepository {
   //searchs alls
   searchAllFolders(create_by: string): Promise<any>;
-  searchInventoryFolders(inventory_id: string, create_by: string): Promise<any>;
+  searchInventoryFolders(
+    inventory_id: string,
+    create_by: string,
+    paginate: { page: number }
+  ): Promise<any>;
   //searchs one
   searchAFolder(folder_uuid: string, create_by: string): Promise<any>;
   searchForAnInventoryFolder(

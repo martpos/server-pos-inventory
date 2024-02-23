@@ -21,7 +21,7 @@ const {
 FolderRoute.post("/search/allFolders", searchAllFolders);
 FolderRoute.post("/search/aFolder", SearchAFolder);
 FolderRoute.post("/search/forAnInventoryFolder", SearchForAnInventoryFolder);
-FolderRoute.post("/searchInventoryFolders", SearchInventoryFolders);
+FolderRoute.post("/searchInventoryFolders/:page", SearchInventoryFolders);
 FolderRoute.post("/deleteInventoryFolder", deleteInventoryFolder);
 FolderRoute.post("/", createFolder);
 FolderRoute.put("/", updateFolder);
