@@ -18,8 +18,11 @@ export class MongoRepository implements InventoryRepository {
       message: "Complete search inventory.",
     };
   }
-  findAll(create_by: string): Promise<any> {
-    const inventory = InventoryModel.paginate({ create_by });
+  findAll(create_by: string, paginate: { page: number }): Promise<any> {
+    const inventory = InventoryModel.paginate(
+      { create_by },
+      { page: paginate.page }
+    );
     return inventory;
   }
   create(Inventory: Inventory): Promise<any> {

@@ -15,7 +15,7 @@ const {
   findAllInventories: findAlls,
 } = new Controllers(inventoryUseCase);
 
-InvRoute.post("/alls", findAlls);
+InvRoute.post("/alls/:page", findAlls);
 InvRoute.get("/:id/:create_by", FindById);
 InvRoute.post("/", Create);
 InvRoute.put("/", Update);

@@ -14,9 +14,10 @@ export class InventoryController {
   };
 
   public findAllInventories = async (req: Request, res: Response) => {
-    const { body } = req;
-
-    const Inventory = await this.useCase.useFindAll(body.create_by);
+    const { body, params } = req;
+    const Inventory = await this.useCase.useFindAll(body.create_by, {
+      page: Number(params.page),
+    });
     return res.json({
       status: 204,
       message: "Complete search inventory.",
