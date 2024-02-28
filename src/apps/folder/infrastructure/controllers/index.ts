@@ -3,6 +3,15 @@ import { FoldersUseCase } from "../../app/useCase";
 
 export class FolderController {
   constructor(private useCase: FoldersUseCase) {}
+  public searchFolders = async ({ query, params }: Request, res: Response) => {
+    const results = await this.useCase.useSearchFolders(
+      String(query.search),
+      String(params.create_by),
+      String(params.inventory_id)
+    );
+    return res.json(results);
+  };
+
   public searchAllFolders = async (req: Request, res: Response) => {
     const { body } = req;
     const Inventory = await this.useCase.useSearchAllFolders(body.create_by);

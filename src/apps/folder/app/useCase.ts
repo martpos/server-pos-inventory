@@ -51,4 +51,11 @@ export class FoldersUseCase {
   ) => {
     return await this.Folder.deleteInventoryFolder(inventory_id, create_by);
   };
+  public useSearchFolders = async (
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ) => {
+    return await this.Folder.searchFolders(query, create_by, inventory_id);
+  };
 }

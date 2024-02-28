@@ -8,6 +8,22 @@ const Unauthorized = {
 };
 
 export class MongoRepository implements FolderRepository {
+  async searchFolders(
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ): Promise<any> {
+    const results = await FolderModel.find({
+      create_by,
+      inventory_id,
+      $or: [
+        { name: { $regex: query, $options: "i" } },
+        { uuid: { $regex: query, $options: "i" } },
+        { description: { $regex: query, $options: "i" } },
+      ],
+    });
+    return results;
+  }
   async deleteInventoryFolder(
     inventory_id: string,
     create_by: string

@@ -9,6 +9,11 @@ export interface FolderRepository {
     paginate: { page: number }
   ): Promise<any>;
   //searchs one
+  searchFolders(
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ): Promise<any>;
   searchAFolder(folder_uuid: string, create_by: string): Promise<any>;
   searchForAnInventoryFolder(
     folder_uuid: string,
