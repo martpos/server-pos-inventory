@@ -18,6 +18,10 @@ export class InventoryUseCase {
     const invCreated = await this.Inventory.findById(uuid, create_by);
     return invCreated;
   };
+  public useSearchInventory = async (query: string, create_by: string) => {
+    const search = await this.Inventory.searchInventory(query, create_by);
+    return search;
+  };
   public useFindAll = async (create_by: string, paginate: { page: number }) => {
     const invCreated = await this.Inventory.findAll(create_by, {
       page: paginate.page,

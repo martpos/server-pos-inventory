@@ -3,6 +3,17 @@ import { InventoryUseCase } from "../../app/use-case";
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
+  public searchInventory = async (
+    { query, params }: Request,
+    res: Response
+  ) => {
+    const results = await this.useCase.useSearchInventory(
+      String(query.search),
+      String(params.create_by)
+    );
+    return res.json(results);
+  };
+
   public findInventoryById = async (req: Request, res: Response) => {
     const { params } = req;
 

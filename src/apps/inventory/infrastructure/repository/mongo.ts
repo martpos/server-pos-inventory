@@ -3,6 +3,17 @@ import { InventoryRepository } from "../../domain/repository";
 import { Inventory as InventoryModel } from "../models/inventory";
 
 export class MongoRepository implements InventoryRepository {
+  async searchInventory(query: string, create_by: string): Promise<any> {
+    const results = await InventoryModel.find({
+      create_by,
+      $or: [
+        { uuid: { $regex: query, $options: "i" } },
+        { name: { $regex: query, $options: "i" } },
+        { description: { $regex: query, $options: "i" } },
+      ],
+    });
+    return results;
+  }
   async findById(uuid: string, create_by: string): Promise<any> {
     const inventory = await InventoryModel.findOne({ uuid });
     if (inventory?.create_by !== create_by) {

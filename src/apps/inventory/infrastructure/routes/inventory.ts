@@ -13,10 +13,12 @@ const {
   findInventoryById: FindById,
   deleteInventory: Delete,
   findAllInventories: findAlls,
+  searchInventory,
 } = new Controllers(inventoryUseCase);
 
 InvRoute.post("/alls/:page", findAlls);
-InvRoute.get("/:id/:create_by", FindById);
+InvRoute.get("/search/:create_by", searchInventory);
+InvRoute.get("/get/:id/:create_by", FindById);
 InvRoute.post("/", Create);
 InvRoute.put("/", Update);
 InvRoute.delete("/:id", Delete);
