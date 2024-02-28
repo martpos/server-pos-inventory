@@ -12,6 +12,7 @@ export class MongoRepository implements ProductRepository {
     create_by: string,
     folder_id: string
   ): Promise<any> {
+    const quantity = isNaN(parseInt(query)) ? null : parseInt(query);
     const results = await ProductModel.find({
       create_by,
       folder_id,
@@ -22,7 +23,7 @@ export class MongoRepository implements ProductRepository {
         { code: { $regex: query, $options: "i" } },
         { category: { $regex: query, $options: "i" } },
         { taxes: { $regex: query, $options: "i" } },
-        { quantity: { $regex: query, $options: "i" } },
+        { quantity },
       ],
     });
     return results;
