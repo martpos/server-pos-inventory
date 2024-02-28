@@ -3,6 +3,15 @@ import { ProductUseCase } from "../../app/useCase";
 
 export class ProductControllers {
   constructor(private useCase: ProductUseCase) {}
+  public searchFolders = async ({ query, params }: Request, res: Response) => {
+    const results = await this.useCase.useSearchProduct(
+      String(query.search),
+      String(params.create_by),
+      String(params.folder_id)
+    );
+    return res.json(results);
+  };
+
   public searchAllProducts = async (req: Request, res: Response) => {
     const { body, params } = req;
     const Products = await this.useCase.useSearchAllProducts(body.create_by, {

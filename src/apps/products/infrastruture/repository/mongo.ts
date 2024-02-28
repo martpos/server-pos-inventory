@@ -7,6 +7,26 @@ const Unauthorized = {
 };
 
 export class MongoRepository implements ProductRepository {
+  async searchProduct(
+    query: string,
+    create_by: string,
+    folder_id: string
+  ): Promise<any> {
+    const results = await ProductModel.find({
+      create_by,
+      folder_id,
+      $or: [
+        { uuid: { $regex: query, $options: "i" } },
+        { name: { $regex: query, $options: "i" } },
+        { description: { $regex: query, $options: "i" } },
+        { code: { $regex: query, $options: "i" } },
+        { category: { $regex: query, $options: "i" } },
+        { taxes: { $regex: query, $options: "i" } },
+        { quantity: { $regex: query, $options: "i" } },
+      ],
+    });
+    return results;
+  }
   async deleteFolderProduct(
     folder_uuid: string,
     create_by: string

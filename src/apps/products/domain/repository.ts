@@ -17,6 +17,11 @@ export interface ProductRepository {
     create_by: string,
     paginate: { page: number }
   ): Promise<any>;
+  searchProduct(
+    query: string,
+    create_by: string,
+    folder_id: string
+  ): Promise<any>;
   searchAProduct(product_uuid: string, create_by: string): Promise<any>;
   //crud
   createProduct(productData: Product): Promise<any>;

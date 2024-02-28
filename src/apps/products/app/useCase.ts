@@ -36,6 +36,18 @@ export class ProductUseCase {
       (paginate = { page: paginate.page })
     );
   };
+  public useSearchProduct = async (
+    query: string,
+    create_by: string,
+    folder_id: string
+  ) => {
+    const search = await this.Products.searchProduct(
+      query,
+      create_by,
+      folder_id
+    );
+    return search;
+  };
   public useSearchAProduct = async (
     product_uuid: string,
     create_by: string
