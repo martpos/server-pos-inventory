@@ -8,25 +8,32 @@ export const ProductRoute = Router();
 const MongoFolderRepository = new Repository();
 const folderUseCase = new UseCase(MongoFolderRepository);
 const {
-  searchAllProducts,
-  searchInventoryProducts,
+  getAProduct,
+  getFolderProducts,
+  getInventoryProducts,
+  getProducts,
+  searchProducts,
   searchFolderProducts,
-  searchAProduct,
   createProduct,
   updateProduct,
   deleteProduct,
   deleteFolderProduct,
   deleteInventoryProduct,
-  searchFolders,
 } = new Controllers(folderUseCase);
 
-ProductRoute.post("/search/allProducts/:page", searchAllProducts);
-ProductRoute.post("/search/inventoryProducts/:page", searchInventoryProducts);
-ProductRoute.post("/search/folderProducts/:page", searchFolderProducts);
-ProductRoute.post("/search/aProduct", searchAProduct);
-ProductRoute.post("/", createProduct);
-ProductRoute.put("/", updateProduct);
-ProductRoute.get("/search/q/:create_by/:folder_id", searchFolders);
-ProductRoute.delete("/:product_uuid", deleteProduct);
-ProductRoute.post("/deleteFolderProduct", deleteFolderProduct);
-ProductRoute.post("/deleteInventoryProduct", deleteInventoryProduct);
+const c = "create_by";
+const i = "inventory_id";
+const f = "folder_id";
+const p = "product_id";
+
+ProductRoute.get(`/get/products/:${c}`, getProducts); // query - page
+ProductRoute.get(`/get/aProduct/:${c}/:${p}`, getAProduct);
+ProductRoute.get(`/get/folderProducts/:${c}/:${f}`, getFolderProducts); // query - page
+ProductRoute.get(`/get/inventoryProducts/:${c}/:${i}`, getInventoryProducts); // query - page
+ProductRoute.get(`/search/folderProducts/:${c}/:${f}`, searchFolderProducts); // query - search
+ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
+ProductRoute.post("/createProduct", createProduct);
+ProductRoute.put("/updateProduct", updateProduct);
+ProductRoute.delete("/product/:product_id", deleteProduct);
+ProductRoute.delete(`/folderProducts/:${c}/:${f}`, deleteFolderProduct);
+ProductRoute.delete(`/inventoryProducts/:${c}/:${i}`, deleteInventoryProduct);

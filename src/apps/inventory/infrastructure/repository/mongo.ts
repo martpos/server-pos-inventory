@@ -3,7 +3,7 @@ import { InventoryRepository } from "../../domain/repository";
 import { Inventory as InventoryModel } from "../models/inventory";
 
 export class MongoRepository implements InventoryRepository {
-  async searchInventory(query: string, create_by: string): Promise<any> {
+  async searchInventories(query: string, create_by: string): Promise<any> {
     const results = await InventoryModel.find({
       create_by,
       $or: [
@@ -14,7 +14,7 @@ export class MongoRepository implements InventoryRepository {
     });
     return results;
   }
-  async findById(uuid: string, create_by: string): Promise<any> {
+  async getAInventory(uuid: string, create_by: string): Promise<any> {
     const inventory = await InventoryModel.findOne({ uuid });
     if (inventory?.create_by !== create_by) {
       return {
@@ -29,26 +29,29 @@ export class MongoRepository implements InventoryRepository {
       message: "Complete search inventory.",
     };
   }
-  findAll(create_by: string, paginate: { page: number }): Promise<any> {
-    const inventory = InventoryModel.paginate(
+  async getInventories(
+    create_by: string,
+    paginate: { page: number }
+  ): Promise<any> {
+    const inventory = await InventoryModel.paginate(
       { create_by },
       { page: paginate.page }
     );
     return inventory;
   }
-  create(Inventory: Inventory): Promise<any> {
-    const inventory = InventoryModel.create(Inventory);
+  async createInventory(Inventory: Inventory): Promise<any> {
+    const inventory = await InventoryModel.create(Inventory);
     return inventory;
   }
-  update(Inventory: Inventory, uuid: string): Promise<any> {
-    const inventory = InventoryModel.findOneAndUpdate(
+  async updateInventory(Inventory: Inventory, uuid: string): Promise<any> {
+    const inventory = await InventoryModel.findOneAndUpdate(
       { uuid: uuid },
       Inventory
     );
     return inventory;
   }
-  delete(uuid: string): Promise<any> {
-    const inventory = InventoryModel.findOneAndDelete({ uuid });
+  async deleteInventory(uuid: string): Promise<any> {
+    const inventory = await InventoryModel.findOneAndDelete({ uuid });
     return inventory;
   }
 }

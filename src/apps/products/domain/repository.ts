@@ -1,32 +1,33 @@
 import { Product } from "./entity";
 
-export interface ProductRepository {
-  //searchs alls
-  searchAllProducts(
-    create_by: string,
-    paginate: { page: number }
-  ): Promise<any>;
-  searchInventoryProducts(
+interface get {
+  getProducts(create_by: string, paginate: { page: number }): Promise<any>;
+  getAProduct(product_id: string, create_by: string): Promise<any>;
+  getInventoryProducts(
     create_by: string,
     inventory_id: string,
     paginate: { page: number }
   ): Promise<any>;
-  //searchs one
-  searchFolderProducts(
-    folder_uuid: string,
+  getFolderProducts(
+    folder_id: string,
     create_by: string,
     paginate: { page: number }
   ): Promise<any>;
-  searchProduct(
+}
+
+interface search {
+  searchProducts(query: string, create_by: string): Promise<any>;
+  searchFolderProducts(
     query: string,
     create_by: string,
     folder_id: string
   ): Promise<any>;
-  searchAProduct(product_uuid: string, create_by: string): Promise<any>;
-  //crud
+}
+
+export interface ProductRepository extends get, search {
   createProduct(productData: Product): Promise<any>;
-  updateProduct(productData: Product, product_uuid: string): Promise<any>;
-  deleteProduct(product_uuid: string): Promise<any>;
-  deleteFolderProduct(folder_uuid: string, create_by: string): Promise<any>;
+  updateProduct(productData: Product, product_id: string): Promise<any>;
+  deleteProduct(product_id: string): Promise<any>;
+  deleteFolderProduct(folder_id: string, create_by: string): Promise<any>;
   deleteInventoryProduct(inventory_id: string, create_by: string): Promise<any>;
 }

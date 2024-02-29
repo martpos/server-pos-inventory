@@ -5,54 +5,55 @@ import { ProductValue } from "../domain/value";
 export class ProductUseCase {
   constructor(private readonly Products: ProductRepository) {}
 
-  public useSearchAllProducts = async (
+  public useGetProducts = async (
     create_by: string,
     paginate: { page: number }
   ) => {
-    return await this.Products.searchAllProducts(
+    return await this.Products.getProducts(
       create_by,
       (paginate = { page: paginate.page })
     );
   };
-  public useSearchInventoryProducts = async (
+  public useGetAProduct = async (product_id: string, create_by: string) => {
+    return await this.Products.getAProduct(product_id, create_by);
+  };
+  public useGetInventoryProducts = async (
     create_by: string,
     inventory_id: string,
     paginate: { page: number }
   ) => {
-    return await this.Products.searchInventoryProducts(
+    return await this.Products.getInventoryProducts(
       create_by,
       inventory_id,
       (paginate = { page: paginate.page })
     );
   };
-  public useSearchFolderProducts = async (
-    folder_uuid: string,
+  public useGetFolderProducts = async (
+    folder_id: string,
     create_by: string,
     paginate: { page: number }
   ) => {
-    return await this.Products.searchFolderProducts(
-      folder_uuid,
+    return await this.Products.getFolderProducts(
+      folder_id,
       create_by,
       (paginate = { page: paginate.page })
     );
   };
-  public useSearchProduct = async (
+  public useSearchFolderProducts = async (
     query: string,
     create_by: string,
     folder_id: string
   ) => {
-    const search = await this.Products.searchProduct(
+    const search = await this.Products.searchFolderProducts(
       query,
       create_by,
       folder_id
     );
     return search;
   };
-  public useSearchAProduct = async (
-    product_uuid: string,
-    create_by: string
-  ) => {
-    return await this.Products.searchAProduct(product_uuid, create_by);
+  public useSearchProducts = async (query: string, create_by: string) => {
+    const search = await this.Products.searchProducts(query, create_by);
+    return search;
   };
   public useCreateProduct = async (productData: Product) => {
     const data = new ProductValue(productData);
@@ -60,20 +61,19 @@ export class ProductUseCase {
   };
   public useUpdateProduct = async (
     productData: Product,
-    product_uuid: string
+    product_id: string
   ) => {
-    return await this.Products.updateProduct(productData, product_uuid);
+    return await this.Products.updateProduct(productData, product_id);
   };
-  public useDeleteProduct = async (product_uuid: string) => {
-    return await this.Products.deleteProduct(product_uuid);
+  public useDeleteProduct = async (product_id: string) => {
+    return await this.Products.deleteProduct(product_id);
   };
   public useDeleteFolderProduct = async (
-    folder_uuid: string,
+    folder_id: string,
     create_by: string
   ) => {
-    return await this.Products.deleteFolderProduct(folder_uuid, create_by);
+    return await this.Products.deleteFolderProduct(folder_id, create_by);
   };
-
   public useDeleteInventoryProduct = async (
     inventory_id: string,
     create_by: string

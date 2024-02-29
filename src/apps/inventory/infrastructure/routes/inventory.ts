@@ -8,17 +8,20 @@ export const InvRoute = Router();
 const MongoInventoryRepository = new Repository();
 const inventoryUseCase = new UseCase(MongoInventoryRepository);
 const {
-  createInventory: Create,
-  updateInventory: Update,
-  findInventoryById: FindById,
-  deleteInventory: Delete,
-  findAllInventories: findAlls,
-  searchInventory,
+  getInventories,
+  getAInventory,
+  searchInventories,
+  createInventory,
+  updateInventory,
+  deleteInventory,
 } = new Controllers(inventoryUseCase);
 
-InvRoute.post("/alls/:page", findAlls);
-InvRoute.get("/search/:create_by", searchInventory);
-InvRoute.get("/get/:id/:create_by", FindById);
-InvRoute.post("/", Create);
-InvRoute.put("/", Update);
-InvRoute.delete("/:id", Delete);
+const c = "create_by";
+const i = "inventory_id";
+
+InvRoute.get(`/get/inventories/:${c}`, getInventories); // query - page
+InvRoute.get(`/get/aInventory/:${c}/:${i}`, getAInventory);
+InvRoute.get(`/search/inventories/:${c}`, searchInventories); // query - search
+InvRoute.post("/createInventory", createInventory);
+InvRoute.put("/updateInventory", updateInventory);
+InvRoute.delete(`/deleteInventory/:${i}`, deleteInventory);
