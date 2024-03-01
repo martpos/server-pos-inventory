@@ -74,10 +74,7 @@ export class ProductControllers {
     return res.json(Product);
   };
   public updateProduct = async ({ body }: Request, res: Response) => {
-    const Product = await this.useCase.useUpdateProduct(
-      body,
-      body.product_uuid
-    );
+    const Product = await this.useCase.useUpdateProduct(body, body.product_id);
     return res.json(Product);
   };
   public deleteProduct = async ({ params }: Request, res: Response) => {
