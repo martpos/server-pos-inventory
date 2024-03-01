@@ -112,9 +112,9 @@ export class MongoRepository implements ProductRepository {
   async createProduct(productData: Product): Promise<any> {
     return await ProductModel.create(productData);
   }
-  async updateProduct(productData: Product, folder_uuid: string): Promise<any> {
+  async updateProduct(productData: Product, product_id: string): Promise<any> {
     return await ProductModel.findOneAndUpdate(
-      { uuid: folder_uuid },
+      { uuid: product_id },
       productData
     );
   }
