@@ -88,6 +88,27 @@ export class MongoRepository implements ProductRepository {
     });
     return results;
   }
+  async searchInventoryProducts(
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ): Promise<any> {
+    const quantity = isNaN(parseInt(query)) ? null : parseInt(query);
+    const results = await ProductModel.find({
+      create_by,
+      inventory_id,
+      $or: [
+        { uuid: { $regex: query, $options: "i" } },
+        { name: { $regex: query, $options: "i" } },
+        { description: { $regex: query, $options: "i" } },
+        { code: { $regex: query, $options: "i" } },
+        { category: { $regex: query, $options: "i" } },
+        { taxes: { $regex: query, $options: "i" } },
+        { quantity },
+      ],
+    });
+    return results;
+  }
   async createProduct(productData: Product): Promise<any> {
     return await ProductModel.create(productData);
   }

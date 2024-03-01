@@ -51,6 +51,18 @@ export class ProductUseCase {
     );
     return search;
   };
+  public useSearchInventoryProducts = async (
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ) => {
+    const search = await this.Products.searchInventoryProducts(
+      query,
+      create_by,
+      inventory_id
+    );
+    return search;
+  };
   public useSearchProducts = async (query: string, create_by: string) => {
     const search = await this.Products.searchProducts(query, create_by);
     return search;

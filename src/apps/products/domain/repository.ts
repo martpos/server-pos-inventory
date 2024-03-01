@@ -22,6 +22,11 @@ interface search {
     create_by: string,
     folder_id: string
   ): Promise<any>;
+  searchInventoryProducts(
+    query: string,
+    create_by: string,
+    inventory_id: string
+  ): Promise<any>;
 }
 
 export interface ProductRepository extends get, search {

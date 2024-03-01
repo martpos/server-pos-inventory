@@ -14,6 +14,7 @@ const {
   getProducts,
   searchProducts,
   searchFolderProducts,
+  searchInventoryProducts,
   createProduct,
   updateProduct,
   deleteProduct,
@@ -31,6 +32,10 @@ ProductRoute.get(`/get/aProduct/:${c}/:${p}`, getAProduct);
 ProductRoute.get(`/get/folderProducts/:${c}/:${f}`, getFolderProducts); // query - page
 ProductRoute.get(`/get/inventoryProducts/:${c}/:${i}`, getInventoryProducts); // query - page
 ProductRoute.get(`/search/folderProducts/:${c}/:${f}`, searchFolderProducts); // query - search
+ProductRoute.get(
+  `/search/inventoryProducts/:${c}/:${i}`,
+  searchInventoryProducts
+); // query - search
 ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
 ProductRoute.post("/createProduct", createProduct);
 ProductRoute.put("/updateProduct", updateProduct);

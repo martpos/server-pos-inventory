@@ -51,6 +51,17 @@ export class ProductControllers {
     );
     return res.json(results);
   };
+  public searchInventoryProducts = async (
+    { query, params }: Request,
+    res: Response
+  ) => {
+    const results = await this.useCase.useSearchInventoryProducts(
+      String(query.search),
+      String(params.create_by),
+      String(params.inventory_id)
+    );
+    return res.json(results);
+  };
   public searchProducts = async ({ query, params }: Request, res: Response) => {
     const results = await this.useCase.useSearchProducts(
       String(query.search),
