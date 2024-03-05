@@ -1,13 +1,21 @@
 import express, { Request, Response } from "express";
 import cors, { CorsOptions } from "cors";
-import { InvRoute, FolderRoute, ProductRoute } from "./apps";
+import {
+  InvRoute,
+  FolderRoute,
+  ProductRoute,
+  CashRegistersRoute,
+} from "./apps";
 
-type name = "fo" | "in" | "pr";
+type name = "fo" | "in" | "pr" | "cr";
 
 function endpoint(name: name) {
   const entry_point = "/api/pos";
   if (name === "fo") {
     return `${entry_point}/folder`;
+  }
+  if (name === "cr") {
+    return `${entry_point}/cash_registers`;
   }
   if (name === "in") {
     return `${entry_point}/inventory`;
@@ -36,6 +44,7 @@ app.use(express.json());
 app.use(endpoint("fo"), FolderRoute);
 app.use(endpoint("in"), InvRoute);
 app.use(endpoint("pr"), ProductRoute);
+app.use(endpoint("cr"), CashRegistersRoute);
 app.use("/", (_req: Request, res: Response) => {
   res.send("Mart Pos - API POS");
 });
