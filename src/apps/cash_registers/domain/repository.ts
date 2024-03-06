@@ -19,4 +19,5 @@ export interface CashRegistersRepository {
     data: CashRegisters,
     cash_registers_id: string
   ): Promise<any>;
+  deleteCashRegisters(cash_registers_id: string): Promise<any>;
 }

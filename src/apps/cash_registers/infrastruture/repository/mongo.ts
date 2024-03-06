@@ -69,7 +69,6 @@ export class MongoRepository implements CashRegistersRepository {
         : "No inventories were removed",
     };
   }
-
   async getCashRegisters(auth: { id: string }): Promise<any> {
     const boxes = await CashRegistersModel.paginate({ "auth.id": auth.id });
     return boxes;
@@ -93,5 +92,8 @@ export class MongoRepository implements CashRegistersRepository {
     cash_registers_id: string
   ): Promise<any> {
     await CashRegistersModel.findOneAndUpdate({ id: cash_registers_id }, data);
+  }
+  async deleteCashRegisters(cash_registers_id: string): Promise<any> {
+    await CashRegistersModel.findOneAndDelete({ id: cash_registers_id });
   }
 }

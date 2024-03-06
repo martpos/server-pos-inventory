@@ -14,6 +14,7 @@ const {
   getACashRegisters,
   getCashRegisters,
   updateCashRegisters,
+  deleteCashRegisters,
 } = new Controllers(useCase);
 
 const c = "cash_registers_id";
@@ -24,3 +25,4 @@ CashRegistersRoute.post(`/assignInventories`, assignInventories); // query - pag
 CashRegistersRoute.post(`/removeInventories`, removeInventories); // query - page
 CashRegistersRoute.post(`/createCashRegisters`, createCashRegisters);
 CashRegistersRoute.put("/updateCashRegisters", updateCashRegisters);
+CashRegistersRoute.delete(`/deleteCashRegisters/:${c}`, deleteCashRegisters);

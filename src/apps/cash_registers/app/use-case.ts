@@ -55,4 +55,10 @@ export class CashRegistersUseCase {
     );
     return updateCashRegisters;
   };
+  public useDeleteCashRegisters = async (cash_registers_id: string) => {
+    const updateCashRegisters = await this.CashRegisters.deleteCashRegisters(
+      cash_registers_id
+    );
+    return updateCashRegisters;
+  };
 }

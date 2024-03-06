@@ -54,4 +54,11 @@ export class CashRegisterController {
       message: "Cash register updated successfully",
     });
   };
+  public deleteCashRegisters = async (req: Request, res: Response) => {
+    await this.useCase.useDeleteCashRegisters(req.params.cash_registers_id);
+    return res.json({
+      status: 200,
+      message: "Cash register delete successfully",
+    });
+  };
 }
