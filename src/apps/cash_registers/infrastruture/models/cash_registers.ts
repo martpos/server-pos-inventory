@@ -3,6 +3,7 @@ import mongoosePaginate from "mongoose-paginate-v2";
 
 interface AssignInventories {
   inventory_id: string;
+  name: string;
 }
 
 interface CashRegistersEntity {

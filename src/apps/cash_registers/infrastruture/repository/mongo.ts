@@ -19,17 +19,19 @@ export class MongoRepository implements CashRegistersRepository {
           existingInventory.inventory_id === newInventory.inventory_id
       );
 
-      if (existingInventoryIndex === -1) {
+      if (existingInventoryIndex !== -1) {
+        box.assigned_inventories[existingInventoryIndex] = newInventory;
+        await box.save();
+        return {
+          status: 200,
+          message: "Inventory was updated",
+        };
+      } else {
         box.assigned_inventories.push(newInventory);
         await box.save();
         return {
           status: 200,
-          message: "Assigned successfully",
-        };
-      } else {
-        return {
-          status: 200,
-          message: "This inventory has already been added",
+          message: "New inventory added",
         };
       }
     }
