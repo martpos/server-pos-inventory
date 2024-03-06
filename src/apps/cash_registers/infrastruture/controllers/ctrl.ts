@@ -31,10 +31,7 @@ export class CashRegisterController {
       { id: req.params.auth },
       req.params.cash_registers_id
     );
-    return res.json({
-      status: 204,
-      box,
-    });
+    return res.json(box);
   };
 
   public createCashRegisters = async (req: Request, res: Response) => {

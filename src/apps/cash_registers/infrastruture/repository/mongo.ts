@@ -83,7 +83,18 @@ export class MongoRepository implements CashRegistersRepository {
       "auth.id": auth.id,
       id: cash_registers_id,
     });
-    return CashRegister;
+    if (CashRegister === null) {
+      return {
+        status: 401,
+        box: null,
+        message:
+          "Something went wrong! You probably don't have the necessary permissions to view this cash register or this cash register has been deleted",
+      };
+    }
+    return {
+      status: 204,
+      box: CashRegister,
+    };
   }
   async createCashRegisters(data: CashRegisters): Promise<any> {
     const NewCashRegister = await CashRegistersModel.create(data);
