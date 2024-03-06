@@ -41,14 +41,10 @@ export class InventoryController {
     });
   };
   public updateInventory = async ({ body }: Request, res: Response) => {
-    const Inventory: any = await this.useCase.useUpdateInventory(
-      body,
-      body.inventory_id
-    );
+    await this.useCase.useUpdateInventory(body, body.inventory_id);
     return res.json({
       status: 204,
       message: "Inventory has been updated",
-      uuid: Inventory.uuid,
     });
   };
   public deleteInventory = async ({ params }: Request, res: Response) => {
