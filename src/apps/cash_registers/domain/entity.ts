@@ -1,4 +1,5 @@
 export interface AssignInventories {
+  name: string;
   inventory_id: string;
 }
 

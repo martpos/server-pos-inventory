@@ -33,6 +33,9 @@ const CashRegistersSchema = new Schema(
     },
     assigned_inventories: {
       type: Array<{
+        name: {
+          type: String;
+        };
         inventory_id: {
           type: String;
         };

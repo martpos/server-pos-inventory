@@ -5,18 +5,71 @@ import { CashRegisters as CashRegistersModel } from "../models/cash_registers";
 export class MongoRepository implements CashRegistersRepository {
   async assignInventories(
     data: AssignInventories[],
-    auth: { id: string }
+    cash_registers_id: string
   ): Promise<any> {
-    const box = await CashRegistersModel.findOne({ "auth.id": auth.id });
+    const box = await CashRegistersModel.findOne({ id: cash_registers_id });
 
     if (!box) {
       return { status: 404, message: "Cash register not found" };
     }
 
-    box.assigned_inventories.push(...data);
-    await box.save();
-    return box;
+    for (const newInventory of data) {
+      const existingInventoryIndex = box.assigned_inventories.findIndex(
+        (existingInventory) =>
+          existingInventory.inventory_id === newInventory.inventory_id
+      );
+
+      if (existingInventoryIndex === -1) {
+        box.assigned_inventories.push(newInventory);
+        await box.save();
+        return {
+          status: 200,
+          message: "Assigned successfully",
+        };
+      } else {
+        return {
+          status: 200,
+          message: "This inventory has already been added",
+        };
+      }
+    }
   }
+  async removeInventories(
+    data: AssignInventories[],
+    cash_registers_id: string
+  ): Promise<any> {
+    const box = await CashRegistersModel.findOne({ id: cash_registers_id });
+
+    if (!box) {
+      return { status: 404, message: "Cash register not found" };
+    }
+
+    let inventoryRemoved = false;
+
+    for (const removedInventory of data) {
+      const existingInventoryIndex = box.assigned_inventories.findIndex(
+        (existingInventory) =>
+          existingInventory.inventory_id === removedInventory.inventory_id
+      );
+
+      if (existingInventoryIndex !== -1) {
+        box.assigned_inventories.splice(existingInventoryIndex, 1);
+        inventoryRemoved = true;
+      }
+    }
+
+    if (inventoryRemoved) {
+      await box.save();
+    }
+
+    return {
+      status: 200,
+      message: inventoryRemoved
+        ? "Inventories removed successfully"
+        : "No inventories were removed",
+    };
+  }
+
   async getCashRegisters(auth: { id: string }): Promise<any> {
     const boxes = await CashRegistersModel.paginate({ "auth.id": auth.id });
     return boxes;

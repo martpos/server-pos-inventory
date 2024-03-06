@@ -4,14 +4,18 @@ import { CashRegistersUseCase } from "../../app/use-case";
 export class CashRegisterController {
   constructor(private useCase: CashRegistersUseCase) {}
   public assignInventories = async (req: Request, res: Response) => {
-    const box = await this.useCase.useAssignInventories(req.body.assign, {
-      id: req.body.auth.id,
-    });
-    return res.json({
-      status: 200,
-      message: "Assigned successfully",
-      box,
-    });
+    const box = await this.useCase.useAssignInventories(
+      req.body.assign,
+      req.body.cash_registers_id
+    );
+    return res.json(box);
+  };
+  public removeInventories = async (req: Request, res: Response) => {
+    const box = await this.useCase.useRemoveInventories(
+      req.body.assign,
+      req.body.cash_registers_id
+    );
+    return res.json(box);
   };
   public getCashRegisters = async (req: Request, res: Response) => {
     const boxes = await this.useCase.useGetCashRegisters({

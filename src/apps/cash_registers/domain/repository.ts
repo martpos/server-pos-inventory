@@ -3,7 +3,11 @@ import { CashRegisters, AssignInventories } from "./entity";
 export interface CashRegistersRepository {
   assignInventories(
     data: AssignInventories[],
-    auth: { id: string }
+    cash_registers_id: string
+  ): Promise<any>;
+  removeInventories(
+    data: AssignInventories[],
+    cash_registers_id: string
   ): Promise<any>;
   getCashRegisters(auth: { id: string }): Promise<any>;
   getACashRegisters(

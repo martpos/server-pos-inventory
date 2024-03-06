@@ -20,11 +20,22 @@ export class CashRegistersUseCase {
   };
   public useAssignInventories = async (
     data: AssignInventories[],
-    auth: { id: string }
+    cash_registers_id: string
   ) => {
-    const assignInventories = await this.CashRegisters.assignInventories(data, {
-      id: auth.id,
-    });
+    const assignInventories = await this.CashRegisters.assignInventories(
+      data,
+      cash_registers_id
+    );
+    return assignInventories;
+  };
+  public useRemoveInventories = async (
+    data: AssignInventories[],
+    cash_registers_id: string
+  ) => {
+    const assignInventories = await this.CashRegisters.removeInventories(
+      data,
+      cash_registers_id
+    );
     return assignInventories;
   };
   public useCreateCashRegisters = async (data: CashRegisters) => {
