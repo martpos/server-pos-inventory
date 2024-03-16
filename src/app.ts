@@ -11,7 +11,7 @@ import {
 type name = "fo" | "in" | "pr" | "cr";
 
 function endpoint(name: name) {
-  const entry_point = "/api/pos/v1";
+  const entry_point = "/api/pos";
   if (name === "fo") {
     return `${entry_point}/folder`;
   }
