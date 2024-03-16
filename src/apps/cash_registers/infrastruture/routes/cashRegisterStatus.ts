@@ -7,7 +7,14 @@ export const CashRegistersStatusRoute = Router();
 
 const MongoRepository = new Repository();
 const useCase = new UseCase(MongoRepository);
-const { openCashRegister, closedCashRegister } = new Controllers(useCase);
+const {
+  openCashRegister,
+  closedCashRegister,
+  getACashRegisterStatus,
+  getCashRegistersStatus,
+} = new Controllers(useCase);
 
 CashRegistersStatusRoute.post("/open", openCashRegister);
 CashRegistersStatusRoute.post("/close", closedCashRegister);
+CashRegistersStatusRoute.post("/aCashRegisterStatus", getACashRegisterStatus);
+CashRegistersStatusRoute.post("/cashRegistersStatus", getCashRegistersStatus);

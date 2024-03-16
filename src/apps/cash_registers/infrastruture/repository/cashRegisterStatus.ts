@@ -8,6 +8,51 @@ import { CashRegisterStatus } from "../models/cashRegisterStatus";
 export class CashRegisterStatusMongoRepository
   implements cashRegisterStatusRepository
 {
+  async getCashRegistersStatus(auth: {
+    auth: {
+      id: string;
+    };
+  }): Promise<any> {
+    if (auth.auth.id === undefined) {
+      return {
+        status: 404,
+        auth: {
+          id: "required",
+        },
+        message: "Properties required",
+      };
+    }
+    const cashRegistersStatus = await CashRegisterStatus.paginate({
+      "auth.id": auth.auth.id,
+    });
+    return {
+      status: 200,
+      cashRegistersStatus,
+    };
+  }
+  async getACashRegisterStatus(data: status): Promise<any> {
+    if (
+      data.auth.id === undefined ||
+      data.cash_register_status_ref === undefined
+    ) {
+      return {
+        status: 404,
+        auth: {
+          id: data.auth.id ?? "required",
+        },
+        cash_register_status_ref: data.cash_register_status_ref ?? "required",
+        message: "Properties required",
+      };
+    }
+    const aCashRegisterStatus = await CashRegisterStatus.findOne({
+      ref: data.cash_register_status_ref,
+      "auth.id": data.auth.id,
+    });
+    return {
+      status: 200,
+      aCashRegisterStatus,
+    };
+  }
   async openCashRegister(data: cashRegisterStatus): Promise<any> {
     if (data.auth.id === undefined || data.cash_register_id === undefined) {
       return {
