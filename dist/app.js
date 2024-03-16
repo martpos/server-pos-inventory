@@ -12,6 +12,9 @@ function endpoint(name) {
     if (name === "fo") {
         return `${entry_point}/folder`;
     }
+    if (name === "cr") {
+        return `${entry_point}/cash_registers`;
+    }
     if (name === "in") {
         return `${entry_point}/inventory`;
     }
@@ -35,6 +38,8 @@ exports.app.use(express_1.default.json());
 exports.app.use(endpoint("fo"), apps_1.FolderRoute);
 exports.app.use(endpoint("in"), apps_1.InvRoute);
 exports.app.use(endpoint("pr"), apps_1.ProductRoute);
+exports.app.use(endpoint("cr"), apps_1.CashRegistersRoute);
+exports.app.use(endpoint("cr") + "/status", apps_1.CashRegistersStatusRoute);
 exports.app.use("/", (_req, res) => {
     res.send("Mart Pos - API POS");
 });

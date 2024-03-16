@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CashRegistersStatusRoute = void 0;
+const express_1 = require("express");
+const cashRegisterStatus_1 = require("../repository/cashRegisterStatus");
+const useCaseCashRegisterStatus_1 = require("../../app/useCaseCashRegisterStatus");
+const cashRegisterStatus_2 = require("../controllers/cashRegisterStatus");
+exports.CashRegistersStatusRoute = (0, express_1.Router)();
+const MongoRepository = new cashRegisterStatus_1.CashRegisterStatusMongoRepository();
+const useCase = new useCaseCashRegisterStatus_1.CashRegistersStatusUseCase(MongoRepository);
+const { openCashRegister, closedCashRegister } = new cashRegisterStatus_2.CashRegisterStatusController(useCase);
+exports.CashRegistersStatusRoute.post("/open", openCashRegister);
+exports.CashRegistersStatusRoute.post("/close", closedCashRegister);

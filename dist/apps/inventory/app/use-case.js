@@ -14,25 +14,31 @@ const value_1 = require("../domain/value");
 class InventoryUseCase {
     constructor(Inventory) {
         this.Inventory = Inventory;
-        this.useCreate = (data) => __awaiter(this, void 0, void 0, function* () {
+        this.useGetInventories = (create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.getInventories(create_by, {
+                page: paginate.page,
+            });
+            return invCreated;
+        });
+        this.useGetAInventory = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.getAInventory(inventory_id, create_by);
+            return invCreated;
+        });
+        this.useSearchInventories = (query, create_by) => __awaiter(this, void 0, void 0, function* () {
+            const search = yield this.Inventory.searchInventories(query, create_by);
+            return search;
+        });
+        this.useCreateInventory = (data) => __awaiter(this, void 0, void 0, function* () {
             const invValue = new value_1.InventoryValue(data);
-            const invCreated = yield this.Inventory.create(invValue);
+            const invCreated = yield this.Inventory.createInventory(invValue);
             return invCreated;
         });
-        this.useUpdate = (data, uuid) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.update(data, uuid);
+        this.useUpdateInventory = (data, inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.updateInventory(data, inventory_id);
             return invCreated;
         });
-        this.useFindById = (uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.findById(uuid, create_by);
-            return invCreated;
-        });
-        this.useFindAll = (create_by) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.findAll(create_by);
-            return invCreated;
-        });
-        this.useDelete = (uuid) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.delete(uuid);
+        this.useDeleteInventory = (inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.deleteInventory(inventory_id);
             return invCreated;
         });
     }

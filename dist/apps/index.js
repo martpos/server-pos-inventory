@@ -20,3 +20,5 @@ __exportStar(require("./inventory/infrastructure/routes/inventory"), exports);
 __exportStar(require("./folder/infrastructure/routes/folder"), exports);
 //Export Product
 __exportStar(require("./products/infrastruture/routes/product"), exports);
+__exportStar(require("./cash_registers/infrastruture/routes/cash_registers"), exports);
+__exportStar(require("./cash_registers/infrastruture/routes/cashRegisterStatus"), exports);

@@ -8,11 +8,20 @@ const controllers_1 = require("../controllers");
 exports.ProductRoute = (0, express_1.Router)();
 const MongoFolderRepository = new mongo_1.MongoRepository();
 const folderUseCase = new useCase_1.ProductUseCase(MongoFolderRepository);
-const { searchAllProducts, searchInventoryProducts, searchFolderProducts, searchAProduct, createProduct, updateProduct, deleteProduct, } = new controllers_1.ProductControllers(folderUseCase);
-exports.ProductRoute.post("/search/allProducts", searchAllProducts);
-exports.ProductRoute.post("/search/inventoryProducts", searchInventoryProducts);
-exports.ProductRoute.post("/search/folderProducts", searchFolderProducts);
-exports.ProductRoute.post("/search/aProduct", searchAProduct);
-exports.ProductRoute.post("/", createProduct);
-exports.ProductRoute.put("/", updateProduct);
-exports.ProductRoute.delete("/:product_uuid", deleteProduct);
+const { getAProduct, getFolderProducts, getInventoryProducts, getProducts, searchProducts, searchFolderProducts, searchInventoryProducts, createProduct, updateProduct, deleteProduct, deleteFolderProduct, deleteInventoryProduct, } = new controllers_1.ProductControllers(folderUseCase);
+const c = "create_by";
+const i = "inventory_id";
+const f = "folder_id";
+const p = "product_id";
+exports.ProductRoute.get(`/get/products/:${c}`, getProducts); // query - page
+exports.ProductRoute.get(`/get/aProduct/:${c}/:${p}`, getAProduct);
+exports.ProductRoute.get(`/get/folderProducts/:${c}/:${f}`, getFolderProducts); // query - page
+exports.ProductRoute.get(`/get/inventoryProducts/:${c}/:${i}`, getInventoryProducts); // query - page
+exports.ProductRoute.get(`/search/folderProducts/:${c}/:${f}`, searchFolderProducts); // query - search
+exports.ProductRoute.get(`/search/inventoryProducts/:${c}/:${i}`, searchInventoryProducts); // query - search
+exports.ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
+exports.ProductRoute.post("/createProduct", createProduct);
+exports.ProductRoute.put("/updateProduct", updateProduct);
+exports.ProductRoute.delete("/product/:product_id", deleteProduct);
+exports.ProductRoute.delete(`/folderProducts/:${c}/:${f}`, deleteFolderProduct);
+exports.ProductRoute.delete(`/inventoryProducts/:${c}/:${i}`, deleteInventoryProduct);

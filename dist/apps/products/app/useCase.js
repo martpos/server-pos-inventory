@@ -14,27 +14,45 @@ const value_1 = require("../domain/value");
 class ProductUseCase {
     constructor(Products) {
         this.Products = Products;
-        this.useSearchAllProducts = (create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.searchAllProducts(create_by);
+        this.useGetProducts = (create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.getProducts(create_by, (paginate = { page: paginate.page }));
         });
-        this.useSearchInventoryProducts = (create_by, inventory_id) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.searchInventoryProducts(create_by, inventory_id);
+        this.useGetAProduct = (product_id, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.getAProduct(product_id, create_by);
         });
-        this.useSearchFolderProducts = (folder_uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.searchFolderProducts(folder_uuid, create_by);
+        this.useGetInventoryProducts = (create_by, inventory_id, paginate) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.getInventoryProducts(create_by, inventory_id, (paginate = { page: paginate.page }));
         });
-        this.useSearchAProduct = (product_uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.searchAProduct(product_uuid, create_by);
+        this.useGetFolderProducts = (folder_id, create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.getFolderProducts(folder_id, create_by, (paginate = { page: paginate.page }));
+        });
+        this.useSearchFolderProducts = (query, create_by, folder_id) => __awaiter(this, void 0, void 0, function* () {
+            const search = yield this.Products.searchFolderProducts(query, create_by, folder_id);
+            return search;
+        });
+        this.useSearchInventoryProducts = (query, create_by, inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            const search = yield this.Products.searchInventoryProducts(query, create_by, inventory_id);
+            return search;
+        });
+        this.useSearchProducts = (query, create_by) => __awaiter(this, void 0, void 0, function* () {
+            const search = yield this.Products.searchProducts(query, create_by);
+            return search;
         });
         this.useCreateProduct = (productData) => __awaiter(this, void 0, void 0, function* () {
             const data = new value_1.ProductValue(productData);
             return yield this.Products.createProduct(data);
         });
-        this.useUpdateProduct = (productData, product_uuid) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.updateProduct(productData, product_uuid);
+        this.useUpdateProduct = (productData, product_id) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.updateProduct(productData, product_id);
         });
-        this.useDeleteProduct = (product_uuid) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.deleteProduct(product_uuid);
+        this.useDeleteProduct = (product_id) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.deleteProduct(product_id);
+        });
+        this.useDeleteFolderProduct = (folder_id, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.deleteFolderProduct(folder_id, create_by);
+        });
+        this.useDeleteInventoryProduct = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.deleteInventoryProduct(inventory_id, create_by);
         });
     }
 }

@@ -13,37 +13,63 @@ exports.ProductControllers = void 0;
 class ProductControllers {
     constructor(useCase) {
         this.useCase = useCase;
-        this.searchAllProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const { body } = req;
-            const Products = yield this.useCase.useSearchAllProducts(body.create_by);
+        this.getProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const { params, query } = req;
+            const Products = yield this.useCase.useGetProducts(params.create_by, {
+                page: Number(query.page),
+            });
             return res.json(Products);
         });
-        this.searchInventoryProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const { body } = req;
-            const Products = yield this.useCase.useSearchInventoryProducts(body.create_by, body.inventory_id);
+        this.getAProduct = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const { params } = req;
+            const Products = yield this.useCase.useGetAProduct(params.product_id, params.create_by);
             return res.json(Products);
         });
-        this.searchFolderProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const { body } = req;
-            const Products = yield this.useCase.useSearchFolderProducts(body.folder_uuid, body.create_by);
+        this.getFolderProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const { params, query } = req;
+            const Products = yield this.useCase.useGetFolderProducts(params.folder_id, params.create_by, {
+                page: Number(query.page),
+            });
             return res.json(Products);
         });
-        this.searchAProduct = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const { body } = req;
-            const Products = yield this.useCase.useSearchAProduct(body.product_uuid, body.create_by);
+        this.getInventoryProducts = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const { params, query } = req;
+            const Products = yield this.useCase.useGetInventoryProducts(params.create_by, params.inventory_id, {
+                page: Number(query.page),
+            });
             return res.json(Products);
+        });
+        this.searchFolderProducts = ({ query, params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const results = yield this.useCase.useSearchFolderProducts(String(query.search), String(params.create_by), String(params.folder_id));
+            return res.json(results);
+        });
+        this.searchInventoryProducts = ({ query, params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const results = yield this.useCase.useSearchInventoryProducts(String(query.search), String(params.create_by), String(params.inventory_id));
+            return res.json(results);
+        });
+        this.searchProducts = ({ query, params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const results = yield this.useCase.useSearchProducts(String(query.search), String(params.create_by));
+            return res.json(results);
         });
         this.createProduct = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
             const Product = yield this.useCase.useCreateProduct(body);
             return res.json(Product);
         });
         this.updateProduct = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
-            const Product = yield this.useCase.useUpdateProduct(body, body.product_uuid);
+            const Product = yield this.useCase.useUpdateProduct(body, body.product_id);
             return res.json(Product);
         });
         this.deleteProduct = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
-            const Product = yield this.useCase.useDeleteProduct(params.product_uuid);
+            const Product = yield this.useCase.useDeleteProduct(params.product_id);
             return res.json(Product);
+        });
+        this.deleteFolderProduct = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const data = yield this.useCase.useDeleteFolderProduct(params.folder_id, params.create_by);
+            return res.json(data);
+        });
+        this.deleteInventoryProduct = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const data = yield this.useCase.useDeleteInventoryProduct(params.inventory_id, params.create_by);
+            return res.json(data);
         });
     }
 }

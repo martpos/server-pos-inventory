@@ -14,21 +14,24 @@ const value_1 = require("../domain/value");
 class FoldersUseCase {
     constructor(Folder) {
         this.Folder = Folder;
-        //search all
-        this.useSearchAllFolders = (create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Folder.searchAllFolders(create_by);
+        this.useGetFolders = (create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.getFolders(create_by);
         });
-        this.useSearchInventoryFolders = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Folder.searchInventoryFolders(inventory_id, create_by);
+        this.useGetInventoryFolders = (inventory_id, create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.getInventoryFolders(inventory_id, create_by, (paginate = { page: paginate.page }));
         });
-        //search one
-        this.useSearchAFolder = (folder_uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Folder.searchAFolder(folder_uuid, create_by);
+        this.useGetAFolder = (folder_uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.getAFolder(folder_uuid, create_by);
         });
-        this.useSearchForAnInventoryFolder = (folder_uuid, create_by, inventory_id) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Folder.searchForAnInventoryFolder(folder_uuid, create_by, inventory_id);
+        this.useGetForAnInventoryFolder = (folder_uuid, create_by, inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.getForAnInventoryFolder(folder_uuid, create_by, inventory_id);
         });
-        //crud
+        this.useSearchInventoryFolders = (query, create_by, inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.searchInventoryFolders(query, create_by, inventory_id);
+        });
+        this.useSearchFolders = (query, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.searchFolders(query, create_by);
+        });
         this.useCreate = (data) => __awaiter(this, void 0, void 0, function* () {
             const invValue = new value_1.FolderValue(data);
             return yield this.Folder.createFolder(invValue);
@@ -38,6 +41,9 @@ class FoldersUseCase {
         });
         this.useDelete = (folder_uuid) => __awaiter(this, void 0, void 0, function* () {
             return yield this.Folder.deleteFolder(folder_uuid);
+        });
+        this.useDeleteInventoryFolders = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.deleteInventoryFolders(inventory_id, create_by);
         });
     }
 }
