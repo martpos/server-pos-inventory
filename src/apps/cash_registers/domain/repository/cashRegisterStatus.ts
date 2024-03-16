@@ -8,6 +8,12 @@ export type status = {
 };
 
 export interface cashRegisterStatusRepository {
+  getCashRegistersStatus: (auth: {
+    auth: {
+      id: string;
+    };
+  }) => Promise<any>;
+  getACashRegisterStatus: (data: status) => Promise<any>;
   openCashRegister: (data: cashRegisterStatus) => Promise<any>;
   closedCashRegister: (data: status) => Promise<any>;
 }
