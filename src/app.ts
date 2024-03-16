@@ -5,12 +5,13 @@ import {
   FolderRoute,
   ProductRoute,
   CashRegistersRoute,
+  CashRegistersStatusRoute,
 } from "./apps";
 
 type name = "fo" | "in" | "pr" | "cr";
 
 function endpoint(name: name) {
-  const entry_point = "/api/pos";
+  const entry_point = "/api/pos/v1";
   if (name === "fo") {
     return `${entry_point}/folder`;
   }
@@ -45,6 +46,7 @@ app.use(endpoint("fo"), FolderRoute);
 app.use(endpoint("in"), InvRoute);
 app.use(endpoint("pr"), ProductRoute);
 app.use(endpoint("cr"), CashRegistersRoute);
+app.use(endpoint("cr") + "/status", CashRegistersStatusRoute);
 app.use("/", (_req: Request, res: Response) => {
   res.send("Mart Pos - API POS");
 });
