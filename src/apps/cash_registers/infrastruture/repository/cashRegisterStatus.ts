@@ -22,9 +22,7 @@ export class CashRegisterStatusMongoRepository
       "auth.id": data.auth.id,
       cash_register_id: data.cash_register_id,
     });
-    return {
-      ...cashRegistersStatus,
-    };
+    return cashRegistersStatus;
   }
   async getACashRegisterStatus(data: status): Promise<any> {
     if (data.auth.id === undefined || data.cash_register_id === undefined) {
@@ -42,9 +40,7 @@ export class CashRegisterStatusMongoRepository
       cash_register_id: data.cash_register_id,
       "auth.id": data.auth.id,
     });
-    return {
-      ...aCashRegisterStatus,
-    };
+    return aCashRegisterStatus;
   }
   async openCashRegister(data: cashRegisterStatus): Promise<any> {
     if (data.auth.id === undefined || data.cash_register_id === undefined) {

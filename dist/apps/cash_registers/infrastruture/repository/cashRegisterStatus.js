@@ -27,7 +27,7 @@ class CashRegisterStatusMongoRepository {
                 "auth.id": data.auth.id,
                 cash_register_id: data.cash_register_id,
             });
-            return Object.assign({}, cashRegistersStatus);
+            return cashRegistersStatus;
         });
     }
     getACashRegisterStatus(data) {
@@ -48,7 +48,7 @@ class CashRegisterStatusMongoRepository {
                 cash_register_id: data.cash_register_id,
                 "auth.id": data.auth.id,
             });
-            return Object.assign({}, aCashRegisterStatus);
+            return aCashRegisterStatus;
         });
     }
     openCashRegister(data) {
