@@ -85,7 +85,7 @@ class CashRegisterStatusMongoRepository {
                         date: Date.now(),
                     },
                 },
-            }, { new: true });
+            });
             return {
                 status: 200,
                 close,
