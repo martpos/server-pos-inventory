@@ -8,12 +8,8 @@ import { CashRegisterStatus } from "../models/cashRegisterStatus";
 export class CashRegisterStatusMongoRepository
   implements cashRegisterStatusRepository
 {
-  async getCashRegistersStatus(auth: {
-    auth: {
-      id: string;
-    };
-  }): Promise<any> {
-    if (auth.auth.id === undefined) {
+  async getCashRegistersStatus(data: status): Promise<any> {
+    if (data.auth.id === undefined) {
       return {
         status: 404,
         auth: {
@@ -23,7 +19,8 @@ export class CashRegisterStatusMongoRepository
       };
     }
     const cashRegistersStatus = await CashRegisterStatus.paginate({
-      "auth.id": auth.auth.id,
+      "auth.id": data.auth.id,
+      cash_register_id: data.cash_register_id,
     });
     return {
       ...cashRegistersStatus,

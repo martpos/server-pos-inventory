@@ -14,8 +14,8 @@ const cashRegisterStatus_1 = require("../domain/values/cashRegisterStatus");
 class CashRegistersStatusUseCase {
     constructor(cashRegisterStatus) {
         this.cashRegisterStatus = cashRegisterStatus;
-        this.UseGetCashRegistersStatus = (auth) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.cashRegisterStatus.getCashRegistersStatus(auth);
+        this.UseGetCashRegistersStatus = (data) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.cashRegisterStatus.getCashRegistersStatus(data);
         });
         this.UseAGetCashRegisterStatus = (data) => __awaiter(this, void 0, void 0, function* () {
             return yield this.cashRegisterStatus.getACashRegisterStatus(data);

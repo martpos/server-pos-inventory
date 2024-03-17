@@ -12,9 +12,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CashRegisterStatusMongoRepository = void 0;
 const cashRegisterStatus_1 = require("../models/cashRegisterStatus");
 class CashRegisterStatusMongoRepository {
-    getCashRegistersStatus(auth) {
+    getCashRegistersStatus(data) {
         return __awaiter(this, void 0, void 0, function* () {
-            if (auth.auth.id === undefined) {
+            if (data.auth.id === undefined) {
                 return {
                     status: 404,
                     auth: {
@@ -24,7 +24,8 @@ class CashRegisterStatusMongoRepository {
                 };
             }
             const cashRegistersStatus = yield cashRegisterStatus_1.CashRegisterStatus.paginate({
-                "auth.id": auth.auth.id,
+                "auth.id": data.auth.id,
+                cash_register_id: data.cash_register_id,
             });
             return Object.assign({}, cashRegistersStatus);
         });

@@ -9,12 +9,8 @@ export class CashRegistersStatusUseCase {
   constructor(
     private readonly cashRegisterStatus: cashRegisterStatusRepository
   ) {}
-  public UseGetCashRegistersStatus = async (auth: {
-    auth: {
-      id: string;
-    };
-  }) => {
-    return await this.cashRegisterStatus.getCashRegistersStatus(auth);
+  public UseGetCashRegistersStatus = async (data: status) => {
+    return await this.cashRegisterStatus.getCashRegistersStatus(data);
   };
   public UseAGetCashRegisterStatus = async (data: status) => {
     return await this.cashRegisterStatus.getACashRegisterStatus(data);
