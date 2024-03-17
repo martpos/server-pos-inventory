@@ -79,13 +79,13 @@ class CashRegisterStatusMongoRepository {
                 "auth.id": data.auth.id,
             }, {
                 status: false,
-                details: {
-                    close: {
+                $set: {
+                    "details.close": {
                         status: true,
                         date: Date.now(),
                     },
                 },
-            });
+            }, { new: true });
             return {
                 status: 200,
                 close,
