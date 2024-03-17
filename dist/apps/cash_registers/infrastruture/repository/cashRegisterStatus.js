@@ -26,10 +26,7 @@ class CashRegisterStatusMongoRepository {
             const cashRegistersStatus = yield cashRegisterStatus_1.CashRegisterStatus.paginate({
                 "auth.id": auth.auth.id,
             });
-            return {
-                status: 200,
-                cashRegistersStatus,
-            };
+            return Object.assign({}, cashRegistersStatus);
         });
     }
     getACashRegisterStatus(data) {

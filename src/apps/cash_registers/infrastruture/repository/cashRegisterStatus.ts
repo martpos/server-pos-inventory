@@ -26,8 +26,7 @@ export class CashRegisterStatusMongoRepository
       "auth.id": auth.auth.id,
     });
     return {
-      status: 200,
-      cashRegistersStatus,
+      ...cashRegistersStatus,
     };
   }
   async getACashRegisterStatus(data: status): Promise<any> {
