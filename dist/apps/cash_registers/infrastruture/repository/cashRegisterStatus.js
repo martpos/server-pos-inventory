@@ -32,25 +32,22 @@ class CashRegisterStatusMongoRepository {
     getACashRegisterStatus(data) {
         var _a, _b;
         return __awaiter(this, void 0, void 0, function* () {
-            if (data.auth.id === undefined ||
-                data.cash_register_status_ref === undefined) {
+            if (data.auth.id === undefined || data.cash_register_id === undefined) {
                 return {
                     status: 404,
                     auth: {
                         id: (_a = data.auth.id) !== null && _a !== void 0 ? _a : "required",
                     },
-                    cash_register_status_ref: (_b = data.cash_register_status_ref) !== null && _b !== void 0 ? _b : "required",
+                    cash_register_id: (_b = data.cash_register_id) !== null && _b !== void 0 ? _b : "required",
                     message: "Properties required",
                 };
             }
             const aCashRegisterStatus = yield cashRegisterStatus_1.CashRegisterStatus.findOne({
-                ref: data.cash_register_status_ref,
+                status: true,
+                cash_register_id: data.cash_register_id,
                 "auth.id": data.auth.id,
             });
-            return {
-                status: 200,
-                aCashRegisterStatus,
-            };
+            return Object.assign({}, aCashRegisterStatus);
         });
     }
     openCashRegister(data) {
@@ -75,7 +72,11 @@ class CashRegisterStatusMongoRepository {
     }
     closedCashRegister(data) {
         return __awaiter(this, void 0, void 0, function* () {
-            const close = yield cashRegisterStatus_1.CashRegisterStatus.findOneAndUpdate({ ref: data.cash_register_status_ref, "auth.id": data.auth.id }, {
+            const close = yield cashRegisterStatus_1.CashRegisterStatus.findOneAndUpdate({
+                status: true,
+                cash_register_id: data.cash_register_id,
+                "auth.id": data.auth.id,
+            }, {
                 status: false,
                 details: {
                     close: {

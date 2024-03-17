@@ -30,26 +30,23 @@ export class CashRegisterStatusMongoRepository
     };
   }
   async getACashRegisterStatus(data: status): Promise<any> {
-    if (
-      data.auth.id === undefined ||
-      data.cash_register_status_ref === undefined
-    ) {
+    if (data.auth.id === undefined || data.cash_register_id === undefined) {
       return {
         status: 404,
         auth: {
           id: data.auth.id ?? "required",
         },
-        cash_register_status_ref: data.cash_register_status_ref ?? "required",
+        cash_register_id: data.cash_register_id ?? "required",
         message: "Properties required",
       };
     }
     const aCashRegisterStatus = await CashRegisterStatus.findOne({
-      ref: data.cash_register_status_ref,
+      status: true,
+      cash_register_id: data.cash_register_id,
       "auth.id": data.auth.id,
     });
     return {
-      status: 200,
-      aCashRegisterStatus,
+      ...aCashRegisterStatus,
     };
   }
   async openCashRegister(data: cashRegisterStatus): Promise<any> {
@@ -71,7 +68,11 @@ export class CashRegisterStatusMongoRepository
   }
   async closedCashRegister(data: status): Promise<any> {
     const close = await CashRegisterStatus.findOneAndUpdate(
-      { ref: data.cash_register_status_ref, "auth.id": data.auth.id },
+      {
+        status: true,
+        cash_register_id: data.cash_register_id,
+        "auth.id": data.auth.id,
+      },
       {
         status: false,
         details: {

@@ -1,7 +1,7 @@
 import { cashRegisterStatus } from "../entity/cashRegisterStatus";
 
 export type status = {
-  cash_register_status_ref: string;
+  cash_register_id: string;
   auth: {
     id: string;
   };
