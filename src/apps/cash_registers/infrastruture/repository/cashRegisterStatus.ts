@@ -18,10 +18,16 @@ export class CashRegisterStatusMongoRepository
         message: "Properties required",
       };
     }
-    const cashRegistersStatus = await CashRegisterStatus.paginate({
-      "auth.id": data.auth.id,
-      cash_register_id: data.cash_register_id,
-    });
+    const cashRegistersStatus = await CashRegisterStatus.paginate(
+      {
+        "auth.id": data.auth.id,
+        cash_register_id: data.cash_register_id,
+      },
+      {
+        page: data.paginate?.page ?? 1,
+        limit: data.paginate?.limit ?? 10,
+      }
+    );
     return cashRegistersStatus;
   }
   async getACashRegisterStatus(data: status): Promise<any> {

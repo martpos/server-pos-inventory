@@ -1,6 +1,10 @@
 import { cashRegisterStatus } from "../entity/cashRegisterStatus";
 
 export type status = {
+  paginate?: {
+    page?: number;
+    limit?: number;
+  };
   cash_register_id: string;
   auth: {
     id: string;
