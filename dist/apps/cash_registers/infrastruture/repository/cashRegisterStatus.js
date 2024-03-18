@@ -13,6 +13,7 @@ exports.CashRegisterStatusMongoRepository = void 0;
 const cashRegisterStatus_1 = require("../models/cashRegisterStatus");
 class CashRegisterStatusMongoRepository {
     getCashRegistersStatus(data) {
+        var _a, _b, _c, _d;
         return __awaiter(this, void 0, void 0, function* () {
             if (data.auth.id === undefined) {
                 return {
@@ -26,6 +27,9 @@ class CashRegisterStatusMongoRepository {
             const cashRegistersStatus = yield cashRegisterStatus_1.CashRegisterStatus.paginate({
                 "auth.id": data.auth.id,
                 cash_register_id: data.cash_register_id,
+            }, {
+                page: (_b = (_a = data.paginate) === null || _a === void 0 ? void 0 : _a.page) !== null && _b !== void 0 ? _b : 1,
+                limit: (_d = (_c = data.paginate) === null || _c === void 0 ? void 0 : _c.limit) !== null && _d !== void 0 ? _d : 10,
             });
             return cashRegistersStatus;
         });
