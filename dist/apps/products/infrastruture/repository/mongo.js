@@ -20,6 +20,15 @@ class MongoRepository {
             return yield product_schema_1.ProductModel.paginate({ create_by }, { page: paginate.page });
         });
     }
+    getProductsFromInventories(data) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const inventoryIds = data.map((item) => item.inventory_id);
+            const res = yield product_schema_1.ProductModel.paginate({
+                inventory_id: { $in: inventoryIds },
+            }, { limit: 100 });
+            return res;
+        });
+    }
     getInventoryProducts(create_by, inventory_id, paginate) {
         var _a;
         return __awaiter(this, void 0, void 0, function* () {

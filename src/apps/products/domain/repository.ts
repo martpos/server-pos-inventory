@@ -8,6 +8,11 @@ interface get {
     inventory_id: string,
     paginate: { page: number }
   ): Promise<any>;
+  getProductsFromInventories: (
+    data: {
+      inventory_id: string;
+    }[]
+  ) => Promise<any>;
   getFolderProducts(
     folder_id: string,
     create_by: string,

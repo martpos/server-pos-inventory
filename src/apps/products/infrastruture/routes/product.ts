@@ -20,6 +20,7 @@ const {
   deleteProduct,
   deleteFolderProduct,
   deleteInventoryProduct,
+  getProductsFromInventories,
 } = new Controllers(folderUseCase);
 
 const c = "create_by";
@@ -38,6 +39,7 @@ ProductRoute.get(
 ); // query - search
 ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
 ProductRoute.post("/createProduct", createProduct);
+ProductRoute.post("/getProductsFromInventories", getProductsFromInventories);
 ProductRoute.put("/updateProduct", updateProduct);
 ProductRoute.delete("/product/:product_id", deleteProduct);
 ProductRoute.delete(`/folderProducts/:${c}/:${f}`, deleteFolderProduct);

@@ -13,6 +13,18 @@ export class MongoRepository implements ProductRepository {
   ): Promise<any> {
     return await ProductModel.paginate({ create_by }, { page: paginate.page });
   }
+  async getProductsFromInventories(
+    data: { inventory_id: string }[]
+  ): Promise<any> {
+    const inventoryIds = data.map((item) => item.inventory_id);
+    const res = await ProductModel.paginate(
+      {
+        inventory_id: { $in: inventoryIds },
+      },
+      { limit: 100 }
+    );
+    return res;
+  }
   async getInventoryProducts(
     create_by: string,
     inventory_id: string,

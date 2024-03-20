@@ -10,6 +10,13 @@ export class ProductControllers {
     });
     return res.json(Products);
   };
+  public getProductsFromInventories = async (req: Request, res: Response) => {
+    const Products = await this.useCase.useGetProductsFromInventories(
+      req.body.data
+    );
+    return res.json(Products);
+  };
+
   public getAProduct = async (req: Request, res: Response) => {
     const { params } = req;
     const Products = await this.useCase.useGetAProduct(

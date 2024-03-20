@@ -20,6 +20,10 @@ class ProductControllers {
             });
             return res.json(Products);
         });
+        this.getProductsFromInventories = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const Products = yield this.useCase.useGetProductsFromInventories(req.body.data);
+            return res.json(Products);
+        });
         this.getAProduct = (req, res) => __awaiter(this, void 0, void 0, function* () {
             const { params } = req;
             const Products = yield this.useCase.useGetAProduct(params.product_id, params.create_by);

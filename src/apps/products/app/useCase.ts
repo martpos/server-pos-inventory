@@ -17,6 +17,13 @@ export class ProductUseCase {
   public useGetAProduct = async (product_id: string, create_by: string) => {
     return await this.Products.getAProduct(product_id, create_by);
   };
+  public useGetProductsFromInventories = async (
+    data: {
+      inventory_id: string;
+    }[]
+  ) => {
+    return await this.Products.getProductsFromInventories(data);
+  };
   public useGetInventoryProducts = async (
     create_by: string,
     inventory_id: string,

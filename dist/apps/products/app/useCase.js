@@ -20,6 +20,9 @@ class ProductUseCase {
         this.useGetAProduct = (product_id, create_by) => __awaiter(this, void 0, void 0, function* () {
             return yield this.Products.getAProduct(product_id, create_by);
         });
+        this.useGetProductsFromInventories = (data) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Products.getProductsFromInventories(data);
+        });
         this.useGetInventoryProducts = (create_by, inventory_id, paginate) => __awaiter(this, void 0, void 0, function* () {
             return yield this.Products.getInventoryProducts(create_by, inventory_id, (paginate = { page: paginate.page }));
         });

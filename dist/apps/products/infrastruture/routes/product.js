@@ -8,7 +8,7 @@ const controllers_1 = require("../controllers");
 exports.ProductRoute = (0, express_1.Router)();
 const MongoFolderRepository = new mongo_1.MongoRepository();
 const folderUseCase = new useCase_1.ProductUseCase(MongoFolderRepository);
-const { getAProduct, getFolderProducts, getInventoryProducts, getProducts, searchProducts, searchFolderProducts, searchInventoryProducts, createProduct, updateProduct, deleteProduct, deleteFolderProduct, deleteInventoryProduct, } = new controllers_1.ProductControllers(folderUseCase);
+const { getAProduct, getFolderProducts, getInventoryProducts, getProducts, searchProducts, searchFolderProducts, searchInventoryProducts, createProduct, updateProduct, deleteProduct, deleteFolderProduct, deleteInventoryProduct, getProductsFromInventories, } = new controllers_1.ProductControllers(folderUseCase);
 const c = "create_by";
 const i = "inventory_id";
 const f = "folder_id";
@@ -21,6 +21,7 @@ exports.ProductRoute.get(`/search/folderProducts/:${c}/:${f}`, searchFolderProdu
 exports.ProductRoute.get(`/search/inventoryProducts/:${c}/:${i}`, searchInventoryProducts); // query - search
 exports.ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
 exports.ProductRoute.post("/createProduct", createProduct);
+exports.ProductRoute.post("/getProductsFromInventories", getProductsFromInventories);
 exports.ProductRoute.put("/updateProduct", updateProduct);
 exports.ProductRoute.delete("/product/:product_id", deleteProduct);
 exports.ProductRoute.delete(`/folderProducts/:${c}/:${f}`, deleteFolderProduct);
