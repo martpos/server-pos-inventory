@@ -1,17 +1,18 @@
 import { Request, Response } from "express";
 import { InventoryUseCase } from "../../app/use-case";
+import { Req } from "../../../../models";
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
-  public getInventories = async (req: Request, res: Response) => {
-    const { params, query } = req;
-    const Inventory = await this.useCase.useGetInventories(params.create_by, {
+  public getInventories = async (req: Req, res: Response) => {
+    const { query } = req;
+    const inventory = await this.useCase.useGetInventories(req.user?.id!, {
       page: Number(query.page),
     });
     return res.json({
       status: 204,
       message: "Complete search inventory.",
-      Inventory,
+      inventory,
     });
   };
   public getAInventory = async (req: Request, res: Response) => {
@@ -32,8 +33,11 @@ export class InventoryController {
     );
     return res.json(results);
   };
-  public createInventory = async ({ body }: Request, res: Response) => {
-    const Inventory = await this.useCase.useCreateInventory(body);
+  public createInventory = async (req: Req, res: Response) => {
+    const Inventory = await this.useCase.useCreateInventory({
+      ...req.body,
+      create_by: req.user?.id,
+    });
     return res.json({
       status: 204,
       message: "New Inventory was created successfully",

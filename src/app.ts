@@ -1,52 +1,34 @@
 import express, { Request, Response } from "express";
 import cors, { CorsOptions } from "cors";
 import {
-  InvRoute,
+  inventoryRoute,
   FolderRoute,
   ProductRoute,
   CashRegistersRoute,
   CashRegistersStatusRoute,
 } from "./apps";
-
-type name = "fo" | "in" | "pr" | "cr";
-
-function endpoint(name: name) {
-  const entry_point = "/api/pos";
-  if (name === "fo") {
-    return `${entry_point}/folder`;
-  }
-  if (name === "cr") {
-    return `${entry_point}/cash_registers`;
-  }
-  if (name === "in") {
-    return `${entry_point}/inventory`;
-  }
-  if (name === "pr") {
-    return `${entry_point}/product`;
-  } else {
-    return entry_point;
-  }
-}
+import { baseURL } from "./utilities";
+import { verifyToken } from "./middlewares/verify-token";
 
 export const app = express();
 
-const corsConfig: CorsOptions = {
-  origin: "*",
+const corsJson: CorsOptions = {
+  origin: ["http://localhost:3000"],
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
+  allowedHeaders: "Content-Type,Authorization",
 };
 
-//MIDDLEWARES
-app.use(cors(corsConfig));
+app.use(cors(corsJson));
 app.use(express.json());
+app.use(verifyToken);
 
-//ROUTES
+app.use(baseURL("/inventory"), inventoryRoute);
+app.use(baseURL("/folder"), FolderRoute);
+app.use(baseURL("/product"), ProductRoute);
+app.use(baseURL("/cash_register"), CashRegistersRoute);
+app.use(baseURL("/cash_register/status"), CashRegistersStatusRoute);
 
-app.use(endpoint("fo"), FolderRoute);
-app.use(endpoint("in"), InvRoute);
-app.use(endpoint("pr"), ProductRoute);
-app.use(endpoint("cr"), CashRegistersRoute);
-app.use(endpoint("cr") + "/status", CashRegistersStatusRoute);
 app.use("/", (_req: Request, res: Response) => {
   res.send("Mart Pos - API POS");
 });
