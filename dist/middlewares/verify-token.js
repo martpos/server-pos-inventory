@@ -33,21 +33,21 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.verifyToken = void 0;
+const jwt_1 = require("next-auth/jwt");
 const dotenv = __importStar(require("dotenv"));
 dotenv.config();
 const verifyToken = (req, res, next) => __awaiter(void 0, void 0, void 0, function* () {
     const token = req.headers.authorization;
     const secretKey = process.env.SECRET_KEY_TOKEN;
-    console.log(token, secretKey);
-    // const decoded = await decode({
-    //   token: token,
-    //   secret: secretKey,
-    // });
-    // if (decoded === null) {
-    // }
-    // req.user = decoded.user as user;
-    res.json({ message: "No session token" });
-    return;
+    const decoded = yield (0, jwt_1.decode)({
+        token: token,
+        secret: secretKey,
+    });
+    if (decoded === null) {
+        res.json({ message: "No session token" });
+        return;
+    }
+    req.user = decoded.user;
     next();
 });
 exports.verifyToken = verifyToken;

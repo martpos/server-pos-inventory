@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node dist/index.js",
     "dev": "ts-node-dev src/index.ts",
-    "tsc": "tsc"
+    "tsc": "tsc",
+    "deploy": "git add . && git commit && git push"
   },
   "keywords": [],
   "author": "jeffersonlopezmendoza343@gmail.com",
