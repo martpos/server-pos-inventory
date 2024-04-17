@@ -14,14 +14,15 @@ class InventoryController {
     constructor(useCase) {
         this.useCase = useCase;
         this.getInventories = (req, res) => __awaiter(this, void 0, void 0, function* () {
-            const { params, query } = req;
-            const Inventory = yield this.useCase.useGetInventories(params.create_by, {
+            var _a;
+            const { query } = req;
+            const inventory = yield this.useCase.useGetInventories((_a = req.user) === null || _a === void 0 ? void 0 : _a.id, {
                 page: Number(query.page),
             });
             return res.json({
                 status: 204,
                 message: "Complete search inventory.",
-                Inventory,
+                inventory,
             });
         });
         this.getAInventory = (req, res) => __awaiter(this, void 0, void 0, function* () {
@@ -33,8 +34,9 @@ class InventoryController {
             const results = yield this.useCase.useSearchInventories(String(query.search), String(params.create_by));
             return res.json(results);
         });
-        this.createInventory = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
-            const Inventory = yield this.useCase.useCreateInventory(body);
+        this.createInventory = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            var _b;
+            const Inventory = yield this.useCase.useCreateInventory(Object.assign(Object.assign({}, req.body), { create_by: (_b = req.user) === null || _b === void 0 ? void 0 : _b.id }));
             return res.json({
                 status: 204,
                 message: "New Inventory was created successfully",
