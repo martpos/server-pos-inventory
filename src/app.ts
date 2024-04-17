@@ -13,7 +13,7 @@ import { verifyToken } from "./middlewares/verify-token";
 export const app = express();
 
 const corsJson: CorsOptions = {
-  origin: ["http://localhost:3000"],
+  origin: "*",
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
   allowedHeaders: "Content-Type,Authorization",

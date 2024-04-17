@@ -11,7 +11,7 @@ const utilities_1 = require("./utilities");
 const verify_token_1 = require("./middlewares/verify-token");
 exports.app = (0, express_1.default)();
 const corsJson = {
-    origin: ["http://localhost:3000"],
+    origin: "*",
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
     allowedHeaders: "Content-Type,Authorization",
