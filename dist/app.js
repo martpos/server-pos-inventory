@@ -14,7 +14,6 @@ const corsJson = {
     origin: "*",
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
-    allowedHeaders: "Content-Type,Authorization",
 };
 exports.app.use((0, cors_1.default)(corsJson));
 exports.app.use(express_1.default.json());
