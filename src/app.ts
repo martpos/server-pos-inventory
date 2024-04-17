@@ -13,9 +13,10 @@ import { verifyToken } from "./middlewares/verify-token";
 export const app = express();
 
 const corsJson: CorsOptions = {
-  origin: "*",
+  origin: ["http://localhost:3000", "https://mart-api-system-pos.onrender.com"],
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
+  allowedHeaders: "Content-Type,Authorization",
 };
 
 app.use(cors(corsJson));
