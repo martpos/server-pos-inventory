@@ -36,23 +36,28 @@ class InventoryController {
         });
         this.createInventory = (req, res) => __awaiter(this, void 0, void 0, function* () {
             var _b;
-            const Inventory = yield this.useCase.useCreateInventory(Object.assign(Object.assign({}, req.body), { create_by: (_b = req.user) === null || _b === void 0 ? void 0 : _b.id }));
+            const inventory = yield this.useCase.useCreateInventory(Object.assign(Object.assign({}, req.body), { create_by: (_b = req.user) === null || _b === void 0 ? void 0 : _b.id }));
             return res.json({
                 status: 204,
                 message: "New Inventory was created successfully",
-                Inventory,
+                inventory,
             });
         });
         this.updateInventory = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
-            yield this.useCase.useUpdateInventory(body, body.inventory_id);
+            const inventory = yield this.useCase.useUpdateInventory(body, body.inventory_id);
             return res.json({
                 status: 204,
                 message: "Inventory has been updated",
+                inventory,
             });
         });
         this.deleteInventory = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
-            const Inventory = yield this.useCase.useDeleteInventory(params.inventory_id);
-            return res.json(Inventory);
+            const inventory = yield this.useCase.useDeleteInventory(params.inventory_id);
+            return res.json({
+                status: 204,
+                message: "Inventory has been deleted",
+                inventory,
+            });
         });
     }
 }

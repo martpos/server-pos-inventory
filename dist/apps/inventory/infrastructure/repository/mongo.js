@@ -56,13 +56,13 @@ class MongoRepository {
     }
     updateInventory(Inventory, uuid) {
         return __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield inventory_1.Inventory.findOneAndUpdate({ uuid: uuid }, Inventory);
+            const inventory = yield inventory_1.Inventory.findOneAndUpdate({ uuid: uuid }, Inventory, { new: true });
             return inventory;
         });
     }
     deleteInventory(uuid) {
         return __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield inventory_1.Inventory.findOneAndDelete({ uuid });
+            const inventory = yield inventory_1.Inventory.findOneAndDelete({ uuid }, { new: true });
             return inventory;
         });
     }

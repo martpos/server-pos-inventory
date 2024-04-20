@@ -46,12 +46,16 @@ export class MongoRepository implements InventoryRepository {
   async updateInventory(Inventory: Inventory, uuid: string): Promise<any> {
     const inventory = await InventoryModel.findOneAndUpdate(
       { uuid: uuid },
-      Inventory
+      Inventory,
+      { new: true }
     );
     return inventory;
   }
   async deleteInventory(uuid: string): Promise<any> {
-    const inventory = await InventoryModel.findOneAndDelete({ uuid });
+    const inventory = await InventoryModel.findOneAndDelete(
+      { uuid },
+      { new: true }
+    );
     return inventory;
   }
 }
