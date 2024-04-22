@@ -1,7 +1,7 @@
-import { Inventory } from "./entity";
+import { Inventory, paginate } from "./entity";
 
 interface get {
-  getInventories(create_by: string, paginate: { page: number }): Promise<any>;
+  getInventories(create_by: string, paginate: paginate): Promise<any>;
   getAInventory(inventory_id: string, create_by: string): Promise<any>;
 }
 interface search {

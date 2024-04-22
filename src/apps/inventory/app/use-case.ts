@@ -1,16 +1,11 @@
 import { InventoryRepository } from "../domain/repository";
-import { Inventory } from "../domain/entity";
+import { Inventory, paginate } from "../domain/entity";
 import { InventoryValue } from "../domain/value";
 
 export class InventoryUseCase {
   constructor(private readonly Inventory: InventoryRepository) {}
-  public useGetInventories = async (
-    create_by: string,
-    paginate: { page: number }
-  ) => {
-    const invCreated = await this.Inventory.getInventories(create_by, {
-      page: paginate.page,
-    });
+  public useGetInventories = async (create_by: string, Paginate: paginate) => {
+    const invCreated = await this.Inventory.getInventories(create_by, Paginate);
     return invCreated;
   };
   public useGetAInventory = async (inventory_id: string, create_by: string) => {

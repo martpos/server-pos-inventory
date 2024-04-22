@@ -8,6 +8,7 @@ export class InventoryController {
     const { query } = req;
     const inventory = await this.useCase.useGetInventories(req.user?.id!, {
       page: Number(query.page),
+      limit: Number(query.limit),
     });
     return res.json({
       status: 204,
@@ -34,15 +35,23 @@ export class InventoryController {
     return res.json(results);
   };
   public createInventory = async (req: Req, res: Response) => {
-    const inventory = await this.useCase.useCreateInventory({
-      ...req.body,
-      create_by: req.user?.id,
-    });
-    return res.json({
-      status: 204,
-      message: "New Inventory was created successfully",
-      inventory,
-    });
+    try {
+      const inventory = await this.useCase.useCreateInventory({
+        ...req.body,
+        create_by: req.user?.id,
+      });
+      return res.status(201).json({
+        code: 201,
+        message: "Inventory created successfully",
+        inventory,
+      });
+    } catch (error: any) {
+      return res.status(400).json({
+        code: 400,
+        type: "inventory",
+        message: `${error.errors.name.path} is required`,
+      });
+    }
   };
   public updateInventory = async ({ body }: Request, res: Response) => {
     const inventory = await this.useCase.useUpdateInventory(

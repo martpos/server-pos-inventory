@@ -1,4 +1,4 @@
-import { Inventory } from "../../domain/entity";
+import { Inventory, paginate } from "../../domain/entity";
 import { InventoryRepository } from "../../domain/repository";
 import { Inventory as InventoryModel } from "../models/inventory";
 
@@ -29,13 +29,10 @@ export class MongoRepository implements InventoryRepository {
       message: "Complete search inventory.",
     };
   }
-  async getInventories(
-    create_by: string,
-    paginate: { page: number }
-  ): Promise<any> {
+  async getInventories(create_by: string, paginate: paginate): Promise<any> {
     const inventory = await InventoryModel.paginate(
       { create_by },
-      { page: paginate.page }
+      { page: paginate.page, limit: paginate.limit }
     );
     return inventory;
   }
