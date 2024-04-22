@@ -14,10 +14,8 @@ const value_1 = require("../domain/value");
 class InventoryUseCase {
     constructor(Inventory) {
         this.Inventory = Inventory;
-        this.useGetInventories = (create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.getInventories(create_by, {
-                page: paginate.page,
-            });
+        this.useGetInventories = (create_by, Paginate) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.getInventories(create_by, Paginate);
             return invCreated;
         });
         this.useGetAInventory = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {

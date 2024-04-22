@@ -18,6 +18,7 @@ class InventoryController {
             const { query } = req;
             const inventory = yield this.useCase.useGetInventories((_a = req.user) === null || _a === void 0 ? void 0 : _a.id, {
                 page: Number(query.page),
+                limit: Number(query.limit),
             });
             return res.json({
                 status: 204,
@@ -36,12 +37,21 @@ class InventoryController {
         });
         this.createInventory = (req, res) => __awaiter(this, void 0, void 0, function* () {
             var _b;
-            const inventory = yield this.useCase.useCreateInventory(Object.assign(Object.assign({}, req.body), { create_by: (_b = req.user) === null || _b === void 0 ? void 0 : _b.id }));
-            return res.json({
-                status: 204,
-                message: "New Inventory was created successfully",
-                inventory,
-            });
+            try {
+                const inventory = yield this.useCase.useCreateInventory(Object.assign(Object.assign({}, req.body), { create_by: (_b = req.user) === null || _b === void 0 ? void 0 : _b.id }));
+                return res.status(201).json({
+                    code: 201,
+                    message: "Inventory created successfully",
+                    inventory,
+                });
+            }
+            catch (error) {
+                return res.status(400).json({
+                    code: 400,
+                    type: "inventory",
+                    message: `${error.errors.name.path} is required`,
+                });
+            }
         });
         this.updateInventory = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
             const inventory = yield this.useCase.useUpdateInventory(body, body.inventory_id);

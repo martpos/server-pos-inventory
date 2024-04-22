@@ -44,7 +44,7 @@ class MongoRepository {
     }
     getInventories(create_by, paginate) {
         return __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield inventory_1.Inventory.paginate({ create_by }, { page: paginate.page });
+            const inventory = yield inventory_1.Inventory.paginate({ create_by }, { page: paginate.page, limit: paginate.limit });
             return inventory;
         });
     }

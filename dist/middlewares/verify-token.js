@@ -39,15 +39,27 @@ dotenv.config();
 const verifyToken = (req, res, next) => __awaiter(void 0, void 0, void 0, function* () {
     const token = req.headers.authorization;
     const secretKey = process.env.SECRET_KEY_TOKEN;
-    const decoded = yield (0, jwt_1.decode)({
-        token: token,
-        secret: secretKey,
-    });
-    if (decoded === null) {
-        res.json({ message: "No session token" });
+    if (secretKey === undefined) {
+        throw new Error("Secret token not defined");
+    }
+    if (token === undefined) {
+        res
+            .status(403)
+            .json({ code: 403, message: "Session is required", type: "auth" });
         return;
     }
-    req.user = decoded.user;
-    next();
+    try {
+        const decoded = yield (0, jwt_1.decode)({
+            token: token,
+            secret: secretKey,
+        });
+        req.user = decoded === null || decoded === void 0 ? void 0 : decoded.user;
+        next();
+    }
+    catch (error) {
+        res
+            .status(401)
+            .json({ code: 401, message: "No session auth", type: "auth" });
+    }
 });
 exports.verifyToken = verifyToken;
