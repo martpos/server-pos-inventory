@@ -12,14 +12,28 @@ export const verifyToken = async (
 ) => {
   const token = req.headers.authorization;
   const secretKey = process.env.SECRET_KEY_TOKEN as string;
-  const decoded = await decode({
-    token: token,
-    secret: secretKey,
-  });
-  if (decoded === null) {
-    res.json({ message: "No session token" });
+
+  if (secretKey === undefined) {
+    throw new Error("Secret token not defined");
+  }
+
+  if (token === undefined) {
+    res
+      .status(403)
+      .json({ code: 403, message: "Session is required", type: "auth" });
     return;
   }
-  req.user = decoded.user as user;
-  next();
+
+  try {
+    const decoded = await decode({
+      token: token,
+      secret: secretKey,
+    });
+    req.user = decoded?.user as user;
+    next();
+  } catch (error: any) {
+    res
+      .status(401)
+      .json({ code: 401, message: "No session auth", type: "auth" });
+  }
 };
