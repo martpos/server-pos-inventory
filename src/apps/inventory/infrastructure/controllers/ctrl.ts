@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
 import { InventoryUseCase } from "../../app/use-case";
 import { Req } from "../../../../models";
+import { capitalizeFirstLetter } from "../../../../utilities";
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
   public getInventories = async (req: Req, res: Response) => {
-    const { query } = req;
-    const inventory = await this.useCase.useGetInventories(req.user?.id!, {
+    const { query, user } = req;
+    const inventory = await this.useCase.useGetInventories(user?.id!, {
       page: Number(query.page),
       limit: Number(query.limit),
     });
@@ -16,14 +17,43 @@ export class InventoryController {
       inventory,
     });
   };
-  public getAInventory = async (req: Request, res: Response) => {
-    const { params } = req;
-    const Inventory: any = await this.useCase.useGetAInventory(
-      params.inventory_id,
-      params.create_by
-    );
-    return res.json(Inventory);
+
+  public getAInventory = async (req: Req, res: Response) => {
+    const { params, user } = req;
+
+    if (params.id === undefined) {
+      return res.status(403).json({
+        code: 403,
+        message: "Inventory ID is required",
+        inventory: null,
+      });
+    }
+
+    const inventory: any = await this.useCase.useGetAInventory(params.id);
+
+    if (inventory === null) {
+      return res.status(404).json({
+        code: 404,
+        message: "Inventory not found",
+        inventory: null,
+      });
+    }
+
+    if (inventory?.create_by !== user?.id!) {
+      return res.status(401).json({
+        code: 401,
+        message: "Unauthorized access this inventory",
+        inventory: null,
+      });
+    }
+
+    return res.status(200).json({
+      code: 200,
+      message: "Inventory was obtained correctly",
+      inventory,
+    });
   };
+
   public searchInventories = async (
     { query, params }: Request,
     res: Response
@@ -37,8 +67,9 @@ export class InventoryController {
   public createInventory = async (req: Req, res: Response) => {
     try {
       const inventory = await this.useCase.useCreateInventory({
-        ...req.body,
-        create_by: req.user?.id,
+        name: capitalizeFirstLetter(req.body.name),
+        description: req.body.description || null,
+        create_by: req.user?.id!,
       });
       return res.status(201).json({
         code: 201,

@@ -8,11 +8,8 @@ export class InventoryUseCase {
     const invCreated = await this.Inventory.getInventories(create_by, Paginate);
     return invCreated;
   };
-  public useGetAInventory = async (inventory_id: string, create_by: string) => {
-    const invCreated = await this.Inventory.getAInventory(
-      inventory_id,
-      create_by
-    );
+  public useGetAInventory = async (inventory_id: string) => {
+    const invCreated = await this.Inventory.getAInventory(inventory_id);
     return invCreated;
   };
   public useSearchInventories = async (query: string, create_by: string) => {

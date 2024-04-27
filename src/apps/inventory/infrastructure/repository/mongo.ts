@@ -14,20 +14,10 @@ export class MongoRepository implements InventoryRepository {
     });
     return results;
   }
-  async getAInventory(uuid: string, create_by: string): Promise<any> {
+
+  async getAInventory(uuid: string): Promise<any> {
     const inventory = await InventoryModel.findOne({ uuid });
-    if (inventory?.create_by !== create_by) {
-      return {
-        status: 401,
-        message: "Unauthorized access",
-        inventory: null,
-      };
-    }
-    return {
-      inventory,
-      status: 204,
-      message: "Complete search inventory.",
-    };
+    return inventory;
   }
   async getInventories(create_by: string, paginate: paginate): Promise<any> {
     const inventory = await InventoryModel.paginate(
