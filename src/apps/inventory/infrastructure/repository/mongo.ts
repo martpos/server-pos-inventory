@@ -22,7 +22,7 @@ export class MongoRepository implements InventoryRepository {
   async getInventories(create_by: string, paginate: paginate): Promise<any> {
     const inventory = await InventoryModel.paginate(
       { create_by },
-      { page: paginate.page, limit: paginate.limit }
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
     );
     return inventory;
   }
