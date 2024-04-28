@@ -17,8 +17,8 @@ class FoldersUseCase {
         this.useGetFolders = (create_by) => __awaiter(this, void 0, void 0, function* () {
             return yield this.Folder.getFolders(create_by);
         });
-        this.useGetInventoryFolders = (inventory_id, create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Folder.getInventoryFolders(inventory_id, create_by, (paginate = { page: paginate.page }));
+        this.useGetInventoryFolders = (inventory_id, paginate) => __awaiter(this, void 0, void 0, function* () {
+            return yield this.Folder.getInventoryFolders(inventory_id, paginate);
         });
         this.useGetAFolder = (folder_uuid, create_by) => __awaiter(this, void 0, void 0, function* () {
             return yield this.Folder.getAFolder(folder_uuid, create_by);

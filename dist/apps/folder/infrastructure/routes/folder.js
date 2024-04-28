@@ -12,13 +12,13 @@ const { getFolders, getAFolder, getInventoryFolders, getForAnInventoryFolder, se
 const c = "create_by";
 const i = "inventory_id";
 const f = "folder_id";
+exports.FolderRoute.get(`/inventoryFolders/:inventory_id`, getInventoryFolders); // query - page
+exports.FolderRoute.get(`/folder/:folder_id`, getAFolder);
+exports.FolderRoute.post("/folder", createFolder);
 exports.FolderRoute.get(`/get/folders/:${c}`, getFolders);
-exports.FolderRoute.get(`/get/Afolder/:${c}/:${f}`, getAFolder);
-exports.FolderRoute.get(`/get/inventoryFolders/:${c}/:${i}`, getInventoryFolders); // query - page
 exports.FolderRoute.get(`/get/faiFolder/:${c}/:${i}/:${f}`, getForAnInventoryFolder);
 exports.FolderRoute.get(`/search/inventoryFolders/:${c}/:${i}`, searchInventoryFolders);
 exports.FolderRoute.get(`/search/folders/:${c}`, searchFolders);
-exports.FolderRoute.post("/createFolder", createFolder);
 exports.FolderRoute.put("/updateFolder", updateFolder);
 exports.FolderRoute.delete(`/inventoryFolder/:${c}/:${i}`, deleteInventoryFolder);
 exports.FolderRoute.delete(`/folder/:${f}`, deleteFolder);

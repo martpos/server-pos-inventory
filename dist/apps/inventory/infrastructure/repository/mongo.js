@@ -25,26 +25,15 @@ class MongoRepository {
             return results;
         });
     }
-    getAInventory(uuid, create_by) {
+    getAInventory(uuid) {
         return __awaiter(this, void 0, void 0, function* () {
             const inventory = yield inventory_1.Inventory.findOne({ uuid });
-            if ((inventory === null || inventory === void 0 ? void 0 : inventory.create_by) !== create_by) {
-                return {
-                    status: 401,
-                    message: "Unauthorized access",
-                    inventory: null,
-                };
-            }
-            return {
-                inventory,
-                status: 204,
-                message: "Complete search inventory.",
-            };
+            return inventory;
         });
     }
     getInventories(create_by, paginate) {
         return __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield inventory_1.Inventory.paginate({ create_by }, { page: paginate.page, limit: paginate.limit });
+            const inventory = yield inventory_1.Inventory.paginate({ create_by }, { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } });
             return inventory;
         });
     }

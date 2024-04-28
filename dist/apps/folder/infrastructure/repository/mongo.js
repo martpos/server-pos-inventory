@@ -21,30 +21,19 @@ class MongoRepository {
             return yield folder_schema_1.FolderModel.paginate({ create_by });
         });
     }
-    getInventoryFolders(inventory_id, create_by, paginate) {
-        var _a;
+    getInventoryFolders(inventory_id, paginate) {
         return __awaiter(this, void 0, void 0, function* () {
-            const folders = yield folder_schema_1.FolderModel.paginate({ inventory_id }, { page: paginate.page });
-            if (folders.docs.length === 0) {
-                return folders;
-            }
-            if (((_a = folders.docs[0]) === null || _a === void 0 ? void 0 : _a.create_by) !== create_by)
-                return Unauthorized;
-            return folders;
+            const folders = yield folder_schema_1.FolderModel.paginate({ inventory_id }, { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } });
+            const recent = yield folder_schema_1.FolderModel.find({ inventory_id })
+                .sort({ createdAt: -1 })
+                .limit(5);
+            const data = Object.assign(Object.assign({}, folders), { recent });
+            return data;
         });
     }
-    getAFolder(folder_uuid, create_by) {
+    getAFolder(folder_id, create_by) {
         return __awaiter(this, void 0, void 0, function* () {
-            const folder = yield folder_schema_1.FolderModel.findOne({ uuid: folder_uuid });
-            if (folder === null) {
-                return {
-                    status: 404,
-                    folder: null,
-                    message: "Folder Not Found",
-                };
-            }
-            if ((folder === null || folder === void 0 ? void 0 : folder.create_by) !== create_by)
-                return Unauthorized;
+            const folder = yield folder_schema_1.FolderModel.findOne({ uuid: folder_id, create_by });
             return folder;
         });
     }

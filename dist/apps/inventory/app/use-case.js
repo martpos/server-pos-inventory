@@ -18,8 +18,8 @@ class InventoryUseCase {
             const invCreated = yield this.Inventory.getInventories(create_by, Paginate);
             return invCreated;
         });
-        this.useGetAInventory = (inventory_id, create_by) => __awaiter(this, void 0, void 0, function* () {
-            const invCreated = yield this.Inventory.getAInventory(inventory_id, create_by);
+        this.useGetAInventory = (inventory_id) => __awaiter(this, void 0, void 0, function* () {
+            const invCreated = yield this.Inventory.getAInventory(inventory_id);
             return invCreated;
         });
         this.useSearchInventories = (query, create_by) => __awaiter(this, void 0, void 0, function* () {
