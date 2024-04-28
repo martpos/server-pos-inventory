@@ -1,5 +1,5 @@
 import { Folder } from "../../domain/entity";
-import { FolderRepository } from "../../domain/repository";
+import { FolderRepository, paginate } from "../../domain/repository";
 import { FolderModel } from "../models/folder.schema";
 
 const Unauthorized = {
@@ -13,29 +13,22 @@ export class MongoRepository implements FolderRepository {
   }
   async getInventoryFolders(
     inventory_id: string,
-    create_by: string,
-    paginate: { page: number }
+    paginate: paginate
   ): Promise<any> {
     const folders = await FolderModel.paginate(
       { inventory_id },
-      { page: paginate.page }
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
     );
-    if (folders.docs.length === 0) {
-      return folders;
-    }
-    if (folders.docs[0]?.create_by !== create_by) return Unauthorized;
-    return folders;
+
+    const recent = await FolderModel.find({ inventory_id })
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    const data = { ...folders, recent };
+    return data;
   }
-  async getAFolder(folder_uuid: string, create_by: string): Promise<any> {
-    const folder = await FolderModel.findOne({ uuid: folder_uuid });
-    if (folder === null) {
-      return {
-        status: 404,
-        folder: null,
-        message: "Folder Not Found",
-      };
-    }
-    if (folder?.create_by !== create_by) return Unauthorized;
+  async getAFolder(folder_id: string, create_by: string): Promise<any> {
+    const folder = await FolderModel.findOne({ uuid: folder_id, create_by });
     return folder;
   }
   async getForAnInventoryFolder(

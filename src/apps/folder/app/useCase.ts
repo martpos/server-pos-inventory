@@ -1,4 +1,4 @@
-import { FolderRepository } from "../domain/repository";
+import { FolderRepository, paginate } from "../domain/repository";
 import { FolderValue } from "../domain/value";
 import { Folder } from "../domain/entity";
 
@@ -9,14 +9,9 @@ export class FoldersUseCase {
   };
   public useGetInventoryFolders = async (
     inventory_id: string,
-    create_by: string,
-    paginate: { page: number }
+    paginate: paginate
   ) => {
-    return await this.Folder.getInventoryFolders(
-      inventory_id,
-      create_by,
-      (paginate = { page: paginate.page })
-    );
+    return await this.Folder.getInventoryFolders(inventory_id, paginate);
   };
   public useGetAFolder = async (folder_uuid: string, create_by: string) => {
     return await this.Folder.getAFolder(folder_uuid, create_by);

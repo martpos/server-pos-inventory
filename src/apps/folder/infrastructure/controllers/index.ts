@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { FoldersUseCase } from "../../app/useCase";
+import { Req } from "../../../../models";
+import { capitalizeFirstLetter } from "../../../../utilities";
 
 export class FolderController {
   constructor(private useCase: FoldersUseCase) {}
@@ -8,24 +10,66 @@ export class FolderController {
     const Inventory = await this.useCase.useGetFolders(params.create_by);
     return res.json(Inventory);
   };
-  public getAFolder = async (req: Request, res: Response) => {
-    const { params } = req;
-    const Inventory = await this.useCase.useGetAFolder(
+
+  public getAFolder = async (req: Req, res: Response) => {
+    const { params, user } = req;
+    const folder = await this.useCase.useGetAFolder(
       params.folder_id,
-      params.create_by
+      user?.id!
     );
-    return res.json(Inventory);
+
+    if (folder === null) {
+      return res.status(404).json({
+        code: 404,
+        message: "Folder Not Found",
+        folder: null,
+      });
+    }
+    if (folder?.create_by !== user?.id!) {
+      return res.status(401).json({
+        code: 401,
+        message: "Cannot view the contents of a private inventory",
+        folder: null,
+      });
+    }
+    return res.status(200).json({
+      code: 200,
+      message: "Found folder",
+      folder,
+    });
   };
-  public getInventoryFolders = async (req: Request, res: Response) => {
-    const { params, query } = req;
-    const Inventory = await this.useCase.useGetInventoryFolders(
+
+  public getInventoryFolders = async (req: Req, res: Response) => {
+    const { params, query, user } = req;
+    const folders = await this.useCase.useGetInventoryFolders(
       params.inventory_id,
-      params.create_by,
       {
         page: Number(query.page),
+        limit: Number(query.limit),
       }
     );
-    return res.json(Inventory);
+
+    if (folders.totalDocs === 0) {
+      return res.status(200).json({
+        code: 200,
+        message: "No Folders Created",
+        folders,
+      });
+    }
+
+    if (folders?.docs[0]?.create_by !== user?.id!) {
+      return res.status(401).json({
+        code: 401,
+        message: "Cannot view the contents of a private inventory",
+        folders: null,
+      });
+    }
+
+    return res.json({
+      code: 200,
+      message: `Inventory folders ${params.inventory_id}`,
+      folders,
+    });
   };
   public getForAnInventoryFolder = async (req: Request, res: Response) => {
     const { params } = req;
@@ -54,9 +98,27 @@ export class FolderController {
     );
     return res.json(results);
   };
-  public createFolder = async ({ body }: Request, res: Response) => {
-    const Inventory = await this.useCase.useCreate(body);
-    return res.json(Inventory);
+  public createFolder = async ({ body, user }: Req, res: Response) => {
+    try {
+      const folder = await this.useCase.useCreate({
+        name: capitalizeFirstLetter(body.name),
+        description: body.description || null,
+        inventory_id: body.inventory_id,
+        create_by: user?.id!,
+      });
+
+      return res.status(201).json({
+        code: 201,
+        message: "Folder created successfully",
+        folder,
+      });
+    } catch (error: any) {
+      return res.status(400).json({
+        code: 400,
+        type: "folder",
+        message: `${error.errors.name.path} is required`,
+      });
+    }
   };
   public updateFolder = async ({ body }: Request, res: Response) => {
     const Inventory = await this.useCase.useUpdate(body, body.folder_id);
