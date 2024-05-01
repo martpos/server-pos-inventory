@@ -18,7 +18,8 @@ const {
 
 inventoryRoute.get("/inventories", getInventories);
 inventoryRoute.get("/inventory/:id", getAInventory);
-inventoryRoute.get("/search/inventories", searchInventories);
 inventoryRoute.post("/inventory", createInventory);
 inventoryRoute.put("/inventory/:id", updateInventory);
 inventoryRoute.delete("/inventory/:id", deleteInventory);
+
+inventoryRoute.get("/search/inventories", searchInventories);

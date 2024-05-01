@@ -128,11 +128,18 @@ export class FolderController {
     const Inventory = await this.useCase.useDelete(params.folder_id);
     return res.json(Inventory);
   };
-  public deleteInventoryFolder = async ({ params }: Request, res: Response) => {
-    const data = await this.useCase.useDeleteInventoryFolders(
+  public deleteInventoryFolder = async (
+    { params, user }: Req,
+    res: Response
+  ) => {
+    const folders = await this.useCase.useDeleteInventoryFolders(
       params.inventory_id,
-      params.create_by
+      user?.id!
     );
-    return res.json(data);
+    return res.json({
+      code: 200,
+      message: "Folders deleted successfully",
+      folders,
+    });
   };
 }

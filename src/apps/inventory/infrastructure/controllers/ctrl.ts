@@ -84,23 +84,25 @@ export class InventoryController {
       });
     }
   };
-  public updateInventory = async ({ body }: Request, res: Response) => {
+  public updateInventory = async ({ body, params }: Request, res: Response) => {
     const inventory = await this.useCase.useUpdateInventory(
-      body,
-      body.inventory_id
+      {
+        name: capitalizeFirstLetter(body.name),
+        description: body.description,
+        create_by: body.create_by,
+      },
+      params.id
     );
     return res.json({
-      status: 204,
+      code: 200,
       message: "Inventory has been updated",
       inventory,
     });
   };
   public deleteInventory = async ({ params }: Request, res: Response) => {
-    const inventory = await this.useCase.useDeleteInventory(
-      params.inventory_id
-    );
+    const inventory = await this.useCase.useDeleteInventory(params.id);
     return res.json({
-      status: 204,
+      code: 200,
       message: "Inventory has been deleted",
       inventory,
     });

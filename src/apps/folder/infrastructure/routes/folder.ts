@@ -27,11 +27,11 @@ const f = "folder_id";
 FolderRoute.get(`/inventoryFolders/:inventory_id`, getInventoryFolders); // query - page
 FolderRoute.get(`/folder/:folder_id`, getAFolder);
 FolderRoute.post("/folder", createFolder);
+FolderRoute.delete(`/inventoryFolder/:inventory_id`, deleteInventoryFolder);
 
 FolderRoute.get(`/get/folders/:${c}`, getFolders);
 FolderRoute.get(`/get/faiFolder/:${c}/:${i}/:${f}`, getForAnInventoryFolder);
 FolderRoute.get(`/search/inventoryFolders/:${c}/:${i}`, searchInventoryFolders);
 FolderRoute.get(`/search/folders/:${c}`, searchFolders);
 FolderRoute.put("/updateFolder", updateFolder);
-FolderRoute.delete(`/inventoryFolder/:${c}/:${i}`, deleteInventoryFolder);
 FolderRoute.delete(`/folder/:${f}`, deleteFolder);
