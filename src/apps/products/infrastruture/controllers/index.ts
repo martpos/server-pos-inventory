@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProductUseCase } from "../../app/useCase";
+import { Req } from "../../../../models";
 
 export class ProductControllers {
   constructor(private useCase: ProductUseCase) {}
@@ -25,27 +26,70 @@ export class ProductControllers {
     );
     return res.json(Products);
   };
-  public getFolderProducts = async (req: Request, res: Response) => {
-    const { params, query } = req;
-    const Products = await this.useCase.useGetFolderProducts(
+  public getFolderProducts = async (req: Req, res: Response) => {
+    const { params, query, user } = req;
+    const products = await this.useCase.useGetFolderProducts(
       params.folder_id,
-      params.create_by,
+      user?.id!,
       {
         page: Number(query.page),
+        limit: Number(query.limit),
       }
     );
-    return res.json(Products);
+    if (products.docs.length === 0) {
+      return res.status(200).json({
+        code: 200,
+        message: "No Products Created",
+        products,
+      });
+    }
+
+    if (products.docs[0]?.create_by !== user?.id!) {
+      return res.status(401).json({
+        code: 401,
+        message: "Cannot view the contents of a private inventory",
+        products: null,
+      });
+    }
+
+    return res.json({
+      code: 200,
+      message: `Folder products ${params.folder_id}`,
+      products,
+    });
   };
-  public getInventoryProducts = async (req: Request, res: Response) => {
-    const { params, query } = req;
-    const Products = await this.useCase.useGetInventoryProducts(
+  public getInventoryProducts = async (req: Req, res: Response) => {
+    const { params, query, user } = req;
+    const products = await this.useCase.useGetInventoryProducts(
       params.create_by,
       params.inventory_id,
       {
         page: Number(query.page),
+        limit: Number(query.limit),
       }
     );
-    return res.json(Products);
+
+    if (products.docs.length === 0) {
+      return res.status(200).json({
+        code: 200,
+        message: "No Products Created",
+        products,
+      });
+    }
+
+    if (products.docs[0]?.create_by !== user?.id!) {
+      return res.status(401).json({
+        code: 401,
+        message: "Cannot view the contents of a private inventory",
+        products: null,
+      });
+    }
+
+    return res.json({
+      code: 200,
+      message: `Inventory products ${params.inventory_id}`,
+      products,
+    });
   };
   public searchFolderProducts = async (
     { query, params }: Request,
@@ -76,9 +120,16 @@ export class ProductControllers {
     );
     return res.json(results);
   };
-  public createProduct = async ({ body }: Request, res: Response) => {
-    const Product = await this.useCase.useCreateProduct(body);
-    return res.json(Product);
+  public createProduct = async ({ body, user }: Req, res: Response) => {
+    const product = await this.useCase.useCreateProduct({
+      ...body,
+      create_by: user?.id,
+    });
+    return res.status(201).json({
+      code: 201,
+      message: "Product created successfully",
+      product,
+    });
   };
   public updateProduct = async ({ body }: Request, res: Response) => {
     const Product = await this.useCase.useUpdateProduct(body, body.product_id);

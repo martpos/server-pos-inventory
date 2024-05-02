@@ -1,12 +1,17 @@
 import { Product } from "./entity";
 
+export interface paginate {
+  page: number;
+  limit: number;
+}
+
 interface get {
   getProducts(create_by: string, paginate: { page: number }): Promise<any>;
   getAProduct(product_id: string, create_by: string): Promise<any>;
   getInventoryProducts(
     create_by: string,
     inventory_id: string,
-    paginate: { page: number }
+    paginate: paginate
   ): Promise<any>;
   getProductsFromInventories: (
     data: {
@@ -16,7 +21,7 @@ interface get {
   getFolderProducts(
     folder_id: string,
     create_by: string,
-    paginate: { page: number }
+    paginate: paginate
   ): Promise<any>;
 }
 

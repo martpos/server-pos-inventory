@@ -138,7 +138,7 @@ export class FolderController {
     );
     return res.json({
       code: 200,
-      message: "Folders deleted successfully",
+      message: `${folders.deletedCount} folders were deleted`,
       folders,
     });
   };

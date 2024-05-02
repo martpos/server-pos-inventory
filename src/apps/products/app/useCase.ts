@@ -1,5 +1,5 @@
 import { Product } from "../domain/entity";
-import { ProductRepository } from "../domain/repository";
+import { ProductRepository, paginate } from "../domain/repository";
 import { ProductValue } from "../domain/value";
 
 export class ProductUseCase {
@@ -27,23 +27,23 @@ export class ProductUseCase {
   public useGetInventoryProducts = async (
     create_by: string,
     inventory_id: string,
-    paginate: { page: number }
+    paginate: paginate
   ) => {
     return await this.Products.getInventoryProducts(
       create_by,
       inventory_id,
-      (paginate = { page: paginate.page })
+      paginate
     );
   };
   public useGetFolderProducts = async (
     folder_id: string,
     create_by: string,
-    paginate: { page: number }
+    paginate: paginate
   ) => {
     return await this.Products.getFolderProducts(
       folder_id,
       create_by,
-      (paginate = { page: paginate.page })
+      paginate
     );
   };
   public useSearchFolderProducts = async (

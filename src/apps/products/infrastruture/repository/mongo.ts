@@ -1,5 +1,5 @@
 import { Product } from "../../domain/entity";
-import { ProductRepository } from "../../domain/repository";
+import { ProductRepository, paginate } from "../../domain/repository";
 import { ProductModel } from "../models/product.schema";
 
 const Unauthorized = {
@@ -28,31 +28,23 @@ export class MongoRepository implements ProductRepository {
   async getInventoryProducts(
     create_by: string,
     inventory_id: string,
-    paginate: { page: number }
+    paginate: paginate
   ): Promise<any> {
     const products = await ProductModel.paginate(
-      { inventory_id },
-      { page: paginate.page }
+      { inventory_id, create_by },
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
     );
-    if (products.docs.length === 0) {
-      return products;
-    }
-    if (products.docs[0]?.create_by !== create_by) return Unauthorized;
     return products;
   }
   async getFolderProducts(
-    folder_uuid: string,
+    folder_id: string,
     create_by: string,
-    paginate: { page: number }
+    paginate: paginate
   ): Promise<any> {
     const products = await ProductModel.paginate(
-      { folder_id: folder_uuid },
-      { page: paginate.page }
+      { folder_id, create_by },
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
     );
-    if (products.docs.length === 0) {
-      return products;
-    }
-    if (products.docs[0]?.create_by !== create_by) return Unauthorized;
     return products;
   }
   async getAProduct(product_uuid: string, create_by: string): Promise<any> {
