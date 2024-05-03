@@ -6,10 +6,10 @@ export class ProductValue implements ProductEntity {
   name: string;
   description: string;
   code: string;
-  quantity: number;
+  quantity_available: number;
   initial_cost: number;
   base_price: number;
-  taxes: string;
+  taxes: number;
   final_price: number;
   category: string;
   picture: {
@@ -26,7 +26,7 @@ export class ProductValue implements ProductEntity {
     this.name = p.name;
     this.description = p.description;
     this.code = p.code;
-    this.quantity = p.quantity;
+    this.quantity_available = p.quantity_available;
     this.initial_cost = p.initial_cost;
     this.base_price = p.base_price;
     this.taxes = p.taxes;

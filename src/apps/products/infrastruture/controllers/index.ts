@@ -123,6 +123,7 @@ export class ProductControllers {
   public createProduct = async ({ body, user }: Req, res: Response) => {
     const product = await this.useCase.useCreateProduct({
       ...body,
+      description: body.description || null,
       create_by: user?.id,
     });
     return res.status(201).json({

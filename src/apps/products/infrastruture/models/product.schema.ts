@@ -10,7 +10,7 @@ const ProductSchema = new Schema(
     name: { type: String, required: true },
     description: { type: String },
     code: { type: String, required: true },
-    quantity: { type: Number, required: true },
+    quantity_available: { type: Number, required: true },
     initial_cost: { type: Number, required: true },
     base_price: { type: Number, required: true },
     taxes: { type: String, required: true },

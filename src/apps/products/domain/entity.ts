@@ -2,10 +2,10 @@ export interface Product {
   name: string;
   description: string;
   code: string;
-  quantity: number;
+  quantity_available: number;
   initial_cost: number;
   base_price: number;
-  taxes: string;
+  taxes: number;
   final_price: number;
   category: string;
   picture: {
