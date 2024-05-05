@@ -54,22 +54,27 @@ export class MongoRepository implements FolderRepository {
     });
     return results;
   }
+
   async searchInventoryFolders(
     query: string,
     create_by: string,
     inventory_id: string
   ): Promise<any> {
-    const results = await FolderModel.find({
-      create_by,
-      inventory_id,
-      $or: [
-        { name: { $regex: query, $options: "i" } },
-        { uuid: { $regex: query, $options: "i" } },
-        { description: { $regex: query, $options: "i" } },
-      ],
-    });
-    return results;
+    const folders = await FolderModel.find(
+      {
+        create_by,
+        inventory_id,
+        $or: [
+          { name: { $regex: query, $options: "i" } },
+          { description: { $regex: query, $options: "i" } },
+        ],
+      },
+      {},
+      { sort: { createdAt: -1 } }
+    );
+    return folders;
   }
+
   async createFolder(folderData: Folder): Promise<any> {
     return await FolderModel.create(folderData);
   }

@@ -80,17 +80,21 @@ export class FolderController {
     );
     return res.json(Inventory);
   };
-  public searchInventoryFolders = async (
-    { query, params }: Request,
-    res: Response
-  ) => {
-    const results = await this.useCase.useSearchInventoryFolders(
+
+  public searchInventoryFolders = async (req: Req, res: Response) => {
+    const { query, params, user } = req;
+    const folders = await this.useCase.useSearchInventoryFolders(
       String(query.search),
-      String(params.create_by),
-      String(params.inventory_id)
+      user?.id!,
+      params.inventory_id
     );
-    return res.json(results);
+    return res.json({
+      code: 200,
+      message: "Result was successfully",
+      folders,
+    });
   };
+
   public searchFolders = async ({ query, params }: Request, res: Response) => {
     const results = await this.useCase.useSearchFolders(
       String(query.search),

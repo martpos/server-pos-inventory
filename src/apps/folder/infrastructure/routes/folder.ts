@@ -4,6 +4,7 @@ import { FoldersUseCase as UseCase } from "../../app/useCase";
 import { FolderController as Controllers } from "../controllers";
 
 export const FolderRoute = Router();
+const route = FolderRoute;
 
 const MongoFolderRepository = new Repository();
 const folderUseCase = new UseCase(MongoFolderRepository);
@@ -24,14 +25,14 @@ const c = "create_by";
 const i = "inventory_id";
 const f = "folder_id";
 
-FolderRoute.get(`/inventoryFolders/:inventory_id`, getInventoryFolders); // query - page
-FolderRoute.get(`/folder/:folder_id`, getAFolder);
-FolderRoute.post("/folder", createFolder);
-FolderRoute.delete(`/inventoryFolder/:inventory_id`, deleteInventoryFolder);
+route.post("/folder", createFolder);
+route.get(`/folder/:folder_id`, getAFolder);
+route.get(`/inventoryFolders/:inventory_id`, getInventoryFolders);
+route.delete(`/inventoryFolder/:inventory_id`, deleteInventoryFolder);
+route.get(`/searchInventoryFolders/:inventory_id`, searchInventoryFolders);
 
-FolderRoute.get(`/get/folders/:${c}`, getFolders);
-FolderRoute.get(`/get/faiFolder/:${c}/:${i}/:${f}`, getForAnInventoryFolder);
-FolderRoute.get(`/search/inventoryFolders/:${c}/:${i}`, searchInventoryFolders);
-FolderRoute.get(`/search/folders/:${c}`, searchFolders);
-FolderRoute.put("/updateFolder", updateFolder);
-FolderRoute.delete(`/folder/:${f}`, deleteFolder);
+route.get(`/get/folders/:${c}`, getFolders);
+route.get(`/get/faiFolder/:${c}/:${i}/:${f}`, getForAnInventoryFolder);
+route.get(`/search/folders/:${c}`, searchFolders);
+route.put("/updateFolder", updateFolder);
+route.delete(`/folder/:${f}`, deleteFolder);
