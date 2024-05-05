@@ -30,26 +30,14 @@ class MongoRepository {
         });
     }
     getInventoryProducts(create_by, inventory_id, paginate) {
-        var _a;
         return __awaiter(this, void 0, void 0, function* () {
-            const products = yield product_schema_1.ProductModel.paginate({ inventory_id }, { page: paginate.page });
-            if (products.docs.length === 0) {
-                return products;
-            }
-            if (((_a = products.docs[0]) === null || _a === void 0 ? void 0 : _a.create_by) !== create_by)
-                return Unauthorized;
+            const products = yield product_schema_1.ProductModel.paginate({ inventory_id, create_by }, { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } });
             return products;
         });
     }
-    getFolderProducts(folder_uuid, create_by, paginate) {
-        var _a;
+    getFolderProducts(folder_id, create_by, paginate) {
         return __awaiter(this, void 0, void 0, function* () {
-            const products = yield product_schema_1.ProductModel.paginate({ folder_id: folder_uuid }, { page: paginate.page });
-            if (products.docs.length === 0) {
-                return products;
-            }
-            if (((_a = products.docs[0]) === null || _a === void 0 ? void 0 : _a.create_by) !== create_by)
-                return Unauthorized;
+            const products = yield product_schema_1.ProductModel.paginate({ folder_id, create_by }, { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } });
             return products;
         });
     }

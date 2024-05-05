@@ -11,7 +11,7 @@ const inventoryUseCase = new use_case_1.InventoryUseCase(MongoInventoryRepositor
 const { getInventories, getAInventory, searchInventories, createInventory, updateInventory, deleteInventory, } = new ctrl_1.InventoryController(inventoryUseCase);
 exports.inventoryRoute.get("/inventories", getInventories);
 exports.inventoryRoute.get("/inventory/:id", getAInventory);
-exports.inventoryRoute.get("/search/inventories", searchInventories);
 exports.inventoryRoute.post("/inventory", createInventory);
 exports.inventoryRoute.put("/inventory/:id", updateInventory);
 exports.inventoryRoute.delete("/inventory/:id", deleteInventory);
+exports.inventoryRoute.get("/search/inventories", searchInventories);

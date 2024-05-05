@@ -74,9 +74,14 @@ class FolderController {
             const Inventory = yield this.useCase.useGetForAnInventoryFolder(params.folder_uuid, params.create_by, params.inventory_id);
             return res.json(Inventory);
         });
-        this.searchInventoryFolders = ({ query, params }, res) => __awaiter(this, void 0, void 0, function* () {
-            const results = yield this.useCase.useSearchInventoryFolders(String(query.search), String(params.create_by), String(params.inventory_id));
-            return res.json(results);
+        this.searchInventoryFolders = (req, res) => __awaiter(this, void 0, void 0, function* () {
+            const { query, params, user } = req;
+            const folders = yield this.useCase.useSearchInventoryFolders(String(query.search), user === null || user === void 0 ? void 0 : user.id, params.inventory_id);
+            return res.json({
+                code: 200,
+                message: "Result was successfully",
+                folders,
+            });
         });
         this.searchFolders = ({ query, params }, res) => __awaiter(this, void 0, void 0, function* () {
             const results = yield this.useCase.useSearchFolders(String(query.search), String(params.create_by));
@@ -112,9 +117,13 @@ class FolderController {
             const Inventory = yield this.useCase.useDelete(params.folder_id);
             return res.json(Inventory);
         });
-        this.deleteInventoryFolder = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
-            const data = yield this.useCase.useDeleteInventoryFolders(params.inventory_id, params.create_by);
-            return res.json(data);
+        this.deleteInventoryFolder = ({ params, user }, res) => __awaiter(this, void 0, void 0, function* () {
+            const folders = yield this.useCase.useDeleteInventoryFolders(params.inventory_id, user === null || user === void 0 ? void 0 : user.id);
+            return res.json({
+                code: 200,
+                message: `${folders.deletedCount} folders were deleted`,
+                folders,
+            });
         });
     }
 }

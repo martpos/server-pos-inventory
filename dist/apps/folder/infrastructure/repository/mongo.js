@@ -63,16 +63,15 @@ class MongoRepository {
     }
     searchInventoryFolders(query, create_by, inventory_id) {
         return __awaiter(this, void 0, void 0, function* () {
-            const results = yield folder_schema_1.FolderModel.find({
+            const folders = yield folder_schema_1.FolderModel.find({
                 create_by,
                 inventory_id,
                 $or: [
                     { name: { $regex: query, $options: "i" } },
-                    { uuid: { $regex: query, $options: "i" } },
                     { description: { $regex: query, $options: "i" } },
                 ],
-            });
-            return results;
+            }, {}, { sort: { createdAt: -1 } });
+            return folders;
         });
     }
     createFolder(folderData) {

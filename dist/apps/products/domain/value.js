@@ -8,7 +8,7 @@ class ProductValue {
         this.name = p.name;
         this.description = p.description;
         this.code = p.code;
-        this.quantity = p.quantity;
+        this.quantity_available = p.quantity_available;
         this.initial_cost = p.initial_cost;
         this.base_price = p.base_price;
         this.taxes = p.taxes;

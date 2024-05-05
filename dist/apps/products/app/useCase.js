@@ -24,10 +24,10 @@ class ProductUseCase {
             return yield this.Products.getProductsFromInventories(data);
         });
         this.useGetInventoryProducts = (create_by, inventory_id, paginate) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.getInventoryProducts(create_by, inventory_id, (paginate = { page: paginate.page }));
+            return yield this.Products.getInventoryProducts(create_by, inventory_id, paginate);
         });
         this.useGetFolderProducts = (folder_id, create_by, paginate) => __awaiter(this, void 0, void 0, function* () {
-            return yield this.Products.getFolderProducts(folder_id, create_by, (paginate = { page: paginate.page }));
+            return yield this.Products.getFolderProducts(folder_id, create_by, paginate);
         });
         this.useSearchFolderProducts = (query, create_by, folder_id) => __awaiter(this, void 0, void 0, function* () {
             const search = yield this.Products.searchFolderProducts(query, create_by, folder_id);

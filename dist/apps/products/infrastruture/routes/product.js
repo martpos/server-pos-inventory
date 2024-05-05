@@ -13,14 +13,14 @@ const c = "create_by";
 const i = "inventory_id";
 const f = "folder_id";
 const p = "product_id";
+exports.ProductRoute.post("/product", createProduct);
+exports.ProductRoute.get(`/inventoryProducts/:inventory_id`, getInventoryProducts);
+exports.ProductRoute.get(`/folderProducts/:folder_id`, getFolderProducts);
 exports.ProductRoute.get(`/get/products/:${c}`, getProducts); // query - page
 exports.ProductRoute.get(`/get/aProduct/:${c}/:${p}`, getAProduct);
-exports.ProductRoute.get(`/get/folderProducts/:${c}/:${f}`, getFolderProducts); // query - page
-exports.ProductRoute.get(`/get/inventoryProducts/:${c}/:${i}`, getInventoryProducts); // query - page
 exports.ProductRoute.get(`/search/folderProducts/:${c}/:${f}`, searchFolderProducts); // query - search
 exports.ProductRoute.get(`/search/inventoryProducts/:${c}/:${i}`, searchInventoryProducts); // query - search
 exports.ProductRoute.get(`/search/products/:${c}`, searchProducts); // query - search
-exports.ProductRoute.post("/createProduct", createProduct);
 exports.ProductRoute.post("/getProductsFromInventories", getProductsFromInventories);
 exports.ProductRoute.put("/updateProduct", updateProduct);
 exports.ProductRoute.delete("/product/:product_id", deleteProduct);

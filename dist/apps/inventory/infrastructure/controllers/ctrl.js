@@ -82,18 +82,22 @@ class InventoryController {
                 });
             }
         });
-        this.updateInventory = ({ body }, res) => __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield this.useCase.useUpdateInventory(body, body.inventory_id);
+        this.updateInventory = ({ body, params }, res) => __awaiter(this, void 0, void 0, function* () {
+            const inventory = yield this.useCase.useUpdateInventory({
+                name: (0, utilities_1.capitalizeFirstLetter)(body.name),
+                description: body.description,
+                create_by: body.create_by,
+            }, params.id);
             return res.json({
-                status: 204,
+                code: 200,
                 message: "Inventory has been updated",
                 inventory,
             });
         });
         this.deleteInventory = ({ params }, res) => __awaiter(this, void 0, void 0, function* () {
-            const inventory = yield this.useCase.useDeleteInventory(params.inventory_id);
+            const inventory = yield this.useCase.useDeleteInventory(params.id);
             return res.json({
-                status: 204,
+                code: 200,
                 message: "Inventory has been deleted",
                 inventory,
             });
