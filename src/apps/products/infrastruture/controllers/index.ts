@@ -124,7 +124,8 @@ export class ProductControllers {
     const product = await this.useCase.useCreateProduct({
       ...body,
       description: body.description || null,
-      create_by: user?.id,
+      initial_cost: body.initial_cost || 0,
+      create_by: user?.id!,
     });
     return res.status(201).json({
       code: 201,
@@ -147,14 +148,14 @@ export class ProductControllers {
     );
     return res.json(data);
   };
-  public deleteInventoryProduct = async (
-    { params }: Request,
-    res: Response
-  ) => {
-    const data = await this.useCase.useDeleteInventoryProduct(
+  public deleteInventoryProduct = async (req: Req, res: Response) => {
+    const { params, user } = req;
+    const deletedProducts = await this.useCase.useDeleteInventoryProduct(
       params.inventory_id,
-      params.create_by
+      user?.id!
     );
-    return res.json(data);
+    return res.json({
+      deletedProducts,
+    });
   };
 }
