@@ -6,7 +6,7 @@ export interface paginate {
 }
 
 interface get {
-  getFolders(create_by: string): Promise<any>;
+  getFolders(create_by: string): Promise<string>;
   getInventoryFolders(inventory_id: string, paginate: paginate): Promise<any>;
   getAFolder(folder_id: string, create_by: string): Promise<any>;
   getForAnInventoryFolder(

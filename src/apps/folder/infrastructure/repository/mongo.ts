@@ -8,7 +8,7 @@ const Unauthorized = {
 };
 
 export class MongoRepository implements FolderRepository {
-  async getFolders(create_by: string): Promise<any> {
+  async getFolders(create_by: string): Promise<undefined | any> {
     return await FolderModel.paginate({ create_by });
   }
   async getInventoryFolders(
