@@ -1,14 +1,17 @@
-import express, { Request, Response } from "express";
 import cors, { CorsOptions } from "cors";
+import express, { Request, Response } from "express";
+import fileupload from "express-fileupload";
+import morgan from "morgan";
 import {
-  inventoryRoute,
-  FolderRoute,
-  ProductRoute,
   CashRegistersRoute,
   CashRegistersStatusRoute,
+  FolderRoute,
+  ProductRoute,
+  inventoryRoute,
 } from "./apps";
-import { baseURL } from "./utilities";
+import { favicon } from "./middlewares";
 import { verifyToken } from "./middlewares/verify-token";
+import { baseURL } from "./utilities";
 
 export const app = express();
 
@@ -19,16 +22,19 @@ const corsJson: CorsOptions = {
   allowedHeaders: "Content-Type,Authorization",
 };
 
+//middlewares
+app.use(morgan("dev"));
 app.use(cors(corsJson));
 app.use(express.json());
+app.use(fileupload());
 app.use(verifyToken);
-
+//routes
+app.get("/favicon.ico", favicon);
 app.use(baseURL("/inventory"), inventoryRoute);
 app.use(baseURL("/folder"), FolderRoute);
 app.use(baseURL("/product"), ProductRoute);
 app.use(baseURL("/cash_register"), CashRegistersRoute);
 app.use(baseURL("/cash_register/status"), CashRegistersStatusRoute);
-
 app.use("/", (_req: Request, res: Response) => {
   res.send("Mart Pos - API POS");
 });

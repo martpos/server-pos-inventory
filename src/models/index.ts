@@ -1,8 +1,11 @@
-import { Request } from "express";
+import { Request, Response } from "express";
 
 export interface Req extends Request {
   user?: user;
+  files?: any;
 }
+
+export interface Res extends Response {}
 
 export interface user {
   name: string;
