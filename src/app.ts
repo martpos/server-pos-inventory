@@ -1,7 +1,11 @@
-import cors, { CorsOptions } from "cors";
-import express, { Request, Response } from "express";
+import cors from "cors";
 import fileupload from "express-fileupload";
 import morgan from "morgan";
+import express, { Request, Response, json } from "express";
+import { corsConfig, fileuploadConfig } from "./data";
+import { favicon } from "./middlewares";
+import { verifyToken } from "./middlewares/verify-token";
+import { baseURL } from "./utilities";
 import {
   CashRegistersRoute,
   CashRegistersStatusRoute,
@@ -9,24 +13,14 @@ import {
   ProductRoute,
   inventoryRoute,
 } from "./apps";
-import { favicon } from "./middlewares";
-import { verifyToken } from "./middlewares/verify-token";
-import { baseURL } from "./utilities";
 
 export const app = express();
 
-const corsJson: CorsOptions = {
-  origin: ["http://localhost:3000", "https://mart-api-system-pos.onrender.com"],
-  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-  credentials: true,
-  allowedHeaders: "Content-Type,Authorization",
-};
-
 //middlewares
 app.use(morgan("dev"));
-app.use(cors(corsJson));
-app.use(express.json());
-app.use(fileupload());
+app.use(cors(corsConfig));
+app.use(json());
+app.use(fileupload(fileuploadConfig));
 app.use(verifyToken);
 //routes
 app.get("/favicon.ico", favicon);
