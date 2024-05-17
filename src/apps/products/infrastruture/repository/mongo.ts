@@ -1,6 +1,6 @@
 import { Product } from "../../domain/entity";
 import { ProductRepository, paginate } from "../../domain/repository";
-import { ProductModel } from "../models/product.schema";
+import { ProductModel } from "../models";
 
 const Unauthorized = {
   message: "Unauthorized access",

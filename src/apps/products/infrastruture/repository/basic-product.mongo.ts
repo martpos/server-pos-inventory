@@ -1,0 +1,79 @@
+import {
+  BasicProductEntity,
+  BasicProductRepository,
+  CreateBasicProduct,
+  GetManyBasicProductsResponse,
+  UpdateBasicProduct,
+} from "../../domain";
+import { BasicProductModel } from "../models";
+
+export class BasicProductsMongoRepository implements BasicProductRepository {
+  async createBasicProduct(
+    product: CreateBasicProduct
+  ): Promise<BasicProductEntity | null> {
+    const productCreated = await BasicProductModel.create(product);
+    return productCreated;
+  }
+  async updateBasicProduct(
+    product_id: string,
+    create_by: string,
+    product: UpdateBasicProduct
+  ): Promise<BasicProductEntity | null> {
+    const productUpdated = await BasicProductModel.findOneAndUpdate(
+      { uuid: product_id, create_by },
+      product,
+      { new: true }
+    );
+    return productUpdated;
+  }
+  deleteBasicProduct(
+    _product_id: string,
+    _create_by: string
+  ): Promise<BasicProductEntity | null> {
+    throw new Error("Method not implemented.");
+  }
+  deleteManyBasicProductsFromAnFolder(
+    _folder_id: string,
+    _create_by: string
+  ): Promise<BasicProductEntity | null> {
+    throw new Error("Method not implemented.");
+  }
+  deleteManyBasicProductsFromAnInventory(
+    _inventory_id: string,
+    _create_by: string
+  ): Promise<BasicProductEntity | null> {
+    throw new Error("Method not implemented.");
+  }
+  getABasicProduct(
+    _product_id: string,
+    _create_by: string
+  ): Promise<BasicProductEntity | null> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getManyBasicProductsFromAnInventory(
+    inventory_id: string,
+    create_by: string
+  ): Promise<GetManyBasicProductsResponse | null> {
+    const products = await BasicProductModel.paginate(
+      { inventory_id },
+      { limit: 100, page: 1, sort: { createdAt: -1 } }
+    );
+    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
+      return null;
+    return products;
+  }
+
+  async getManyBasicProductsFromAnFolder(
+    folder_id: string,
+    create_by: string
+  ): Promise<GetManyBasicProductsResponse | null> {
+    const products = await BasicProductModel.paginate(
+      { folder_id },
+      { limit: 100, page: 1, sort: { createdAt: -1 } }
+    );
+    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
+      return null;
+    return products;
+  }
+}
