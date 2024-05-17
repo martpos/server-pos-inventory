@@ -11,7 +11,7 @@ import {
   inventoryRoute,
 } from "./apps";
 import { corsConfig, fileuploadConfig } from "./data";
-import { favicon } from "./middlewares";
+import { favicon, verifyTokenAuth } from "./middlewares";
 import { baseURL } from "./utilities";
 
 export const app = express();
@@ -21,7 +21,7 @@ app.use(morgan("dev"));
 app.use(cors(corsConfig));
 app.use(json());
 app.use(fileupload(fileuploadConfig));
-// app.use(verifyToken);
+app.use(verifyTokenAuth);
 //routes
 app.get("/favicon.ico", favicon);
 app.use(baseURL("/inventory"), inventoryRoute);
