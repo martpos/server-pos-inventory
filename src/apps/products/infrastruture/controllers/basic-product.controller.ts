@@ -41,7 +41,7 @@ export class BasicProductsController {
       return res.json({
         code: 404,
         message: "No products found",
-        products,
+        products: null,
       });
     }
 
