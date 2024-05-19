@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "icon": {
+        "color": "terminal.ansiGreen",
+        "id": "debug-stackframe-focused"
+      },
+      "label": "API POS MART",
+      "promptOnClose": true,
+      "isBackground": true,
+      "detail": "Ejecution mode developer",
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}
