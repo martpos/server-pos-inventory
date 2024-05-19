@@ -1,0 +1,24 @@
+{
+  "editor.tabSize": 2,
+  "editor.cursorBlinking": "expand",
+  "files.autoSaveDelay": 1000,
+  "editor.formatOnSave": true,
+  "editor.indentSize": "tabSize",
+  "typescript.locale": "en",
+  "workbench.sideBar.location": "right",
+  "editor.minimap.enabled": false,
+  "editor.fontLigatures": true,
+  "editor.fontFamily": "Cascadia code",
+  "terminal.integrated.fontFamily": "Hack Nerd Font",
+  "workbench.editor.customLabels.patterns": {
+    "*/src/**/*": "${dirname} - ${filename} (${extname}) ",
+    "*/*.*": "${filename} (${extname})",
+    "*/.env": "env",
+    "*/.vscode/*": "vscode ${filename} (${extname})",
+    "*/.gitignore": "gitignore",
+    "*/next.config.mjs": "next config",
+    "*/tailwind.config.ts": "tailwind config",
+    "*/postcss.config.js": "postcss config",
+    "*/.eslintrc.json": "eslintrc config"
+  }
+}
