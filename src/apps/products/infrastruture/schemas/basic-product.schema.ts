@@ -1,7 +1,10 @@
 import { z } from "zod";
 
 export const CreateBasicProductSchema = z.object({
-  name: z.string().min(1, "Name is required"),
+  name: z
+    .string()
+    .min(1, "Name is required")
+    .max(80, "The maximum number of characters for the name is 80"),
   price: z
     .number()
     .min(1, "Price is required")
@@ -11,7 +14,10 @@ export const CreateBasicProductSchema = z.object({
 });
 
 export const UpdateBasicProductSchema = z.object({
-  name: z.string().min(1, "Name is required"),
+  name: z
+    .string()
+    .min(1, "Name is required")
+    .max(80, "The maximum number of characters for the name is 80"),
   price: z
     .number()
     .min(1, "Price is required")
