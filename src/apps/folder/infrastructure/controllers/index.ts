@@ -124,10 +124,27 @@ export class FolderController {
       });
     }
   };
-  public updateFolder = async ({ body }: Request, res: Response) => {
-    const Inventory = await this.useCase.useUpdate(body, body.folder_id);
-    return res.json(Inventory);
+
+  public updateFolder = async (req: Req, res: Response) => {
+    const { body, user } = req;
+
+    const folder = await this.useCase.useUpdate(
+      {
+        name: body.name,
+        description: body.description,
+        create_by: user?.id!,
+        inventory_id: body.inventory_id,
+      },
+      body.folder_id
+    );
+
+    return res.json({
+      code: 200,
+      message: "Folder updated successfully",
+      folder,
+    });
   };
+
   public deleteFolder = async ({ params }: Request, res: Response) => {
     const Inventory = await this.useCase.useDelete(params.folder_id);
     return res.json(Inventory);

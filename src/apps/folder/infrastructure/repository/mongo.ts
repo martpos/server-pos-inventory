@@ -78,11 +78,18 @@ export class MongoRepository implements FolderRepository {
   async createFolder(folderData: Folder): Promise<any> {
     return await FolderModel.create(folderData);
   }
-  async updateFolder(folderData: Folder, folder_uuid: string): Promise<any> {
-    return await FolderModel.findOneAndUpdate(
-      { uuid: folder_uuid },
-      folderData
+  async updateFolder(data: Folder, folder_id: string): Promise<any> {
+    const folder = await FolderModel.findOneAndUpdate(
+      {
+        uuid: folder_id,
+        inventory_id: data.inventory_id,
+        create_by: data.create_by,
+      },
+      data,
+      { new: true }
     );
+
+    return folder;
   }
   async deleteFolder(folder_uuid: string): Promise<any> {
     const res = await FolderModel.findOneAndDelete({ uuid: folder_uuid });
