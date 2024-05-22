@@ -116,6 +116,22 @@ export class BasicProductsController {
       });
     }
   };
+
+  public deleteManyBasicProductsFromAnFolder = async (req: Req, res: Res) => {
+    const { params, user } = req;
+
+    const data = await this.use.deleteManyBasicProductsFromAnFolder(
+      params.folder_id,
+      user?.id!
+    );
+
+    return res.json({
+      code: 200,
+      message: "Basic Products deleted successfully",
+      products: data,
+    });
+  };
+
   public updateBasicProduct = async (req: Req, res: Res) => {
     const { body, user, files } = req;
 
