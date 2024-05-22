@@ -36,7 +36,7 @@ interface Cud {
   deleteManyBasicProductsFromAnFolder(
     folder_id: string,
     create_by: string
-  ): Promise<BasicProductEntity | null>;
+  ): Promise<any | null>;
   deleteManyBasicProductsFromAnInventory(
     inventory_id: string,
     create_by: string
