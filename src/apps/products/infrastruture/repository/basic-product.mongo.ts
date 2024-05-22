@@ -1,3 +1,4 @@
+import { deleteImage } from "../../../../libs";
 import {
   BasicProductEntity,
   BasicProductRepository,
@@ -29,15 +30,48 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
   deleteBasicProduct(
     _product_id: string,
     _create_by: string
-  ): Promise<BasicProductEntity | null> {
+  ): Promise<any | null> {
     throw new Error("Method not implemented.");
   }
-  deleteManyBasicProductsFromAnFolder(
-    _folder_id: string,
-    _create_by: string
-  ): Promise<BasicProductEntity | null> {
-    throw new Error("Method not implemented.");
+
+  async deleteManyBasicProductsFromAnFolder(
+    folder_id: string,
+    create_by: string
+  ): Promise<any | null> {
+    try {
+      const products: any = await BasicProductModel.find({
+        folder_id,
+        create_by,
+      });
+
+      if (products) {
+        await Promise.all(
+          products.map(async (product: any) => {
+            try {
+              await deleteImage(product?.picture?.public_id!);
+            } catch (error) {
+              console.error(
+                `Error deleting image for product ${product._id}:`,
+                error
+              );
+            }
+          })
+        );
+
+        const res: any = await BasicProductModel.deleteMany({
+          folder_id,
+          create_by,
+        });
+        return res;
+      }
+
+      return products;
+    } catch (error) {
+      console.error("Error in deleting products or images:", error);
+      return error;
+    }
   }
+
   deleteManyBasicProductsFromAnInventory(
     _inventory_id: string,
     _create_by: string
@@ -57,7 +91,7 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { inventory_id },
-      { limit: 100, page: 1, sort: { createdAt: -1 } }
+      { limit: 20, page: 1, sort: { createdAt: -1 } }
     );
     if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
       return null;
@@ -70,7 +104,7 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { folder_id },
-      { limit: 100, page: 1, sort: { createdAt: -1 } }
+      { limit: 20, page: 1, sort: { createdAt: -1 } }
     );
     if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
       return null;
