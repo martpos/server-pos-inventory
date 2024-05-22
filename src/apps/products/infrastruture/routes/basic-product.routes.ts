@@ -15,6 +15,7 @@ const {
   updateBasicProduct,
   getManyBasicProductsFromAnFolder,
   getManyBasicProductsFromAnInventory,
+  deleteManyBasicProductsFromAnFolder,
 } = new Controllers(folderUseCase);
 
 route.post(
@@ -26,6 +27,10 @@ route.put("", schemaValidatorZod(UpdateBasicProductSchema), updateBasicProduct);
 route.get(
   "/manyBasicProductsFromAnFolder/:folder_id",
   getManyBasicProductsFromAnFolder
+);
+route.delete(
+  "/deleteManyBasicProductsFromAnFolder/:folder_id",
+  deleteManyBasicProductsFromAnFolder
 );
 route.get(
   "/manyBasicProductsFromAnInventory/:inventory_id",
