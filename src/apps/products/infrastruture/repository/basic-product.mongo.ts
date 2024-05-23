@@ -72,12 +72,47 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
     }
   }
 
-  deleteManyBasicProductsFromAnInventory(
-    _inventory_id: string,
-    _create_by: string
-  ): Promise<BasicProductEntity | null> {
-    throw new Error("Method not implemented.");
+  async deleteManyBasicProductsFromAnInventory(
+    inventory_id: string,
+    create_by: string
+  ): Promise<any | null> {
+    try {
+      const products: any = await BasicProductModel.find({
+        inventory_id,
+        create_by,
+      });
+
+      if (products) {
+        await Promise.all(
+          products.map(async (product: any) => {
+            try {
+              if (product?.picture?.public_id !== null) {
+                await deleteImage(product?.picture?.public_id);
+              }
+            } catch (error) {
+              console.error(
+                `Error deleting image for product ${product.uuid}:`,
+                error
+              );
+            }
+          })
+        );
+
+        const res: any = await BasicProductModel.deleteMany({
+          inventory_id,
+          create_by,
+        });
+
+        return res;
+      }
+
+      return products;
+    } catch (error) {
+      console.error("Error in deleting products or images:", error);
+      return error;
+    }
   }
+
   getABasicProduct(
     _product_id: string,
     _create_by: string

@@ -14,8 +14,8 @@ const {
   createBasicProduct,
   updateBasicProduct,
   getManyBasicProductsFromAnFolder,
-  getManyBasicProductsFromAnInventory,
   deleteManyBasicProductsFromAnFolder,
+  deleteManyBasicProductsFromAnInventory,
 } = new Controllers(folderUseCase);
 
 route.post(
@@ -32,9 +32,9 @@ route.delete(
   "/deleteManyBasicProductsFromAnFolder/:folder_id",
   deleteManyBasicProductsFromAnFolder
 );
-route.get(
-  "/manyBasicProductsFromAnInventory/:inventory_id",
-  getManyBasicProductsFromAnInventory
+route.delete(
+  "/deleteManyBasicProductsFromAnInventory/:inventory_id",
+  deleteManyBasicProductsFromAnInventory
 );
 
 export { basicProductsRoutes };

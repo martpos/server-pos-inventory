@@ -51,6 +51,7 @@ export class BasicProductsController {
       products,
     });
   };
+
   public getManyBasicProductsFromAnInventory = async (req: Req, res: Res) => {
     const { params, user } = req;
     const products = await this.use.getManyBasicProductsFromAnInventory(
@@ -122,6 +123,24 @@ export class BasicProductsController {
 
     const data = await this.use.deleteManyBasicProductsFromAnFolder(
       params.folder_id,
+      user?.id!
+    );
+
+    return res.json({
+      code: 200,
+      message: "Basic Products deleted successfully",
+      products: data,
+    });
+  };
+
+  public deleteManyBasicProductsFromAnInventory = async (
+    req: Req,
+    res: Res
+  ) => {
+    const { params, user } = req;
+
+    const data = await this.use.deleteManyBasicProductsFromAnInventory(
+      params.inventory_id,
       user?.id!
     );
 
