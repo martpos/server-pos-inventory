@@ -16,8 +16,8 @@ const BasicProductSchema = new Schema<BasicProductDocument>(
     name: { type: String, required: true },
     price: { type: Number, required: true },
     picture: {
-      url: { type: String },
-      public_id: { type: String },
+      url: { type: String, default: null },
+      public_id: { type: String, default: null },
     },
     create_by: { type: String, required: true },
     inventory_id: { type: String, required: true },
