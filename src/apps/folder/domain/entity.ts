@@ -6,5 +6,6 @@ export interface Folder {
 }
 export interface FolderEntity extends Folder {
   uuid: string;
+  mid: string;
   creation_date: number;
 }

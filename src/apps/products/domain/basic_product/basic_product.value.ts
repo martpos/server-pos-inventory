@@ -1,6 +1,7 @@
 import { Picture } from "../products_types";
 import { BasicProductEntity, CreateBasicProduct } from "./basic_product.entity";
 import { v1 as uuidv1 } from "uuid";
+import { mid } from "mart-id";
 
 export class BasicProductValue implements BasicProductEntity {
   uuid: string;
@@ -10,6 +11,7 @@ export class BasicProductValue implements BasicProductEntity {
   inventory_id: string;
   folder_id: string;
   create_by: string;
+  mid: string;
 
   constructor({
     name,
@@ -20,6 +22,7 @@ export class BasicProductValue implements BasicProductEntity {
     inventory_id,
   }: CreateBasicProduct) {
     this.uuid = uuidv1();
+    this.mid = mid({ prefix: "PROD", length: "16" });
     this.name = name;
     this.price = price;
     this.picture = picture;

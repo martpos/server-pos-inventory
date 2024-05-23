@@ -7,6 +7,7 @@ interface FolderDocument extends Document, FolderEntity {}
 const FolderSchema = new Schema(
   {
     uuid: { type: String, required: true },
+    mid: { type: String, required: true },
     name: { type: String, required: true },
     description: { type: String },
     creation_date: { type: Date, default: Date.now },

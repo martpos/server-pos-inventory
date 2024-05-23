@@ -14,6 +14,7 @@ export interface BasicProduct {
 
 export interface BasicProductEntity extends IDAssignment {
   uuid: string;
+  mid: string;
   name: string;
   price: number;
   picture: Picture;

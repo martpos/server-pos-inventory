@@ -11,6 +11,7 @@ export interface paginate {
 
 export interface InventoryEntity {
   uuid: string;
+  mid: string;
   name: string;
   description: string;
   creation_date: number;
