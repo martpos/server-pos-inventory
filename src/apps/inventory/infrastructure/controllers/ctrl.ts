@@ -54,13 +54,11 @@ export class InventoryController {
     });
   };
 
-  public searchInventories = async (
-    { query, params }: Request,
-    res: Response
-  ) => {
+  public searchInventories = async (req: Req, res: Response) => {
+    const { query, user } = req;
     const results = await this.useCase.useSearchInventories(
-      String(query.search),
-      String(params.create_by)
+      query.search as string,
+      user?.id!
     );
     return res.json(results);
   };
