@@ -91,8 +91,11 @@ export class MongoRepository implements FolderRepository {
 
     return folder;
   }
-  async deleteFolder(folder_uuid: string): Promise<any> {
-    const res = await FolderModel.findOneAndDelete({ uuid: folder_uuid });
+  async deleteFolder(folder_id: string): Promise<any> {
+    const res = await FolderModel.findOneAndDelete(
+      { uuid: folder_id },
+      { new: true }
+    );
     return res;
   }
   async deleteInventoryFolders(
