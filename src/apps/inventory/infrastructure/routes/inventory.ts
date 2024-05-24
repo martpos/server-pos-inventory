@@ -16,10 +16,9 @@ const {
   deleteInventory,
 } = new Controllers(inventoryUseCase);
 
+inventoryRoute.post("", createInventory);
+inventoryRoute.get("/i/:id", getAInventory);
+inventoryRoute.put("/:id", updateInventory);
+inventoryRoute.delete("/:id", deleteInventory);
 inventoryRoute.get("/inventories", getInventories);
-inventoryRoute.get("/inventory/:id", getAInventory);
-inventoryRoute.post("/inventory", createInventory);
-inventoryRoute.put("/inventory/:id", updateInventory);
-inventoryRoute.delete("/inventory/:id", deleteInventory);
-
-inventoryRoute.get("/search/inventories", searchInventories);
+inventoryRoute.get("/searchInventories", searchInventories);
