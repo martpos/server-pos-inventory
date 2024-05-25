@@ -86,7 +86,7 @@ export class InventoryController {
     const inventory = await this.useCase.useUpdateInventory(
       {
         name: capitalizeFirstLetter(body.name),
-        description: body.description,
+        description: body.description || null,
         create_by: body.create_by,
       },
       params.id
