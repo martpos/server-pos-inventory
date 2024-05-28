@@ -213,4 +213,17 @@ export class BasicProductsController {
       });
     }
   };
+
+  public deleteBasicProduct = async (req: Req, res: Res) => {
+    const { params, user } = req;
+    const productDeleted = await this.use.deleteBasicProduct(
+      params.product_id,
+      user?.id!
+    );
+    return res.status(200).json({
+      code: 200,
+      message: "Product deleted successfully",
+      product: productDeleted,
+    });
+  };
 }

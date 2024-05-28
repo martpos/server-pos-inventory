@@ -13,6 +13,7 @@ const folderUseCase = new UseCase(MongoFolderRepository);
 const {
   createBasicProduct,
   updateBasicProduct,
+  deleteBasicProduct,
   getManyBasicProductsFromAnFolder,
   deleteManyBasicProductsFromAnFolder,
   deleteManyBasicProductsFromAnInventory,
@@ -24,6 +25,7 @@ route.post(
   createBasicProduct
 );
 route.put("", schemaValidatorZod(UpdateBasicProductSchema), updateBasicProduct);
+route.delete("/:product_id", deleteBasicProduct);
 route.get(
   "/manyBasicProductsFromAnFolder/:folder_id",
   getManyBasicProductsFromAnFolder

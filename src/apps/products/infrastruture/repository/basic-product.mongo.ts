@@ -27,11 +27,22 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
     );
     return productUpdated;
   }
-  deleteBasicProduct(
-    _product_id: string,
-    _create_by: string
-  ): Promise<any | null> {
-    throw new Error("Method not implemented.");
+  async deleteBasicProduct(
+    product_id: string,
+    create_by: string
+  ): Promise<BasicProductEntity | null> {
+    try {
+      const productDeleted = await BasicProductModel.findOneAndDelete(
+        { uuid: product_id, create_by },
+        { new: true }
+      );
+
+      await deleteImage(productDeleted?.picture?.public_id!);
+
+      return productDeleted;
+    } catch (error) {
+      return null;
+    }
   }
 
   async deleteManyBasicProductsFromAnFolder(
