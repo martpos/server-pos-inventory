@@ -11,7 +11,7 @@ export const ConnectionDB = async () => {
   try {
     await connect(URL_DATABASE);
     console.log("● DB is connected");
-  } catch (error) {
-    console.log("● Disconnected to db", error);
+  } catch (error: any) {
+    console.log("● Disconnected to db", error.message);
   }
 };

@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { InventoryUseCase } from "../../app/use-case";
 import { Req } from "../../../../models";
 import { capitalizeFirstLetter } from "../../../../utilities";
+import { InventoryUseCase } from "../../app/use-case";
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
@@ -11,8 +11,17 @@ export class InventoryController {
       page: Number(query.page),
       limit: Number(query.limit),
     });
+
+    if (inventory === null) {
+      return res.status(404).json({
+        code: 404,
+        message: "No inventories found",
+        inventory: null,
+      });
+    }
+
     return res.json({
-      status: 204,
+      code: 204,
       message: "Complete search inventory.",
       inventory,
     });
@@ -55,12 +64,16 @@ export class InventoryController {
   };
 
   public searchInventories = async (req: Req, res: Response) => {
-    const { query, user } = req;
-    const results = await this.useCase.useSearchInventories(
-      query.search as string,
-      user?.id!
-    );
-    return res.json(results);
+    try {
+      const { query, user } = req;
+      const results = await this.useCase.useSearchInventories(
+        query.search as string,
+        user?.id!
+      );
+      return res.json(results);
+    } catch (error) {
+      return res.json({ results: null });
+    }
   };
   public createInventory = async (req: Req, res: Response) => {
     try {
