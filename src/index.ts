@@ -5,6 +5,13 @@ import { ConnectionDB } from "./libs";
 ConnectionDB();
 
 app.listen(PORT, () => {
-  console.log(`Server on port ${PORT}`);
+  console.log(``);
+  console.log(`----`);
+  console.log(``);
+  console.log(`Api POS`);
+  console.log(`Server running on port ${PORT}`);
   console.log(`http://localhost:${PORT}`);
+  console.log(``);
+  console.log(`----`);
+  console.log(``);
 });

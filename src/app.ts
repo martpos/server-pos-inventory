@@ -3,8 +3,6 @@ import express, { json } from "express";
 import fileupload from "express-fileupload";
 import morgan from "morgan";
 import {
-  CashRegistersRoute,
-  CashRegistersStatusRoute,
   FolderRoute,
   ProductRoute,
   basicProductsRoutes,
@@ -26,7 +24,5 @@ app.get("/favicon.ico", favicon);
 app.use(baseURL("/inventory"), verifyTokenAuth, inventoryRoute);
 app.use(baseURL("/folder"), verifyTokenAuth, FolderRoute);
 app.use(baseURL("/product"), verifyTokenAuth, ProductRoute);
-app.use(baseURL("/cash_register"), CashRegistersRoute);
-app.use(baseURL("/cash_register/status"), CashRegistersStatusRoute);
 app.use(baseURL("/basicProduct"), verifyTokenAuth, basicProductsRoutes);
 app.use("/", (_req, res) => res.json(about_api_pos));
