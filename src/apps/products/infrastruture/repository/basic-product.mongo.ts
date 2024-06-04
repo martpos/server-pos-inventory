@@ -137,7 +137,7 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { inventory_id },
-      { limit: 20, page: 1, sort: { createdAt: -1 } }
+      { limit: 20, page: 1, sort: { updatedAt: -1 } }
     );
     if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
       return null;
@@ -150,7 +150,7 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { folder_id },
-      { limit: 20, page: 1, sort: { createdAt: -1 } }
+      { limit: 20, page: 1, sort: { updatedAt: -1 } }
     );
     if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
       return null;
