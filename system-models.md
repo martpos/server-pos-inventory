@@ -1,3 +1,6 @@
+> [!NOTE]
+> This file serves as a guide and planning for the system. The implementation of the concepts described here is pending and will soon be implemented in the code.
+
 # Inventory, Folder, and Product Management System
 
 ## Description
