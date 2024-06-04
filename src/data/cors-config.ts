@@ -7,5 +7,16 @@ export const corsConfig: CorsOptions = {
   ],
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true,
-  allowedHeaders: "Content-Type,Authorization",
+  allowedHeaders: [
+    "X-ACCESS_TOKEN",
+    "Access-Control-Allow-Origin",
+    "Authorization",
+    "Origin",
+    "x-requested-with",
+    "Content-Type",
+    "Content-Range",
+    "Content-Disposition",
+    "Content-Description",
+  ],
+  preflightContinue: false,
 };
