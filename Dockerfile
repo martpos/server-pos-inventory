@@ -1,11 +1,11 @@
 FROM node:18-bullseye
 
-WORKDIR /api-pos-martpos
+WORKDIR /server-pos-inventory
 
 COPY . .
 
 RUN npm install
-RUN npm run tsc
+RUN npm run build
 
 EXPOSE 3000
 
