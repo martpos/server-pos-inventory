@@ -1,5 +1,5 @@
-import { v2 as cloudinary } from "cloudinary";
-import { config } from "dotenv";
+import { v2 as cloudinary } from 'cloudinary';
+import { config } from 'dotenv';
 
 config();
 
@@ -11,12 +11,9 @@ export const cloudinaryConfig = cloudinary.config({
 
 export const uploadImage = async (filePath: string) => {
   return await cloudinary.uploader.upload(filePath, {
-    folder: "mart-pos",
+    folder: 'mart-pos',
     image_metadata: true,
-    transformation: [
-      { height: 700, width: 700, crop: "fill" },
-      { quality: "auto:best" },
-    ],
+    transformation: [{ height: 700, width: 700, crop: 'fill' }, { quality: 'auto:best' }],
   });
 };
 

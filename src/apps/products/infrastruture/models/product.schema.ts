@@ -1,6 +1,6 @@
-import { Schema, model, PaginateModel } from "mongoose";
-import mongoosePaginate from "mongoose-paginate-v2";
-import { ProductEntity } from "../../domain/entity";
+import { Schema, model, PaginateModel } from 'mongoose';
+import mongoosePaginate from 'mongoose-paginate-v2';
+import { ProductEntity } from '../../domain/entity';
 
 interface ProductDocument extends Document, ProductEntity {}
 
@@ -25,14 +25,14 @@ const ProductSchema = new Schema(
     inventory_id: { type: String, required: true },
     folder_id: { type: String, required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 ProductSchema.plugin(mongoosePaginate);
 
 const ProductModel = model<ProductDocument, PaginateModel<ProductDocument>>(
-  "Product",
-  ProductSchema
+  'Product',
+  ProductSchema,
 );
 
 export { ProductModel };

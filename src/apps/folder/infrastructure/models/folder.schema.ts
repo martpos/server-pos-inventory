@@ -1,6 +1,6 @@
-import { Schema, model, PaginateModel } from "mongoose";
-import mongoosePaginate from "mongoose-paginate-v2";
-import { FolderEntity } from ".././../domain/entity";
+import { Schema, model, PaginateModel } from 'mongoose';
+import mongoosePaginate from 'mongoose-paginate-v2';
+import { FolderEntity } from '.././../domain/entity';
 
 interface FolderDocument extends Document, FolderEntity {}
 
@@ -14,14 +14,11 @@ const FolderSchema = new Schema(
     create_by: { type: String, required: true },
     inventory_id: { type: String, required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 FolderSchema.plugin(mongoosePaginate);
 
-const FolderModel = model<FolderDocument, PaginateModel<FolderDocument>>(
-  "Folder",
-  FolderSchema
-);
+const FolderModel = model<FolderDocument, PaginateModel<FolderDocument>>('Folder', FolderSchema);
 
 export { FolderModel };

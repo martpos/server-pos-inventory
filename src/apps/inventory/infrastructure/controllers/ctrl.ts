@@ -1,7 +1,7 @@
-import { Request, Response } from "express";
-import { Req } from "../../../../models";
-import { capitalizeFirstLetter } from "../../../../utilities";
-import { InventoryUseCase } from "../../app/use-case";
+import { Request, Response } from 'express';
+import { Req } from '../../../../models';
+import { capitalizeFirstLetter } from '../../../../utilities';
+import { InventoryUseCase } from '../../app/use-case';
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
@@ -15,14 +15,14 @@ export class InventoryController {
     if (inventory === null) {
       return res.status(404).json({
         code: 404,
-        message: "No inventories found",
+        message: 'No inventories found',
         inventory: null,
       });
     }
 
     return res.json({
       code: 204,
-      message: "Complete search inventory.",
+      message: 'Complete search inventory.',
       inventory,
     });
   };
@@ -33,7 +33,7 @@ export class InventoryController {
     if (params.id === undefined) {
       return res.status(403).json({
         code: 403,
-        message: "Inventory ID is required",
+        message: 'Inventory ID is required',
         inventory: null,
       });
     }
@@ -43,7 +43,7 @@ export class InventoryController {
     if (inventory === null) {
       return res.status(404).json({
         code: 404,
-        message: "Inventory not found",
+        message: 'Inventory not found',
         inventory: null,
       });
     }
@@ -51,14 +51,14 @@ export class InventoryController {
     if (inventory?.create_by !== user?.id!) {
       return res.status(401).json({
         code: 401,
-        message: "Unauthorized access this inventory",
+        message: 'Unauthorized access this inventory',
         inventory: null,
       });
     }
 
     return res.status(200).json({
       code: 200,
-      message: "Inventory was obtained correctly",
+      message: 'Inventory was obtained correctly',
       inventory,
     });
   };
@@ -66,10 +66,7 @@ export class InventoryController {
   public searchInventories = async (req: Req, res: Response) => {
     try {
       const { query, user } = req;
-      const results = await this.useCase.useSearchInventories(
-        query.search as string,
-        user?.id!
-      );
+      const results = await this.useCase.useSearchInventories(query.search as string, user?.id!);
       return res.json(results);
     } catch (error) {
       return res.json({ results: null });
@@ -84,13 +81,13 @@ export class InventoryController {
       });
       return res.status(201).json({
         code: 201,
-        message: "Inventory created successfully",
+        message: 'Inventory created successfully',
         inventory,
       });
     } catch (error: any) {
       return res.status(400).json({
         code: 400,
-        type: "inventory",
+        type: 'inventory',
         message: `${error.errors.name.path} is required`,
       });
     }
@@ -102,11 +99,11 @@ export class InventoryController {
         description: body.description || null,
         create_by: body.create_by,
       },
-      params.id
+      params.id,
     );
     return res.json({
       code: 200,
-      message: "Inventory has been updated",
+      message: 'Inventory has been updated',
       inventory,
     });
   };
@@ -114,7 +111,7 @@ export class InventoryController {
     const inventory = await this.useCase.useDeleteInventory(params.id);
     return res.json({
       code: 200,
-      message: "Inventory has been deleted",
+      message: 'Inventory has been deleted',
       inventory,
     });
   };

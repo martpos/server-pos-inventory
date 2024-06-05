@@ -8,7 +8,7 @@
         "color": "terminal.ansiGreen",
         "id": "debug-stackframe-focused"
       },
-      "label": "API POS MART",
+      "label": "SERVER POS INVENTORY",
       "promptOnClose": true,
       "isBackground": true,
       "detail": "Ejecution mode developer",

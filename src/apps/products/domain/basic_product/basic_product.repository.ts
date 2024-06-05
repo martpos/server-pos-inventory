@@ -3,43 +3,32 @@ import {
   CreateBasicProduct,
   GetManyBasicProductsResponse,
   UpdateBasicProduct,
-} from "./basic_product.entity";
+} from './basic_product.entity';
 
 interface Get {
-  getABasicProduct(
-    product_id: string,
-    create_by: string
-  ): Promise<BasicProductEntity | null>;
+  getABasicProduct(product_id: string, create_by: string): Promise<BasicProductEntity | null>;
   getManyBasicProductsFromAnInventory(
     inventory_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<GetManyBasicProductsResponse | null>;
   getManyBasicProductsFromAnFolder(
     folder_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<GetManyBasicProductsResponse | null>;
 }
 
 interface Cud {
-  createBasicProduct(
-    product: CreateBasicProduct
-  ): Promise<BasicProductEntity | null>;
+  createBasicProduct(product: CreateBasicProduct): Promise<BasicProductEntity | null>;
   updateBasicProduct(
     product_id: string,
     create_by: string,
-    product: UpdateBasicProduct
+    product: UpdateBasicProduct,
   ): Promise<BasicProductEntity | null>;
-  deleteBasicProduct(
-    product_id: string,
-    create_by: string
-  ): Promise<BasicProductEntity | null>;
-  deleteManyBasicProductsFromAnFolder(
-    folder_id: string,
-    create_by: string
-  ): Promise<any | null>;
+  deleteBasicProduct(product_id: string, create_by: string): Promise<BasicProductEntity | null>;
+  deleteManyBasicProductsFromAnFolder(folder_id: string, create_by: string): Promise<any | null>;
   deleteManyBasicProductsFromAnInventory(
     inventory_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<BasicProductEntity | null>;
 }
 

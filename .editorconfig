@@ -1,0 +1,13 @@
+[*.{js,ts,json}]
+indent_style = space
+indent_size = 2
+
+[*.{js,ts,json}]
+end_of_line = lf
+insert_final_newline = true
+
+[*.{js,ts,json}]
+charset = utf-8
+
+[**/node_modules/**]
+exlcude_dirs = node_modules

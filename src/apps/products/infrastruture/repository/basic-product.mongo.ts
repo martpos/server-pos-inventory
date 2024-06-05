@@ -1,40 +1,38 @@
-import { deleteImage } from "../../../../libs";
+import { deleteImage } from '../../../../libs';
 import {
   BasicProductEntity,
   BasicProductRepository,
   CreateBasicProduct,
   GetManyBasicProductsResponse,
   UpdateBasicProduct,
-} from "../../domain";
-import { BasicProductModel } from "../models";
+} from '../../domain';
+import { BasicProductModel } from '../models';
 
 export class BasicProductsMongoRepository implements BasicProductRepository {
-  async createBasicProduct(
-    product: CreateBasicProduct
-  ): Promise<BasicProductEntity | null> {
+  async createBasicProduct(product: CreateBasicProduct): Promise<BasicProductEntity | null> {
     const productCreated = await BasicProductModel.create(product);
     return productCreated;
   }
   async updateBasicProduct(
     product_id: string,
     create_by: string,
-    product: UpdateBasicProduct
+    product: UpdateBasicProduct,
   ): Promise<BasicProductEntity | null> {
     const productUpdated = await BasicProductModel.findOneAndUpdate(
       { uuid: product_id, create_by },
       product,
-      { new: true }
+      { new: true },
     );
     return productUpdated;
   }
   async deleteBasicProduct(
     product_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<BasicProductEntity | null> {
     try {
       const productDeleted = await BasicProductModel.findOneAndDelete(
         { uuid: product_id, create_by },
-        { new: true }
+        { new: true },
       );
 
       await deleteImage(productDeleted?.picture?.public_id!);
@@ -47,7 +45,7 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
 
   async deleteManyBasicProductsFromAnFolder(
     folder_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<any | null> {
     try {
       const products: any = await BasicProductModel.find({
@@ -61,12 +59,9 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
             try {
               await deleteImage(product?.picture?.public_id!);
             } catch (error) {
-              console.error(
-                `Error deleting image for product ${product._id}:`,
-                error
-              );
+              console.error(`Error deleting image for product ${product._id}:`, error);
             }
-          })
+          }),
         );
 
         const res: any = await BasicProductModel.deleteMany({
@@ -78,14 +73,14 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
 
       return products;
     } catch (error) {
-      console.error("Error in deleting products or images:", error);
+      console.error('Error in deleting products or images:', error);
       return error;
     }
   }
 
   async deleteManyBasicProductsFromAnInventory(
     inventory_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<any | null> {
     try {
       const products: any = await BasicProductModel.find({
@@ -101,12 +96,9 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
                 await deleteImage(product?.picture?.public_id);
               }
             } catch (error) {
-              console.error(
-                `Error deleting image for product ${product.uuid}:`,
-                error
-              );
+              console.error(`Error deleting image for product ${product.uuid}:`, error);
             }
-          })
+          }),
         );
 
         const res: any = await BasicProductModel.deleteMany({
@@ -119,41 +111,36 @@ export class BasicProductsMongoRepository implements BasicProductRepository {
 
       return products;
     } catch (error) {
-      console.error("Error in deleting products or images:", error);
+      console.error('Error in deleting products or images:', error);
       return error;
     }
   }
 
-  getABasicProduct(
-    _product_id: string,
-    _create_by: string
-  ): Promise<BasicProductEntity | null> {
-    throw new Error("Method not implemented.");
+  getABasicProduct(_product_id: string, _create_by: string): Promise<BasicProductEntity | null> {
+    throw new Error('Method not implemented.');
   }
 
   async getManyBasicProductsFromAnInventory(
     inventory_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { inventory_id },
-      { limit: 20, page: 1, sort: { updatedAt: -1 } }
+      { limit: 20, page: 1, sort: { updatedAt: -1 } },
     );
-    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
-      return null;
+    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by) return null;
     return products;
   }
 
   async getManyBasicProductsFromAnFolder(
     folder_id: string,
-    create_by: string
+    create_by: string,
   ): Promise<GetManyBasicProductsResponse | null> {
     const products = await BasicProductModel.paginate(
       { folder_id },
-      { limit: 20, page: 1, sort: { updatedAt: -1 } }
+      { limit: 20, page: 1, sort: { updatedAt: -1 } },
     );
-    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by)
-      return null;
+    if (products.totalDocs !== 0 && products.docs[0].create_by !== create_by) return null;
     return products;
   }
 }

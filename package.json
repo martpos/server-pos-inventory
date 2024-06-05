@@ -8,10 +8,10 @@
     "dev": "ts-node-dev src/index.ts",
     "build": "tsc",
     "tsc": "tsc",
-    "git:add": "git add .",
-    "git:commit": "git commit",
-    "git:push": "git push",
-    "githud:push": "pnpm run tsc && git add . && git commit && git push"
+    "format:check": "prettier --check ./src",
+    "format:write": "prettier --write ./src",
+    "lint:check": "eslint ./src",
+    "lint:fix": "eslint --fix ./src"
   },
   "keywords": [],
   "author": "jeffersonlopezmendoza343@gmail.com",
@@ -39,8 +39,13 @@
     "@types/morgan": "^1.9.9",
     "@types/serve-favicon": "^2.5.7",
     "@types/uuid": "^9.0.7",
+    "eslint": "^9.4.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.3.0",
     "morgan": "^1.10.0",
+    "prettier": "^3.3.1",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.3.2"
+    "typescript": "^5.3.2",
+    "typescript-eslint": "^7.12.0"
   }
 }

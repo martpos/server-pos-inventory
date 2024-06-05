@@ -1,6 +1,6 @@
-import { PaginateModel, Schema, model } from "mongoose";
-import mongoosePaginate from "mongoose-paginate-v2";
-import { BasicProductEntity } from "../../domain";
+import { PaginateModel, Schema, model } from 'mongoose';
+import mongoosePaginate from 'mongoose-paginate-v2';
+import { BasicProductEntity } from '../../domain';
 
 interface BasicProductDocument extends Document, BasicProductEntity {}
 
@@ -28,14 +28,14 @@ const BasicProductSchema = new Schema<BasicProductDocument>(
     versionKey: false,
     toJSON: { virtuals: true, transform },
     toObject: { virtuals: true, transform },
-  }
+  },
 );
 
 BasicProductSchema.plugin(mongoosePaginate);
 
-const BasicProductModel = model<
-  BasicProductDocument,
-  PaginateModel<BasicProductEntity>
->("BasicProduct", BasicProductSchema);
+const BasicProductModel = model<BasicProductDocument, PaginateModel<BasicProductEntity>>(
+  'BasicProduct',
+  BasicProductSchema,
+);
 
 export { BasicProductModel };

@@ -1,2 +1,2 @@
-export * from "./base-url";
-export * from "./capitalize-first-letter";
+export * from './base-url';
+export * from './capitalize-first-letter';

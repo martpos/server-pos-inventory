@@ -1,8 +1,8 @@
 export const about_api_pos = {
-  api: "MART POS",
-  status: "04/02",
+  api: 'MART POS',
+  status: '04/02',
   code: 200,
-  endpoint: "/",
+  endpoint: '/',
   version: 2,
-  create_by: "Jefferson Lopez",
+  create_by: 'Jefferson Lopez',
 };

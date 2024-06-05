@@ -1,5 +1,5 @@
-import { Document, Schema, model, PaginateModel } from "mongoose";
-import mongoosePaginate from "mongoose-paginate-v2";
+import { Document, Schema, model, PaginateModel } from 'mongoose';
+import mongoosePaginate from 'mongoose-paginate-v2';
 
 interface Inventory {
   uuid: string;
@@ -20,14 +20,14 @@ const InventorySchema = new Schema(
     creation_date: { type: Date, default: Date.now },
     create_by: { type: String, required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 InventorySchema.plugin(mongoosePaginate);
 
 const Inventory = model<InventoryDocument, PaginateModel<InventoryDocument>>(
-  "Inventory",
-  InventorySchema
+  'Inventory',
+  InventorySchema,
 );
 
 export { Inventory };

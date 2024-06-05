@@ -1,6 +1,6 @@
-import { NextFunction } from "express";
-import { Req, Res } from "../models";
-import { AnyZodObject, ZodError } from "zod";
+import { NextFunction } from 'express';
+import { Req, Res } from '../models';
+import { AnyZodObject, ZodError } from 'zod';
 
 export const schemaValidatorZod =
   (schema: AnyZodObject) => (req: Req, res: Res, next: NextFunction) => {
@@ -22,6 +22,6 @@ export const schemaValidatorZod =
           basic_product: null,
         });
       }
-      return res.status(400).json({ message: "Internal Server Error" });
+      return res.status(400).json({ message: 'Internal Server Error' });
     }
   };

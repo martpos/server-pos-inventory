@@ -1,5 +1,5 @@
-import { ProductEntity, Product } from "./entity";
-import { v4 as uuid } from "uuid";
+import { ProductEntity, Product } from './entity';
+import { v4 as uuid } from 'uuid';
 
 export class ProductValue implements ProductEntity {
   uuid: string;

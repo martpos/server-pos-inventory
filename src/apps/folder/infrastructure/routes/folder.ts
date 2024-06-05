@@ -1,7 +1,7 @@
-import { Router } from "express";
-import { MongoRepository as Repository } from "../repository/mongo";
-import { FoldersUseCase as UseCase } from "../../app/useCase";
-import { FolderController as Controllers } from "../controllers";
+import { Router } from 'express';
+import { MongoRepository as Repository } from '../repository/mongo';
+import { FoldersUseCase as UseCase } from '../../app/useCase';
+import { FolderController as Controllers } from '../controllers';
 
 export const FolderRoute = Router();
 const route = FolderRoute;
@@ -21,17 +21,17 @@ const {
   deleteInventoryFolder,
 } = new Controllers(folderUseCase);
 
-const c = "create_by";
-const i = "inventory_id";
-const f = "folder_id";
+const c = 'create_by';
+const i = 'inventory_id';
+const f = 'folder_id';
 
-route.post("", createFolder);
+route.post('', createFolder);
 route.get(`/:folder_id`, getAFolder);
 route.get(`/inventoryFolders/:inventory_id`, getInventoryFolders);
 route.delete(`/inventoryFolder/:inventory_id`, deleteInventoryFolder);
 route.get(`/searchInventoryFolders/:inventory_id`, searchInventoryFolders);
 route.delete(`/:folder_id`, deleteFolder);
-route.put("", updateFolder);
+route.put('', updateFolder);
 
 route.get(`/get/folders/:${c}`, getFolders);
 route.get(`/get/faiFolder/:${c}/:${i}/:${f}`, getForAnInventoryFolder);

@@ -1,10 +1,5 @@
-import { PaginateResult } from "mongoose";
-import {
-  IDAssignment,
-  PaginationData,
-  Picture,
-  StatusMessage,
-} from "../products_types";
+import { PaginateResult } from 'mongoose';
+import { IDAssignment, PaginationData, Picture, StatusMessage } from '../products_types';
 
 export interface BasicProduct {
   name: string;
@@ -30,8 +25,7 @@ export interface UpdateBasicProduct extends BasicProduct {
   inventory_id: string;
 }
 
-export interface GetManyBasicProductsResponse
-  extends PaginateResult<BasicProductEntity | null> {}
+export interface GetManyBasicProductsResponse extends PaginateResult<BasicProductEntity | null> {}
 
 export interface GetABasicProductResponse extends StatusMessage {
   product: BasicProductEntity;

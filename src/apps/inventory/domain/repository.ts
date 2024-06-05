@@ -1,4 +1,4 @@
-import { Inventory, paginate } from "./entity";
+import { Inventory, paginate } from './entity';
 
 interface get {
   getInventories(create_by: string, paginate: paginate): Promise<any>;
