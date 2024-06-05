@@ -66,14 +66,14 @@ This system manages inventories, folders, and associated products. Below are the
 const inventory = {
   mid: 1,
   ref: 1001,
-  name: "Main Inventory",
-  description: "Electronic products inventory",
+  name: 'Main Inventory',
+  description: 'Electronic products inventory',
   pin: 1234,
   totalFolders: 5,
   totalProducts: 200,
-  createdAt: "2024-06-04T10:00:00Z",
-  updatedAt: "2024-06-04T12:00:00Z",
-  createdBy: "admin",
+  createdAt: '2024-06-04T10:00:00Z',
+  updatedAt: '2024-06-04T12:00:00Z',
+  createdBy: 'admin',
 };
 ```
 
@@ -83,12 +83,12 @@ const inventory = {
 const folder = {
   mid: 1,
   ref: 2001,
-  name: "Folder A",
-  description: "Smartphones folder",
+  name: 'Folder A',
+  description: 'Smartphones folder',
   totalProducts: 50,
-  createdAt: "2024-06-04T10:00:00Z",
-  updatedAt: "2024-06-04T12:00:00Z",
-  createdBy: "admin",
+  createdAt: '2024-06-04T10:00:00Z',
+  updatedAt: '2024-06-04T12:00:00Z',
+  createdBy: 'admin',
   inventoryRef: 1001,
 };
 ```
@@ -99,17 +99,17 @@ const folder = {
 const basicProduct = {
   mid: 1,
   ref: 3001,
-  name: "Smartphone X",
+  name: 'Smartphone X',
   price: 299.99,
   picture: {
-    url: "https://example.com/smartphone_x.jpg",
-    public_id: "smartphone_x_001",
+    url: 'https://example.com/smartphone_x.jpg',
+    public_id: 'smartphone_x_001',
   },
   folderRef: 2001,
   inventoryRef: 1001,
-  createdAt: "2024-06-04T10:00:00Z",
-  updatedAt: "2024-06-04T12:00:00Z",
-  createdBy: "admin",
+  createdAt: '2024-06-04T10:00:00Z',
+  updatedAt: '2024-06-04T12:00:00Z',
+  createdBy: 'admin',
 };
 ```
 
@@ -126,10 +126,10 @@ const basicProduct = {
    ```javascript
    function validateBasicProduct(basicProduct) {
      if (basicProduct.price < 0) {
-       throw new Error("Price cannot be negative.");
+       throw new Error('Price cannot be negative.');
      }
      if (!basicProduct.name) {
-       throw new Error("Product name cannot be empty.");
+       throw new Error('Product name cannot be empty.');
      }
    }
    ```
@@ -164,16 +164,16 @@ const basicProduct = {
 1. **Authentication and Authorization**: A middleware is used to validate the JWT in each request to ensure that only authenticated users can access the data. This middleware decrypts the JWT and verifies the existence of the user. If the user does not exist, access is not allowed.
 
    ```javascript
-   const jwt = require("jsonwebtoken");
+   const jwt = require('jsonwebtoken');
 
    function authMiddleware(req, res, next) {
-     const token = req.header("Authorization").replace("Bearer ", "");
+     const token = req.header('Authorization').replace('Bearer ', '');
      try {
-       const decoded = jwt.verify(token, "secretKey"); // Replace 'secretKey' with the appropriate secret key
+       const decoded = jwt.verify(token, 'secretKey'); // Replace 'secretKey' with the appropriate secret key
        req.user = decoded;
        next();
      } catch (e) {
-       res.status(401).send({ error: "Unauthorized." });
+       res.status(401).send({ error: 'Unauthorized.' });
      }
    }
    ```

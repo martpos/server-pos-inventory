@@ -1,6 +1,6 @@
-import { app } from "./app";
-import { PORT } from "./data";
-import { ConnectionDB } from "./libs";
+import { app } from './app';
+import { PORT } from './data';
+import { ConnectionDB } from './libs';
 
 const startServer = (port: number) => {
   app
@@ -15,12 +15,12 @@ const startServer = (port: number) => {
       console.log(`----`);
       console.log(``);
     })
-    .on("error", (error: any) => {
-      if (error?.code === "EADDRINUSE") {
+    .on('error', (error: any) => {
+      if (error?.code === 'EADDRINUSE') {
         console.warn(`Port ${port} is already in use. Trying another port...`);
         startServer(port + 1);
       } else {
-        console.error("Error starting server:", error);
+        console.error('Error starting server:', error);
       }
     });
 };

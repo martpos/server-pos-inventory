@@ -1,6 +1,6 @@
-import { InventoryRepository } from "../domain/repository";
-import { Inventory, paginate } from "../domain/entity";
-import { InventoryValue } from "../domain/value";
+import { InventoryRepository } from '../domain/repository';
+import { Inventory, paginate } from '../domain/entity';
+import { InventoryValue } from '../domain/value';
 
 export class InventoryUseCase {
   constructor(private readonly Inventory: InventoryRepository) {}

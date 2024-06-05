@@ -1,25 +1,21 @@
-import { config } from "dotenv";
-import { NextFunction, Response } from "express";
-import { decode } from "next-auth/jwt";
-import { Req, user } from "../models";
+import { config } from 'dotenv';
+import { NextFunction, Response } from 'express';
+import { decode } from 'next-auth/jwt';
+import { Req, user } from '../models';
 
 config();
 
-export const verifyTokenAuth = async (
-  req: Req,
-  res: Response,
-  next: NextFunction
-) => {
+export const verifyTokenAuth = async (req: Req, res: Response, next: NextFunction) => {
   const token = req.headers.authorization;
   const secretKey = process.env.SECRET_KEY_TOKEN as string;
 
-  if (secretKey === undefined) throw new Error("Secret token auth not defined");
+  if (secretKey === undefined) throw new Error('Secret token auth not defined');
 
   if (token === undefined) {
     res.status(403).json({
       code: 403,
-      message: "Authentication is required for this action",
-      type: "auth",
+      message: 'Authentication is required for this action',
+      type: 'auth',
     });
     return;
   }
@@ -32,8 +28,6 @@ export const verifyTokenAuth = async (
     req.user = decoded?.user as user;
     next();
   } catch (error: any) {
-    res
-      .status(401)
-      .json({ code: 401, message: "No session auth", type: "auth" });
+    res.status(401).json({ code: 401, message: 'No session auth', type: 'auth' });
   }
 };

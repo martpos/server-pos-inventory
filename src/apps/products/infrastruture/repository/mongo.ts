@@ -1,49 +1,40 @@
-import { Product } from "../../domain/entity";
-import { ProductRepository, paginate } from "../../domain/repository";
-import { ProductModel } from "../models";
+import { Product } from '../../domain/entity';
+import { ProductRepository, paginate } from '../../domain/repository';
+import { ProductModel } from '../models';
 
 const Unauthorized = {
-  message: "Unauthorized access",
+  message: 'Unauthorized access',
 };
 
 export class MongoRepository implements ProductRepository {
-  async getProducts(
-    create_by: string,
-    paginate: { page: number }
-  ): Promise<any> {
+  async getProducts(create_by: string, paginate: { page: number }): Promise<any> {
     return await ProductModel.paginate({ create_by }, { page: paginate.page });
   }
-  async getProductsFromInventories(
-    data: { inventory_id: string }[]
-  ): Promise<any> {
+  async getProductsFromInventories(data: { inventory_id: string }[]): Promise<any> {
     const inventoryIds = data.map((item) => item.inventory_id);
     const res = await ProductModel.paginate(
       {
         inventory_id: { $in: inventoryIds },
       },
-      { limit: 100 }
+      { limit: 100 },
     );
     return res;
   }
   async getInventoryProducts(
     create_by: string,
     inventory_id: string,
-    paginate: paginate
+    paginate: paginate,
   ): Promise<any> {
     const products = await ProductModel.paginate(
       { inventory_id, create_by },
-      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } },
     );
     return products;
   }
-  async getFolderProducts(
-    folder_id: string,
-    create_by: string,
-    paginate: paginate
-  ): Promise<any> {
+  async getFolderProducts(folder_id: string, create_by: string, paginate: paginate): Promise<any> {
     const products = await ProductModel.paginate(
       { folder_id, create_by },
-      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
+      { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } },
     );
     return products;
   }
@@ -60,33 +51,29 @@ export class MongoRepository implements ProductRepository {
     const results = await ProductModel.find({
       create_by,
       $or: [
-        { uuid: { $regex: query, $options: "i" } },
-        { name: { $regex: query, $options: "i" } },
-        { description: { $regex: query, $options: "i" } },
-        { code: { $regex: query, $options: "i" } },
-        { category: { $regex: query, $options: "i" } },
-        { taxes: { $regex: query, $options: "i" } },
+        { uuid: { $regex: query, $options: 'i' } },
+        { name: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } },
+        { code: { $regex: query, $options: 'i' } },
+        { category: { $regex: query, $options: 'i' } },
+        { taxes: { $regex: query, $options: 'i' } },
         { quantity },
       ],
     });
     return results;
   }
-  async searchFolderProducts(
-    query: string,
-    create_by: string,
-    folder_id: string
-  ): Promise<any> {
+  async searchFolderProducts(query: string, create_by: string, folder_id: string): Promise<any> {
     const quantity = isNaN(parseInt(query)) ? null : parseInt(query);
     const results = await ProductModel.find({
       create_by,
       folder_id,
       $or: [
-        { uuid: { $regex: query, $options: "i" } },
-        { name: { $regex: query, $options: "i" } },
-        { description: { $regex: query, $options: "i" } },
-        { code: { $regex: query, $options: "i" } },
-        { category: { $regex: query, $options: "i" } },
-        { taxes: { $regex: query, $options: "i" } },
+        { uuid: { $regex: query, $options: 'i' } },
+        { name: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } },
+        { code: { $regex: query, $options: 'i' } },
+        { category: { $regex: query, $options: 'i' } },
+        { taxes: { $regex: query, $options: 'i' } },
         { quantity },
       ],
     });
@@ -95,19 +82,19 @@ export class MongoRepository implements ProductRepository {
   async searchInventoryProducts(
     query: string,
     create_by: string,
-    inventory_id: string
+    inventory_id: string,
   ): Promise<any> {
     const quantity = isNaN(parseInt(query)) ? null : parseInt(query);
     const results = await ProductModel.find({
       create_by,
       inventory_id,
       $or: [
-        { uuid: { $regex: query, $options: "i" } },
-        { name: { $regex: query, $options: "i" } },
-        { description: { $regex: query, $options: "i" } },
-        { code: { $regex: query, $options: "i" } },
-        { category: { $regex: query, $options: "i" } },
-        { taxes: { $regex: query, $options: "i" } },
+        { uuid: { $regex: query, $options: 'i' } },
+        { name: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } },
+        { code: { $regex: query, $options: 'i' } },
+        { category: { $regex: query, $options: 'i' } },
+        { taxes: { $regex: query, $options: 'i' } },
         { quantity },
       ],
     });
@@ -117,28 +104,19 @@ export class MongoRepository implements ProductRepository {
     return await ProductModel.create(productData);
   }
   async updateProduct(productData: Product, product_id: string): Promise<any> {
-    return await ProductModel.findOneAndUpdate(
-      { uuid: product_id },
-      productData
-    );
+    return await ProductModel.findOneAndUpdate({ uuid: product_id }, productData);
   }
   async deleteProduct(product_uuid: string): Promise<any> {
     return await ProductModel.findOneAndDelete({ uuid: product_uuid });
   }
-  async deleteFolderProduct(
-    folder_uuid: string,
-    create_by: string
-  ): Promise<any> {
+  async deleteFolderProduct(folder_uuid: string, create_by: string): Promise<any> {
     const product = await ProductModel.findOne({ folder_id: folder_uuid });
     const res = await ProductModel.deleteMany({ folder_id: folder_uuid });
     if (product === null) return res;
     if (product?.create_by !== create_by) return Unauthorized;
     return res;
   }
-  async deleteInventoryProduct(
-    inventory_id: string,
-    create_by: string
-  ): Promise<any> {
+  async deleteInventoryProduct(inventory_id: string, create_by: string): Promise<any> {
     const product = await ProductModel.findOne({ inventory_id });
     const res = await ProductModel.deleteMany({ inventory_id });
     if (product === null) return res;

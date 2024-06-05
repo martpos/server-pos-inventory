@@ -1,6 +1,6 @@
-import { Inventory, paginate } from "../../domain/entity";
-import { InventoryRepository } from "../../domain/repository";
-import { Inventory as InventoryModel } from "../models/inventory";
+import { Inventory, paginate } from '../../domain/entity';
+import { InventoryRepository } from '../../domain/repository';
+import { Inventory as InventoryModel } from '../models/inventory';
 
 export class MongoRepository implements InventoryRepository {
   async searchInventories(query: string, create_by: string): Promise<any> {
@@ -8,9 +8,9 @@ export class MongoRepository implements InventoryRepository {
       const results = await InventoryModel.find({
         create_by,
         $or: [
-          { uuid: { $regex: query, $options: "i" } },
-          { name: { $regex: query, $options: "i" } },
-          { description: { $regex: query, $options: "i" } },
+          { uuid: { $regex: query, $options: 'i' } },
+          { name: { $regex: query, $options: 'i' } },
+          { description: { $regex: query, $options: 'i' } },
         ],
       });
       return results;
@@ -27,7 +27,7 @@ export class MongoRepository implements InventoryRepository {
     try {
       const inventory = await InventoryModel.paginate(
         { create_by },
-        { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } }
+        { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } },
       );
       return inventory;
     } catch (error) {
@@ -39,18 +39,13 @@ export class MongoRepository implements InventoryRepository {
     return inventory;
   }
   async updateInventory(Inventory: Inventory, uuid: string): Promise<any> {
-    const inventory = await InventoryModel.findOneAndUpdate(
-      { uuid: uuid },
-      Inventory,
-      { new: true }
-    );
+    const inventory = await InventoryModel.findOneAndUpdate({ uuid: uuid }, Inventory, {
+      new: true,
+    });
     return inventory;
   }
   async deleteInventory(uuid: string): Promise<any> {
-    const inventory = await InventoryModel.findOneAndDelete(
-      { uuid },
-      { new: true }
-    );
+    const inventory = await InventoryModel.findOneAndDelete({ uuid }, { new: true });
     return inventory;
   }
 }
