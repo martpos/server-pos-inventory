@@ -4,7 +4,8 @@ WORKDIR /server-pos-inventory
 
 COPY . .
 
-RUN npm install && npm run build
+RUN npm install
+RUN npm run build
 
 EXPOSE 3000
 
