@@ -16,6 +16,8 @@
     "*/.env": "env",
     "*/.vscode/*": "vscode ${filename} (${extname})",
     "*/.gitignore": "gitignore",
+    "*/.prettierrc": "prettierrc",
+    "*/.editorconfig": "editor config",
     "*/next.config.mjs": "next config",
     "*/tailwind.config.ts": "tailwind config",
     "*/postcss.config.js": "postcss config",
