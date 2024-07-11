@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { ProductUseCase } from '../../app/useCase';
-import { Req } from '../../../../models';
 
 export class ProductControllers {
   constructor(private useCase: ProductUseCase) {}
@@ -21,7 +20,7 @@ export class ProductControllers {
     const Products = await this.useCase.useGetAProduct(params.product_id, params.create_by);
     return res.json(Products);
   };
-  public getFolderProducts = async (req: Req, res: Response) => {
+  public getFolderProducts = async (req: Request, res: Response) => {
     const { params, query, user } = req;
     const products = await this.useCase.useGetFolderProducts(params.folder_id, user?.id!, {
       page: Number(query.page),
@@ -49,7 +48,7 @@ export class ProductControllers {
       products,
     });
   };
-  public getInventoryProducts = async (req: Req, res: Response) => {
+  public getInventoryProducts = async (req: Request, res: Response) => {
     const { params, query, user } = req;
     const products = await this.useCase.useGetInventoryProducts(
       params.create_by,
@@ -105,7 +104,7 @@ export class ProductControllers {
     );
     return res.json(results);
   };
-  public createProduct = async ({ body, user }: Req, res: Response) => {
+  public createProduct = async ({ body, user }: Request, res: Response) => {
     const product = await this.useCase.useCreateProduct({
       ...body,
       description: body.description || null,
@@ -130,7 +129,7 @@ export class ProductControllers {
     const data = await this.useCase.useDeleteFolderProduct(params.folder_id, params.create_by);
     return res.json(data);
   };
-  public deleteInventoryProduct = async (req: Req, res: Response) => {
+  public deleteInventoryProduct = async (req: Request, res: Response) => {
     const { params, user } = req;
     const deletedProducts = await this.useCase.useDeleteInventoryProduct(
       params.inventory_id,
