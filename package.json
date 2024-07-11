@@ -4,7 +4,7 @@
   "description": "This project is part of the inventory management system, which allows users to manage inventories, organize folders and products, and keep track of stock levels.",
   "main": "index.js",
   "scripts": {
-    "start": "node build/index.js",
+    "start": "node build/src/index.js",
     "dev": "ts-node-dev src/index.ts",
     "build": "tsc",
     "tsc": "tsc",
