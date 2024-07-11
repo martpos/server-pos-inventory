@@ -1,13 +1,12 @@
 import { Request, Response } from 'express';
-import { Req } from '../../../../models';
 import { capitalizeFirstLetter } from '../../../../utilities';
 import { InventoryUseCase } from '../../app/use-case';
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
-  public getInventories = async (req: Req, res: Response) => {
+  public getInventories = async (req: Request, res: Response) => {
     const { query, user } = req;
-    const inventory = await this.useCase.useGetInventories(user?.id!, {
+    const inventory = await this.useCase.useGetInventories(user.id, {
       page: Number(query.page),
       limit: Number(query.limit),
     });
@@ -27,7 +26,7 @@ export class InventoryController {
     });
   };
 
-  public getAInventory = async (req: Req, res: Response) => {
+  public getAInventory = async (req: Request, res: Response) => {
     const { params, user } = req;
 
     if (params.id === undefined) {
@@ -48,7 +47,7 @@ export class InventoryController {
       });
     }
 
-    if (inventory?.create_by !== user?.id!) {
+    if (inventory?.create_by !== user.id) {
       return res.status(401).json({
         code: 401,
         message: 'Unauthorized access this inventory',
@@ -63,21 +62,21 @@ export class InventoryController {
     });
   };
 
-  public searchInventories = async (req: Req, res: Response) => {
+  public searchInventories = async (req: Request, res: Response) => {
     try {
       const { query, user } = req;
-      const results = await this.useCase.useSearchInventories(query.search as string, user?.id!);
+      const results = await this.useCase.useSearchInventories(query.search as string, user.id);
       return res.json(results);
     } catch (error) {
       return res.json({ results: null });
     }
   };
-  public createInventory = async (req: Req, res: Response) => {
+  public createInventory = async (req: Request, res: Response) => {
     try {
       const inventory = await this.useCase.useCreateInventory({
         name: capitalizeFirstLetter(req.body.name),
         description: req.body.description || null,
-        create_by: req.user?.id!,
+        create_by: req.user.id,
       });
       return res.status(201).json({
         code: 201,

@@ -1,6 +1,7 @@
 import { app } from './app';
 import { PORT } from './data';
 import { ConnectionDB } from './libs';
+import "../types"
 
 const startServer = (port: number) => {
   app
