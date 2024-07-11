@@ -1,13 +1,12 @@
 import { config } from 'dotenv';
-import { NextFunction, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { decode } from 'next-auth/jwt';
-import { Req, user } from '../models';
 
 config();
 
-export const verifyTokenAuth = async (req: Req, res: Response, next: NextFunction) => {
+export const verifyTokenAuth = async (req: Request, res: Response, next: NextFunction) => {
   const token = req.headers.authorization;
-  const secretKey = process.env.SECRET_KEY_TOKEN as string;
+  const secretKey = process.env.MART_API_SECRET_KEY as string;
 
   if (secretKey === undefined) throw new Error('Secret token auth not defined');
 
@@ -21,13 +20,15 @@ export const verifyTokenAuth = async (req: Req, res: Response, next: NextFunctio
   }
 
   try {
-    const decoded = await decode({
+    const decoded = (await decode({
       token: token,
       secret: secretKey,
-    });
-    req.user = decoded?.user as user;
+    })) as typeof req.user;
+    if (decoded) {
+      req.user = decoded;
+    }
     next();
-  } catch (error: any) {
+  } catch (error) {
     res.status(401).json({ code: 401, message: 'No session auth', type: 'auth' });
   }
 };

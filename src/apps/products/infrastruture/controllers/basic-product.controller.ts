@@ -1,16 +1,16 @@
 import fs from 'fs-extra';
 import { deleteImage, uploadImage } from '../../../../libs';
-import { Req, Res } from '../../../../models';
 import { BasicProductUseCase } from '../../app';
 import { Picture } from '../../domain';
 import { BasicProductModel } from '../models';
+import { Request, Response } from 'express';
 
 export class BasicProductsController {
   constructor(private use: BasicProductUseCase) {}
 
-  public getABasicProduct = async (req: Req, res: Res) => {
+  public getABasicProduct = async (req: Request, res: Response) => {
     const { params, user } = req;
-    const product = await this.use.getABasicProduct(params.product_id, user?.id!);
+    const product = await this.use.getABasicProduct(params.product_id, user.id);
 
     if (product) {
       return res.json({
@@ -27,9 +27,9 @@ export class BasicProductsController {
     });
   };
 
-  public getManyBasicProductsFromAnFolder = async (req: Req, res: Res) => {
+  public getManyBasicProductsFromAnFolder = async (req: Request, res: Response) => {
     const { params, user } = req;
-    const products = await this.use.getManyBasicProductsFromAnFolder(params.folder_id, user?.id!);
+    const products = await this.use.getManyBasicProductsFromAnFolder(params.folder_id, user.id);
 
     if (products === null) {
       return res.json({
@@ -46,11 +46,11 @@ export class BasicProductsController {
     });
   };
 
-  public getManyBasicProductsFromAnInventory = async (req: Req, res: Res) => {
+  public getManyBasicProductsFromAnInventory = async (req: Request, res: Response) => {
     const { params, user } = req;
     const products = await this.use.getManyBasicProductsFromAnInventory(
       params.inventory_id,
-      user?.id!,
+      user.id,
     );
 
     if (products === null) {
@@ -68,7 +68,7 @@ export class BasicProductsController {
     });
   };
 
-  public createBasicProduct = async (req: Req, res: Res) => {
+  public createBasicProduct = async (req: Request, res: Response) => {
     const { body, user, files } = req;
 
     try {
@@ -93,7 +93,7 @@ export class BasicProductsController {
         price: body.price,
         folder_id: body.folder_id,
         inventory_id: body.inventory_id,
-        create_by: user?.id!,
+        create_by: user.id,
         picture,
       });
 
@@ -110,10 +110,10 @@ export class BasicProductsController {
     }
   };
 
-  public deleteManyBasicProductsFromAnFolder = async (req: Req, res: Res) => {
+  public deleteManyBasicProductsFromAnFolder = async (req: Request, res: Response) => {
     const { params, user } = req;
 
-    const data = await this.use.deleteManyBasicProductsFromAnFolder(params.folder_id, user?.id!);
+    const data = await this.use.deleteManyBasicProductsFromAnFolder(params.folder_id, user.id);
 
     return res.json({
       code: 200,
@@ -122,12 +122,12 @@ export class BasicProductsController {
     });
   };
 
-  public deleteManyBasicProductsFromAnInventory = async (req: Req, res: Res) => {
+  public deleteManyBasicProductsFromAnInventory = async (req: Request, res: Response) => {
     const { params, user } = req;
 
     const data = await this.use.deleteManyBasicProductsFromAnInventory(
       params.inventory_id,
-      user?.id!,
+      user.id,
     );
 
     return res.json({
@@ -137,7 +137,7 @@ export class BasicProductsController {
     });
   };
 
-  public updateBasicProduct = async (req: Req, res: Res) => {
+  public updateBasicProduct = async (req: Request, res: Response) => {
     const { body, user, files } = req;
 
     let picture: Picture = {
@@ -172,7 +172,7 @@ export class BasicProductsController {
         };
       }
 
-      const productUpdated = await this.use.updateBasicProduct(productFound.uuid, user?.id!, {
+      const productUpdated = await this.use.updateBasicProduct(productFound.uuid, user.id, {
         name: body.name,
         price: body.price,
         folder_id: body.folder_id,
@@ -193,9 +193,9 @@ export class BasicProductsController {
     }
   };
 
-  public deleteBasicProduct = async (req: Req, res: Res) => {
+  public deleteBasicProduct = async (req: Request, res: Response) => {
     const { params, user } = req;
-    const productDeleted = await this.use.deleteBasicProduct(params.product_id, user?.id!);
+    const productDeleted = await this.use.deleteBasicProduct(params.product_id, user.id);
     return res.status(200).json({
       code: 200,
       message: 'Product deleted successfully',
