@@ -1,7 +1,7 @@
 import { CorsOptions } from 'cors';
 
 export const corsConfig: CorsOptions = {
-  origin: ['http://localhost:3000', 'https://server-pos-inventory.onrender.com'],
+  origin: ['http://localhost:3000', 'http://localhost:3001'],
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   credentials: true,
   allowedHeaders: [
