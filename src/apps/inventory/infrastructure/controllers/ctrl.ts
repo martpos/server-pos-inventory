@@ -5,8 +5,8 @@ import { InventoryUseCase } from '../../app/use-case';
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
   public getInventories = async (req: Request, res: Response) => {
-    const { query, user } = req;
-    const inventory = await this.useCase.useGetInventories(user.id, {
+    const { query, auth } = req;
+    const inventory = await this.useCase.useGetInventories(auth.id, {
       page: Number(query.page),
       limit: Number(query.limit),
     });
@@ -27,7 +27,7 @@ export class InventoryController {
   };
 
   public getAInventory = async (req: Request, res: Response) => {
-    const { params, user } = req;
+    const { params, auth } = req;
 
     if (params.id === undefined) {
       return res.status(403).json({
@@ -47,7 +47,7 @@ export class InventoryController {
       });
     }
 
-    if (inventory?.create_by !== user.id) {
+    if (inventory?.create_by !== auth.id) {
       return res.status(401).json({
         code: 401,
         message: 'Unauthorized access this inventory',
@@ -64,8 +64,8 @@ export class InventoryController {
 
   public searchInventories = async (req: Request, res: Response) => {
     try {
-      const { query, user } = req;
-      const results = await this.useCase.useSearchInventories(query.search as string, user.id);
+      const { query, auth } = req;
+      const results = await this.useCase.useSearchInventories(query.search as string, auth.id);
       return res.json(results);
     } catch (error) {
       return res.json({ results: null });
@@ -76,7 +76,7 @@ export class InventoryController {
       const inventory = await this.useCase.useCreateInventory({
         name: capitalizeFirstLetter(req.body.name),
         description: req.body.description || null,
-        create_by: req.user.id,
+        create_by: req.auth.id,
       });
       return res.status(201).json({
         code: 201,

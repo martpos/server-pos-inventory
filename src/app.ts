@@ -2,9 +2,9 @@ import cors from 'cors';
 import express, { json } from 'express';
 import fileupload from 'express-fileupload';
 import morgan from 'morgan';
-import { FolderRoute, ProductRoute, basicProductsRoutes, inventoryRoute } from './apps';
+import { FolderRoute, basicProductsRoutes, inventoryRoute } from './apps';
 import { about_api_pos, corsConfig, fileuploadConfig } from './data';
-import { verifyTokenAuth } from './middlewares';
+import { VerifyJwtToken } from './middlewares';
 import { baseURL } from './utilities';
 
 export const app = express();
@@ -15,8 +15,7 @@ app.use(cors(corsConfig));
 app.use(json());
 app.use(fileupload(fileuploadConfig));
 //routes pos
-app.use(baseURL('/inventory'), verifyTokenAuth, inventoryRoute);
-app.use(baseURL('/folder'), verifyTokenAuth, FolderRoute);
-app.use(baseURL('/product'), verifyTokenAuth, ProductRoute);
-app.use(baseURL('/basicProduct'), verifyTokenAuth, basicProductsRoutes);
+app.use(baseURL('/inventory'), VerifyJwtToken, inventoryRoute);
+app.use(baseURL('/folder'), VerifyJwtToken, FolderRoute);
+app.use(baseURL('/basicProduct'), VerifyJwtToken, basicProductsRoutes);
 app.use('/', (_req, res) => res.json(about_api_pos));
