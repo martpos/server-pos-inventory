@@ -1,7 +1,7 @@
 import { CorsOptions } from 'cors';
 
 export const corsConfig: CorsOptions = {
-  origin: ['http://localhost:3000', 'http://localhost:3001'],
+  origin: ['http://localhost:3000', 'http://localhost:3001', 'https://pos.mart.lat'],
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
   credentials: true,
   allowedHeaders: [
