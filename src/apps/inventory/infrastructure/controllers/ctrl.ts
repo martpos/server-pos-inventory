@@ -4,6 +4,25 @@ import { InventoryUseCase } from '../../app/use-case';
 
 export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
+  public getMultipleInventories = async (req: Request, res: Response) => {
+    const { auth, body } = req;
+    const inventories = await this.useCase.useGetInventories(auth.id, body.ids);
+
+    if (inventories === null) {
+      return res.status(404).json({
+        code: 404,
+        message: 'No inventories found',
+        inventory: null,
+      });
+    }
+
+    return res.json({
+      code: 204,
+      message: 'Complete search inventory.',
+      inventories,
+    });
+  };
+
   public getInventories = async (req: Request, res: Response) => {
     const { query, auth } = req;
     const inventory = await this.useCase.useGetInventories(auth.id, {

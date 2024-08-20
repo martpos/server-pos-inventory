@@ -1,8 +1,20 @@
+import { model } from 'mongoose';
 import { Inventory, paginate } from '../../domain/entity';
 import { InventoryRepository } from '../../domain/repository';
 import { Inventory as InventoryModel } from '../models/inventory';
 
 export class MongoRepository implements InventoryRepository {
+  async getMultipleInventories(create_by: string, ids: string[]): Promise<any> {
+    try {
+      const inventories = await InventoryModel.find(
+        { create_by, uuid: { $in: ids } },
+        { uuid: 1, name: 1, _id: 0 },
+      );
+      return inventories;
+    } catch (error) {
+      return null;
+    }
+  }
   async searchInventories(query: string, create_by: string): Promise<any> {
     try {
       const results = await InventoryModel.find({

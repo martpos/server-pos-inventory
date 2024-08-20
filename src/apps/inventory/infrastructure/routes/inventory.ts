@@ -21,4 +21,5 @@ inventoryRoute.get('/i/:id', getAInventory);
 inventoryRoute.put('/:id', updateInventory);
 inventoryRoute.delete('/:id', deleteInventory);
 inventoryRoute.get('/inventories', getInventories);
+inventoryRoute.get('/getMultipleInventories', getInventories);
 inventoryRoute.get('/searchInventories', searchInventories);
