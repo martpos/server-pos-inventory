@@ -6,20 +6,20 @@ export class InventoryController {
   constructor(private useCase: InventoryUseCase) {}
   public getMultipleInventories = async (req: Request, res: Response) => {
     const { auth, body } = req;
-    const inventories = await this.useCase.useGetMultipleInventories(auth.id, body.ids);
+    const inventory = await this.useCase.useGetMultipleInventories(auth.id, body.ids);
 
-    if (inventories === null) {
+    if (inventory === null) {
       return res.status(404).json({
         code: 404,
         message: 'No inventories found',
-        inventories: null,
+        inventory: null,
       });
     }
 
     return res.json({
       code: 204,
       message: 'Complete search inventory.',
-      inventories,
+      inventory,
     });
   };
 
