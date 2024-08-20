@@ -12,7 +12,7 @@ export class InventoryController {
       return res.status(404).json({
         code: 404,
         message: 'No inventories found',
-        inventory: null,
+        inventories: null,
       });
     }
 
