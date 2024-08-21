@@ -5,16 +5,28 @@ import { Inventory as InventoryModel } from '../models/inventory';
 
 export class MongoRepository implements InventoryRepository {
   async getMultipleInventories(create_by: string, ids: string[]): Promise<any> {
-    try {
-      const inventories = await InventoryModel.find(
-        { create_by, uuid: { $in: ids } },
-        { uuid: 1, name: 1, _id: 0 },
-      );
-      return inventories;
-    } catch (error) {
-      return null;
-    }
+  try {
+    // Buscar los inventarios existentes
+    const inventories = await InventoryModel.find(
+      { create_by, uuid: { $in: ids } },
+      { uuid: 1, name: 1, _id: 0 }
+    );
+
+    // Crear un mapa de los inventarios encontrados, usando el uuid como clave
+    const inventoryMap = new Map(inventories.map(inv => [inv.uuid, inv]));
+
+    // Construir el array final que incluirá todos los UUIDs del array original
+    const result = ids.map(uuid => {
+      // Si existe en el mapa, se devuelve tal cual, si no, se devuelve con name: null
+      return inventoryMap.get(uuid) || { uuid, name: null };
+    });
+
+    return result;
+  } catch (error) {
+    console.error('Error fetching inventories:', error);
+    throw new Error('Could not fetch inventories');
   }
+}
   async searchInventories(query: string, create_by: string): Promise<any> {
     try {
       const results = await InventoryModel.find({
