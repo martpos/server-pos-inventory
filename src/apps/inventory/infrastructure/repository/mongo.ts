@@ -23,8 +23,7 @@ export class MongoRepository implements InventoryRepository {
 
     return result;
   } catch (error) {
-    console.error('Error fetching inventories:', error);
-    throw new Error('Could not fetch inventories');
+    return null;
   }
 }
   async searchInventories(query: string, create_by: string): Promise<any> {
