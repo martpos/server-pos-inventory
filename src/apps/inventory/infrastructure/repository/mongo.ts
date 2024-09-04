@@ -50,7 +50,7 @@ export class MongoRepository implements InventoryRepository {
     try {
       const inventory = await InventoryModel.paginate(
         { create_by },
-        { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 } },
+        { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 }, select : ["name", "uuid",] },
       );
       return inventory;
     } catch (error) {
