@@ -5,27 +5,27 @@ import { Inventory as InventoryModel } from '../models/inventory';
 
 export class MongoRepository implements InventoryRepository {
   async getMultipleInventories(create_by: string, ids: string[]): Promise<any> {
-  try {
-    // Buscar los inventarios existentes
-    const inventories = await InventoryModel.find(
-      { create_by, uuid: { $in: ids } },
-      { uuid: 1, name: 1, _id: 0 }
-    );
+    try {
+      // Buscar los inventarios existentes
+      const inventories = await InventoryModel.find(
+        { create_by, uuid: { $in: ids } },
+        { uuid: 1, name: 1, _id: 0 },
+      );
 
-    // Crear un mapa de los inventarios encontrados, usando el uuid como clave
-    const inventoryMap = new Map(inventories.map(inv => [inv.uuid, inv]));
+      // Crear un mapa de los inventarios encontrados, usando el uuid como clave
+      const inventoryMap = new Map(inventories.map((inv) => [inv.uuid, inv]));
 
-    // Construir el array final que incluirá todos los UUIDs del array original
-    const result = ids.map(uuid => {
-      // Si existe en el mapa, se devuelve tal cual, si no, se devuelve con name: null
-      return inventoryMap.get(uuid) || { uuid, name: null };
-    });
+      // Construir el array final que incluirá todos los UUIDs del array original
+      const result = ids.map((uuid) => {
+        // Si existe en el mapa, se devuelve tal cual, si no, se devuelve con name: null
+        return inventoryMap.get(uuid) || { uuid, name: null };
+      });
 
-    return result;
-  } catch (error) {
-    return null;
+      return result;
+    } catch (error) {
+      return null;
+    }
   }
-}
   async searchInventories(query: string, create_by: string): Promise<any> {
     try {
       const results = await InventoryModel.find({
@@ -50,7 +50,12 @@ export class MongoRepository implements InventoryRepository {
     try {
       const inventory = await InventoryModel.paginate(
         { create_by },
-        { page: paginate.page, limit: paginate.limit, sort: { createdAt: -1 }, select : "name uuid"] },
+        {
+          page: paginate.page,
+          limit: paginate.limit,
+          sort: { createdAt: -1 },
+          select: 'name uuid',
+        },
       );
       return inventory;
     } catch (error) {
