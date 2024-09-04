@@ -53,7 +53,7 @@ export class MongoRepository implements InventoryRepository {
           page: paginate.page,
           limit: paginate.limit,
           sort: { createdAt: -1 },
-          select: ['name', 'uuid'],
+          select: ['name', 'uuid', '-_id'],
         },
       );
       return inventory;

@@ -20,7 +20,7 @@ const InventorySchema = new Schema(
     creation_date: { type: Date, default: Date.now },
     create_by: { type: String, required: true },
   },
-  { timestamps: true, id: false, _id: false },
+  { timestamps: true },
 );
 
 InventorySchema.plugin(mongoosePaginate);
