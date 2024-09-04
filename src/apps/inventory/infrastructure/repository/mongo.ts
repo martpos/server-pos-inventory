@@ -1,4 +1,3 @@
-import { model } from 'mongoose';
 import { Inventory, paginate } from '../../domain/entity';
 import { InventoryRepository } from '../../domain/repository';
 import { Inventory as InventoryModel } from '../models/inventory';
@@ -54,7 +53,7 @@ export class MongoRepository implements InventoryRepository {
           page: paginate.page,
           limit: paginate.limit,
           sort: { createdAt: -1 },
-          select: 'name uuid',
+          select: ['name uuid'],
         },
       );
       return inventory;
