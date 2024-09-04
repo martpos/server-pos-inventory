@@ -57,7 +57,6 @@ export class MongoRepository implements ProductRepository {
         { code: { $regex: query, $options: 'i' } },
         { category: { $regex: query, $options: 'i' } },
         { taxes: { $regex: query, $options: 'i' } },
-        { quantity },
       ],
     });
     return results;
@@ -74,7 +73,6 @@ export class MongoRepository implements ProductRepository {
         { code: { $regex: query, $options: 'i' } },
         { category: { $regex: query, $options: 'i' } },
         { taxes: { $regex: query, $options: 'i' } },
-        { quantity },
       ],
     });
     return results;
@@ -95,7 +93,6 @@ export class MongoRepository implements ProductRepository {
         { code: { $regex: query, $options: 'i' } },
         { category: { $regex: query, $options: 'i' } },
         { taxes: { $regex: query, $options: 'i' } },
-        { quantity },
       ],
     });
     return results;
