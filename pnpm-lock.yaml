@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@mart-dev/id':
+        specifier: ^1.1.2
+        version: 1.1.2
       axios:
         specifier: ^1.6.8
         version: 1.7.7
@@ -153,6 +156,9 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
+
+  '@mart-dev/id@1.1.2':
+    resolution: {integrity: sha512-mazE86ZhBDpDGRID8khLeYYHRKyBR0+FZZchTDwUm5UqrUZMNKMmRTRRcOtLZuPcAjNXQthJPTlvnlqI4lD+9A==}
 
   '@mongodb-js/saslprep@1.1.9':
     resolution: {integrity: sha512-tVkljjeEaAhCqTzajSdgbQ6gE6f3oneVwa3iXR6csiEwXXOFsiC6Uh9iAjAhXPtqa/XMDHWjjeNH/77m/Yq2dw==}
@@ -1600,6 +1606,8 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
+
+  '@mart-dev/id@1.1.2': {}
 
   '@mongodb-js/saslprep@1.1.9':
     dependencies:

@@ -17,6 +17,7 @@
   "author": "jeffersonlopezmendoza343@gmail.com",
   "license": "ISC",
   "dependencies": {
+    "@mart-dev/id": "^1.1.2",
     "axios": "^1.6.8",
     "cloudinary": "^2.2.0",
     "cors": "^2.8.5",

@@ -10,8 +10,8 @@ export interface ProductStandardTemporaryDiscount {
 }
 
 export enum ProductStandardStatus {
-  Active = 'active',
-  Discontinued = 'discontinued',
+  ACTIVE = 'active',
+  DISCONTINUED = 'discontinued',
 }
 
 export interface ProductStandardEntity {
@@ -25,12 +25,12 @@ export interface ProductStandardEntity {
   available_quantity: number;
   low_stock_threshold: number;
   barcode: string;
-  description: string | null;
-  temporary_discount: ProductStandardTemporaryDiscount | null;
+  description?: string | null;
+  temporary_discount?: ProductStandardTemporaryDiscount | null;
   main_image: ProductStandardImage;
   additional_images: ProductStandardImage[];
   status: ProductStandardStatus;
-  additional_fees: number | null;
+  additional_fees: number;
   folder_id: string;
   inventory_id: string;
   account_id: string;
@@ -101,14 +101,3 @@ export type DocumentPaginationProductStandardResponse = Partial<
     | 'low_stock_threshold'
   >
 >;
-
-export type ProductStandardSelectParamsRequest = ProductStandardCreateFields;
-
-export type ProductStandardSortParamsRequest =
-  | 'created_at'
-  | 'updated_at'
-  | 'final_price'
-  | 'initial_price'
-  | 'available_quantity'
-  | 'low_stock_threshold'
-  | 'iva';
