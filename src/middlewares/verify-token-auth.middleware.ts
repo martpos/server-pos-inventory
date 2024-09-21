@@ -1,8 +1,8 @@
-import jwt from 'jsonwebtoken';
-import { NextFunction, Request, Response } from 'express';
 import { config } from 'dotenv';
+import { NextFunction, Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
 import '../../types';
-import { JwtPayload } from '../types';
+import { Auth } from '../../types';
 
 config();
 
@@ -29,13 +29,14 @@ export const VerifyJwtToken = (req: Request, res: Response, next: NextFunction) 
       }
 
       if (data) {
-        const jwtData = data as JwtPayload;
+        const jwtData = data as Auth;
 
         req.auth = {
           id: jwtData.id,
           email: jwtData.email,
           status: jwtData.status,
           blocked: jwtData.blocked,
+          language: 'en',
         };
 
         next();
