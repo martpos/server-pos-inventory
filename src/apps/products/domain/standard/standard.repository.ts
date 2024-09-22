@@ -12,32 +12,37 @@ import {
 } from './standard.entity';
 
 export interface ProductStandardRepository {
-  getProductByID: (
+  getProductStandardByID: (
     account_id: string,
     product_id: string,
     options: OptionsDocumentResponse,
   ) => Promise<ResponseDataDocument<DocumentProductStandardResponse>>;
-  getProductsByFolderID: (
+
+  getProductsStandardByFolderID: (
     account_id: string,
     folder_id: string,
     options: OptionsPaginationResponse,
   ) => Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>>;
-  getProductsByInventoryID: (
+
+  getProductsStandardByInventoryID: (
     account_id: string,
     inventory_id: string,
     options: OptionsPaginationResponse,
   ) => Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>>;
-  createProduct: (
+
+  createProductStandard: (
     product: CreateProductStandardType,
     options: OptionsDocumentResponse,
   ) => Promise<ResponseDataDocument<DocumentProductStandardResponse>>;
-  updateProduct: (
+
+  updateProductStandard: (
     account_id: string,
     product_id: string,
     product: EditProductStandardType,
     options: OptionsDocumentResponse,
   ) => Promise<ResponseDataDocument<DocumentProductStandardResponse>>;
-  deleteProduct: (
+
+  deleteProductStandard: (
     account_id: string,
     product_id: string,
     options: OptionsDocumentResponse,
