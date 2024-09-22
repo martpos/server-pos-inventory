@@ -11,8 +11,8 @@ export class FolderController {
   };
 
   public getAFolder = async (req: Request, res: Response) => {
-    const { params, user } = req;
-    const folder = await this.useCase.useGetAFolder(params.folder_id, user.id);
+    const { params, auth } = req;
+    const folder = await this.useCase.useGetAFolder(params.folder_id, auth.id);
 
     if (folder === null) {
       return res.status(404).json({
@@ -21,7 +21,7 @@ export class FolderController {
         folder: null,
       });
     }
-    if (folder?.create_by !== user.id) {
+    if (folder?.create_by !== auth.id) {
       return res.status(401).json({
         code: 401,
         message: 'Cannot view the contents of a private inventory',
@@ -36,7 +36,7 @@ export class FolderController {
   };
 
   public getInventoryFolders = async (req: Request, res: Response) => {
-    const { params, query, user } = req;
+    const { params, query, auth } = req;
     const folders = await this.useCase.useGetInventoryFolders(params.inventory_id, {
       page: Number(query.page),
       limit: Number(query.limit),
@@ -50,7 +50,7 @@ export class FolderController {
       });
     }
 
-    if (folders?.docs[0]?.create_by !== user.id) {
+    if (folders?.docs[0]?.create_by !== auth.id) {
       return res.status(401).json({
         code: 401,
         message: 'Cannot view the contents of a private inventory',
@@ -75,10 +75,10 @@ export class FolderController {
   };
 
   public searchInventoryFolders = async (req: Request, res: Response) => {
-    const { query, params, user } = req;
+    const { query, params, auth } = req;
     const folders = await this.useCase.useSearchInventoryFolders(
       String(query.search),
-      user.id,
+      auth.id,
       params.inventory_id,
     );
     return res.json({
@@ -95,13 +95,13 @@ export class FolderController {
     );
     return res.json(results);
   };
-  public createFolder = async ({ body, user }: Request, res: Response) => {
+  public createFolder = async ({ body, auth }: Request, res: Response) => {
     try {
       const folder = await this.useCase.useCreate({
         name: capitalizeFirstLetter(body.name),
         description: body.description || null,
         inventory_id: body.inventory_id,
-        create_by: user.id,
+        create_by: auth.id,
       });
 
       return res.status(201).json({
@@ -119,13 +119,13 @@ export class FolderController {
   };
 
   public updateFolder = async (req: Request, res: Response) => {
-    const { body, user } = req;
+    const { body, auth } = req;
 
     const folder = await this.useCase.useUpdate(
       {
         name: body.name,
         description: body.description,
-        create_by: user.id,
+        create_by: auth.id,
         inventory_id: body.inventory_id,
       },
       body.folder_id,
@@ -146,8 +146,8 @@ export class FolderController {
       folder,
     });
   };
-  public deleteInventoryFolder = async ({ params, user }: Request, res: Response) => {
-    const folders = await this.useCase.useDeleteInventoryFolders(params.inventory_id, user.id);
+  public deleteInventoryFolder = async ({ params, auth }: Request, res: Response) => {
+    const folders = await this.useCase.useDeleteInventoryFolders(params.inventory_id, auth.id);
     return res.json({
       code: 200,
       message: `${folders.deletedCount} folders were deleted`,

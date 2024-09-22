@@ -1,22 +1,18 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-namespace */
+//@ts-ignore
 import * as express from 'express';
+
+export interface Auth {
+  id: string;
+  email: string;
+  status: 'verified' | 'pending';
+  blocked: boolean;
+  language: string;
+}
 
 declare global {
   namespace Express {
     interface Request {
-      user: {
-        id: string;
-        name: string;
-        image: boolean;
-        email: string;
-      };
-      auth: {
-        id: string;
-        name: string;
-        image: boolean;
-        email: string;
-      };
+      auth: Auth;
     }
   }
 }

@@ -12,6 +12,10 @@ export class InventoryUseCase {
     const invCreated = await this.Inventory.getAInventory(inventory_id);
     return invCreated;
   };
+  public useGetMultipleInventories = async (create_by: string, ids: string[]) => {
+    const inventories = await this.Inventory.getMultipleInventories(create_by, ids);
+    return inventories;
+  };
   public useSearchInventories = async (query: string, create_by: string) => {
     const search = await this.Inventory.searchInventories(query, create_by);
     return search;
