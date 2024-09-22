@@ -1,2 +1,2 @@
 export * from './schema-validator-zod.middleware';
-export * from './verify-token-auth.middleware';
+export * from './verify-auth.middleware';

@@ -6,10 +6,10 @@ import { Auth } from '../../types';
 
 config();
 
-export const VerifyJwtToken = (req: Request, res: Response, next: NextFunction) => {
+export const VerifyAuth = (req: Request, res: Response, next: NextFunction) => {
   try {
     const token = req.headers.authorization;
-    const secretKey = process.env.SECRET_KEY_TOKEN as string;
+    const secretKey = process.env.SECRET_KEY_AUTH_MART as string;
 
     if (secretKey === undefined) {
       throw new Error('Secret token not defined');
