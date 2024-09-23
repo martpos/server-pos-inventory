@@ -20,8 +20,8 @@ export class ProductStandardValue implements ProductStandardEntity {
   barcode: string;
   description?: string | null;
   temporary_discount?: ProductStandardTemporaryDiscount | null;
-  main_image: ProductStandardImage;
-  additional_images: ProductStandardImage[];
+  main_image: ProductStandardImage | null;
+  additional_images: ProductStandardImage[] | null;
   status: ProductStandardStatus;
   additional_fees: number;
   folder_id: string;

@@ -3,6 +3,7 @@ export interface ResponseData {
   code?: number;
   message?: string;
   is_error?: boolean;
+  data?: any;
 }
 
 export interface Pagination<T = any> {
@@ -28,11 +29,13 @@ export interface ResponseDataPagination<T = any> extends ResponseData {
 }
 
 // Options for better Response
+
+export type ResponseType = 'default' | 'normal' | 'messagedata' | 'message' | 'data' | 'code';
 export interface OptionsResponse<Select = string[]> {
   language?: string;
   translations?: any;
-  response_format?: string;
-  select?: Select[];
+  response_type?: ResponseType;
+  select?: Select;
 }
 
 export interface OptionsPaginationResponse<Select = string[]> extends OptionsResponse<Select> {

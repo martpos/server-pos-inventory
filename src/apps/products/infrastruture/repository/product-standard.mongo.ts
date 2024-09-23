@@ -1,0 +1,333 @@
+import { FilterQuery, PaginateOptions } from 'mongoose';
+import {
+  OptionsDocumentResponse,
+  OptionsPaginationResponse,
+  ResponseData,
+  ResponseDataDocument,
+  ResponseDataPagination,
+} from '../../../../models';
+import { pickKeys, responseFormatter } from '../../../../utilities';
+import {
+  CreateProductStandardType,
+  DocumentPaginationProductStandardResponse,
+  DocumentProductStandardResponse,
+  EditProductStandardType,
+  ProductStandardEntity,
+  ProductStandardRepository,
+} from '../../domain';
+import { productStandardModel as model } from '../models';
+
+export class ProductoStandardMongoRepository implements ProductStandardRepository {
+  async getProductStandardByID(
+    account_id: string,
+    product_id: string,
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
+    const response_type = options.response_type || 'default';
+    const select = [...(options?.select ?? []), '-_id', '-account_id', '-ref'];
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    try {
+      const product = await model.findOne({ account_id, mmid: product_id }).select(select);
+
+      if (!product) {
+        return rf({
+          code: 404,
+          message: 'Product not found',
+          is_error: true,
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        message: 'Product successfully found',
+        is_error: false,
+        data: {
+          document: product,
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        message: 'Error getting product',
+        is_error: true,
+        data: undefined,
+      });
+    }
+  }
+  async getProductsStandardByFolderID(
+    account_id: string,
+    folder_id: string,
+    options: OptionsPaginationResponse,
+  ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
+    const response_type = options.response_type || 'default';
+    const isSearch = Boolean(options.search);
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    const search: FilterQuery<ProductStandardEntity>[] = [
+      { description: { $regex: options.search, $options: 'i' } },
+      { category: { $regex: options.search, $options: 'i' } },
+      { barcode: { $regex: options.search, $options: 'i' } },
+      { status: { $regex: options.search, $options: 'i' } },
+      { name: { $regex: options.search, $options: 'i' } },
+    ];
+
+    const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
+      folder_id,
+      account_id,
+      ...(isSearch && { $or: search }),
+    };
+
+    const paginateOptions: PaginateOptions = {
+      page: options?.page ?? 1,
+      limit: options?.limit ?? 10,
+      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
+      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
+    };
+
+    try {
+      const products = await model.paginate(queryOptions, paginateOptions);
+
+      if (!products) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Products Standard not founds',
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Products Standard successfully found',
+        data: {
+          pagination: {
+            current_page: products.page,
+            total_page: products.totalPages,
+            total_items: products.totalDocs,
+            limit: products.limit,
+            docs: products.docs,
+          },
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Error getting products standard',
+        data: undefined,
+      });
+    }
+  }
+  async getProductsStandardByInventoryID(
+    account_id: string,
+    inventory_id: string,
+    options: OptionsPaginationResponse,
+  ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
+    const response_type = options.response_type || 'default';
+    const isSearch = Boolean(options.search);
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    const search: FilterQuery<ProductStandardEntity>[] = [
+      { description: { $regex: options.search, $options: 'i' } },
+      { category: { $regex: options.search, $options: 'i' } },
+      { barcode: { $regex: options.search, $options: 'i' } },
+      { status: { $regex: options.search, $options: 'i' } },
+      { name: { $regex: options.search, $options: 'i' } },
+    ];
+
+    const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
+      inventory_id,
+      account_id,
+      ...(isSearch && { $or: search }),
+    };
+
+    const paginateOptions: PaginateOptions = {
+      page: options?.page ?? 1,
+      limit: options?.limit ?? 10,
+      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
+      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
+    };
+
+    try {
+      const products = await model.paginate(queryOptions, paginateOptions);
+
+      if (!products) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Products Standard not founds',
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Products Standard successfully found',
+        data: {
+          pagination: {
+            current_page: products.page,
+            total_page: products.totalPages,
+            total_items: products.totalDocs,
+            limit: products.limit,
+            docs: products.docs,
+          },
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Error getting products standard',
+        data: undefined,
+      });
+    }
+  }
+  async createProductStandard(
+    product: CreateProductStandardType,
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
+    const response_type = options.response_type || 'default';
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    try {
+      const newProduct = await model.create(product);
+
+      if (!newProduct) {
+        return rf({
+          code: 400,
+          message: 'Error creating product standard',
+          is_error: true,
+          data: undefined,
+        });
+      }
+
+      const AllPropertiesProduct = {
+        additional_fees: newProduct.additional_fees,
+        additional_images: newProduct.additional_images,
+        available_quantity: newProduct.available_quantity,
+        created_at: newProduct.created_at,
+        description: newProduct.description,
+        folder_id: newProduct.folder_id,
+        inventory_id: newProduct.inventory_id,
+        iva: newProduct.iva,
+        main_image: newProduct.main_image,
+        name: newProduct.name,
+        barcode: newProduct.barcode,
+        category: newProduct.category,
+        final_price: newProduct.final_price,
+        initial_price: newProduct.initial_price,
+        low_stock_threshold: newProduct.low_stock_threshold,
+        mmid: newProduct.mmid,
+        status: newProduct.status,
+        temporary_discount: newProduct.temporary_discount,
+        updated_at: newProduct.updated_at,
+      };
+
+      const productCreated =
+        options.select && options.select.length !== 0
+          ? pickKeys(AllPropertiesProduct, options.select as any)
+          : AllPropertiesProduct;
+
+      return rf({
+        code: 201,
+        message: 'Product Standard created successfully',
+        is_error: false,
+        data: {
+          document: productCreated,
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Internal Server Error occurred while creating product',
+        data: undefined,
+      });
+    }
+  }
+  async updateProductStandard(
+    account_id: string,
+    product_id: string,
+    product: EditProductStandardType,
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
+    const select = [...(options?.select ?? []), '-_id', '-account_id', '-ref'];
+    const response_type = options.response_type || 'default';
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    try {
+      const productUpdated = await model
+        .findOneAndUpdate({ account_id, mmid: product_id }, product, { new: true })
+        .select(select);
+
+      if (!productUpdated) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Product Standard not found',
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Product Standard updated successfully',
+        data: {
+          document: productUpdated,
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Internal Server Error occurred while updating product',
+        data: undefined,
+      });
+    }
+  }
+  async deleteProductStandard(
+    account_id: string,
+    product_id: string,
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
+    const select = [...(options?.select ?? []), '-_id', '-account_id', '-ref'];
+    const response_type = options.response_type || 'default';
+    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+
+    try {
+      const productDelete = await model
+        .findOneAndDelete({ account_id, mmid: product_id })
+        .select(select);
+
+      if (!productDelete) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Product Standard not found',
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Product Standard deleted successfully',
+        data: {
+          document: productDelete,
+        },
+      });
+    } catch (error) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Internal Server Error occurred while deleting product',
+        data: undefined,
+      });
+    }
+  }
+}
