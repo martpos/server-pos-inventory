@@ -9,22 +9,38 @@ const transform = (_doc: any, ret: any) => {
   return ret;
 };
 
-const imageSchema = new Schema({
-  url: { type: String, required: true },
-  id: { type: String, required: true },
-});
+const imageSchema = new Schema(
+  {
+    url: { type: String, required: true },
+    id: { type: String, required: true },
+  },
+  {
+    timestamps: false,
+    versionKey: false,
+    _id: false,
+    id: false,
+  },
+);
 
-const discountSchema = new Schema({
-  discount_amount: { type: Number, required: true },
-  expiration_date: { type: Date, required: true },
-});
+const discountSchema = new Schema(
+  {
+    discount_amount: { type: Number, required: true },
+    expiration_date: { type: Date, required: true },
+  },
+  {
+    timestamps: false,
+    versionKey: false,
+    _id: false,
+    id: false,
+  },
+);
 
 const schema = new Schema<Entity>(
   {
     mmid: { type: String, required: true },
     ref: { type: String, required: true },
     name: { type: String, required: true },
-    category: { type: String, required: true },
+    category: { type: String, default: null },
     initial_price: { type: Number, required: true },
     iva: { type: Number, required: true },
     final_price: { type: Number, required: true },

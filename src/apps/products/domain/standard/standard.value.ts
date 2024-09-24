@@ -11,7 +11,7 @@ export class ProductStandardValue implements ProductStandardEntity {
   mmid: string;
   ref: string;
   name: string;
-  category: string;
+  category?: string | null;
   initial_price: number;
   iva: number;
   final_price: number;

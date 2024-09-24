@@ -227,10 +227,9 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         updated_at: newProduct.updated_at,
       };
 
-      const productCreated =
-        options.select && options.select.length !== 0
-          ? pickKeys(AllPropertiesProduct, options.select as any)
-          : AllPropertiesProduct;
+      const productCreated = options?.select
+        ? pickKeys(AllPropertiesProduct, options.select as any)
+        : AllPropertiesProduct;
 
       return rf({
         code: 201,
