@@ -10,7 +10,7 @@ export const translations = async (req: Request, res: Response, next: NextFuncti
   const lang = req.query.lang?.toString() || 'en';
 
   if (!allowedLanguage.includes(lang)) {
-    return res.status(400).json(invalidLang);
+    return res.status(400).json({ ...invalidLang, allowed_language: allowedLanguage });
   }
 
   try {
