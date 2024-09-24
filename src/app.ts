@@ -21,7 +21,8 @@ app.use(baseURL('/folder'), VerifyAuth, FolderRoute);
 app.use(baseURL('/basicProduct'), VerifyAuth, basicProductsRoutes);
 app.use('/', (req, res) => {
   return res.json({
-    lang: req.translations.lang,
     ...about_api_pos,
+    lang: `${req.lang} (${req.translations.lang})`,
+    app: about_api_pos.app + `/${req.lang}`,
   });
 });

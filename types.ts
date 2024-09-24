@@ -18,6 +18,7 @@ declare global {
     interface Request {
       auth: Auth;
       translations: Translations;
+      lang: string;
     }
   }
 }
