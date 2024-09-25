@@ -2,7 +2,7 @@ import cors from 'cors';
 import express, { json } from 'express';
 import fileupload from 'express-fileupload';
 import morgan from 'morgan';
-import { FolderRoute, inventoryRoute, ProductStandardRoute } from './apps';
+import { FolderRoute, InventoryRoute, ProductStandardRoute } from './apps';
 import { about_api_pos, corsConfig, fileuploadConfig } from './data';
 import { translations, VerifyAuth } from './middlewares';
 import { baseURL } from './utilities';
@@ -16,7 +16,7 @@ app.use(json());
 app.use(fileupload(fileuploadConfig));
 app.use(translations);
 //routes pos
-app.use(baseURL('/inventory'), VerifyAuth, inventoryRoute);
+app.use(baseURL('/inventory'), VerifyAuth, InventoryRoute);
 app.use(baseURL('/folder'), VerifyAuth, FolderRoute);
 app.use(baseURL('/product-standards'), VerifyAuth, ProductStandardRoute);
 app.use('/', (req, res) => {

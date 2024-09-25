@@ -3,7 +3,7 @@ import { MongoRepository as Repository } from '../repository/mongo';
 import { InventoryUseCase as UseCase } from '../../app/use-case';
 import { InventoryController as Controllers } from '../controllers/ctrl';
 
-export const inventoryRoute = Router();
+export const InventoryRoute = Router();
 
 const MongoInventoryRepository = new Repository();
 const inventoryUseCase = new UseCase(MongoInventoryRepository);
@@ -17,10 +17,10 @@ const {
   getMultipleInventories,
 } = new Controllers(inventoryUseCase);
 
-inventoryRoute.post('', createInventory);
-inventoryRoute.get('/i/:id', getAInventory);
-inventoryRoute.put('/:id', updateInventory);
-inventoryRoute.delete('/:id', deleteInventory);
-inventoryRoute.get('/inventories', getInventories);
-inventoryRoute.post('/getMultipleInventories', getMultipleInventories);
-inventoryRoute.get('/searchInventories', searchInventories);
+InventoryRoute.post('', createInventory);
+InventoryRoute.get('/i/:id', getAInventory);
+InventoryRoute.put('/:id', updateInventory);
+InventoryRoute.delete('/:id', deleteInventory);
+InventoryRoute.get('/inventories', getInventories);
+InventoryRoute.post('/getMultipleInventories', getMultipleInventories);
+InventoryRoute.get('/searchInventories', searchInventories);
