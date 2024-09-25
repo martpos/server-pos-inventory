@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node build/src/index.js",
     "dev": "ts-node-dev src/index.ts",
-    "build": "tsc && pnpm copy-translations",
-    "tsc": "tsc && pnpm copy-translations",
+    "build": "tsc && npm copy-translations",
+    "tsc": "tsc && npm copy-translations",
     "copy-translations": "copyfiles -u 1 ./src/translations/**/* ./build/src",
     "format:check": "prettier --check ./src",
     "format:write": "prettier --write ./src",
