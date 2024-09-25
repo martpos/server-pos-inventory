@@ -27,7 +27,7 @@ export const schemaValidatorZod =
         return res.status(400).json({
           code: 400,
           errors: errorsMessage,
-          basic_product: null,
+          data: null,
         });
       }
       return res.status(500).json({ message: 'Internal Server Error' });
