@@ -1,6 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { config } from 'dotenv';
-import { getFileImage, getFileImages } from '../utilities';
+import { getFileImage, getFileImages } from '../helpers';
 import fileUpload from 'express-fileupload';
 import fs from 'fs-extra';
 
