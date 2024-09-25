@@ -1,3 +1,5 @@
+import { Translations } from '../../types';
+
 // Response
 export interface ResponseData {
   code?: number;
@@ -32,10 +34,10 @@ export interface ResponseDataPagination<T = any> extends ResponseData {
 
 export type ResponseType = 'default' | 'normal' | 'messagedata' | 'message' | 'data' | 'code';
 export interface OptionsResponse<Select = string[]> {
-  language?: string;
-  translations?: any;
   response_type?: ResponseType;
   select?: Select;
+  translations: Translations;
+  language: string;
 }
 
 export interface OptionsPaginationResponse<Select = string[]> extends OptionsResponse<Select> {

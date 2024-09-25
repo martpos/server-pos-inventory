@@ -10,6 +10,7 @@ import {
   DocumentProductStandardResponse,
   EditProductStandardType,
   ProductStandardRepository,
+  ProductStandardValue,
 } from '../domain';
 
 export class ProductStandardUseCases {
@@ -43,7 +44,8 @@ export class ProductStandardUseCases {
     product: CreateProductStandardType,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> => {
-    return await this.repo.createProductStandard(product, options);
+    const value = new ProductStandardValue(product);
+    return await this.repo.createProductStandard(value, options);
   };
 
   public updateProductStandard = async (

@@ -9,10 +9,16 @@ export interface Auth {
   language: string;
 }
 
+export interface Translations {
+  lang: string;
+}
+
 declare global {
   namespace Express {
     interface Request {
       auth: Auth;
+      translations: Translations;
+      lang: string;
     }
   }
 }

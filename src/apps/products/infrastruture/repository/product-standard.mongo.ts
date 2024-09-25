@@ -6,7 +6,7 @@ import {
   ResponseDataDocument,
   ResponseDataPagination,
 } from '../../../../models';
-import { pickKeys, responseFormatter } from '../../../../utilities';
+import { addPercentage, pickKeys, responseFormatter } from '../../../../utilities';
 import {
   CreateProductStandardType,
   DocumentPaginationProductStandardResponse,
@@ -71,6 +71,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       { barcode: { $regex: options.search, $options: 'i' } },
       { status: { $regex: options.search, $options: 'i' } },
       { name: { $regex: options.search, $options: 'i' } },
+      { mmid: { $regex: options.search, $options: 'i' } },
     ];
 
     const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
@@ -136,6 +137,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       { barcode: { $regex: options.search, $options: 'i' } },
       { status: { $regex: options.search, $options: 'i' } },
       { name: { $regex: options.search, $options: 'i' } },
+      { mmid: { $regex: options.search, $options: 'i' } },
     ];
 
     const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
@@ -206,31 +208,30 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       }
 
       const AllPropertiesProduct = {
-        additional_fees: newProduct.additional_fees,
+        mmid: newProduct.mmid,
+        name: newProduct.name,
+        description: newProduct.description,
+        category: newProduct.category,
+        barcode: newProduct.barcode,
+        main_image: newProduct.main_image,
         additional_images: newProduct.additional_images,
         available_quantity: newProduct.available_quantity,
-        created_at: newProduct.created_at,
-        description: newProduct.description,
-        folder_id: newProduct.folder_id,
-        inventory_id: newProduct.inventory_id,
-        iva: newProduct.iva,
-        main_image: newProduct.main_image,
-        name: newProduct.name,
-        barcode: newProduct.barcode,
-        category: newProduct.category,
-        final_price: newProduct.final_price,
         initial_price: newProduct.initial_price,
+        final_price: addPercentage(newProduct.final_price, newProduct.iva),
+        iva: newProduct.iva,
+        additional_fees: newProduct.additional_fees,
         low_stock_threshold: newProduct.low_stock_threshold,
-        mmid: newProduct.mmid,
         status: newProduct.status,
         temporary_discount: newProduct.temporary_discount,
+        folder_id: newProduct.folder_id,
+        inventory_id: newProduct.inventory_id,
+        created_at: newProduct.created_at,
         updated_at: newProduct.updated_at,
       };
 
-      const productCreated =
-        options.select && options.select.length !== 0
-          ? pickKeys(AllPropertiesProduct, options.select as any)
-          : AllPropertiesProduct;
+      const productCreated = options?.select
+        ? pickKeys(AllPropertiesProduct, options.select as any)
+        : AllPropertiesProduct;
 
       return rf({
         code: 201,
@@ -260,8 +261,35 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     const rf = (res: ResponseData) => responseFormatter(response_type, res);
 
     try {
+      const productFound = await model.findOne({ account_id, mmid: product_id });
+
+      if (!productFound) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Product Standard not found',
+          data: undefined,
+        });
+      }
+
+      if (productFound.additional_images && productFound.additional_images.length >= 5) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'The limit of additional images is exceeded',
+          data: undefined,
+        });
+      }
+
       const productUpdated = await model
-        .findOneAndUpdate({ account_id, mmid: product_id }, product, { new: true })
+        .findOneAndUpdate(
+          { account_id, mmid: product_id },
+          {
+            ...product,
+            final_price: addPercentage(product.final_price, product.iva),
+          },
+          { new: true },
+        )
         .select(select);
 
       if (!productUpdated) {
