@@ -71,6 +71,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       { barcode: { $regex: options.search, $options: 'i' } },
       { status: { $regex: options.search, $options: 'i' } },
       { name: { $regex: options.search, $options: 'i' } },
+      { mmid: { $regex: options.search, $options: 'i' } },
     ];
 
     const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
@@ -136,6 +137,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       { barcode: { $regex: options.search, $options: 'i' } },
       { status: { $regex: options.search, $options: 'i' } },
       { name: { $regex: options.search, $options: 'i' } },
+      { mmid: { $regex: options.search, $options: 'i' } },
     ];
 
     const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
