@@ -1,8 +1,10 @@
 import { Request, Response } from 'express';
 import { ProductStandardUseCases } from '../../app';
 import fs from 'fs-extra';
-import { deleteImage, uploadImage } from '../../../../libs';
+import { deleteImage, uploadImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
 import { ProductStandardImage } from '../../domain';
+import fileUpload from 'express-fileupload';
+import { getFileImage, getFileImages } from '../../../../utilities';
 
 export class ProductStandardControllers {
   constructor(private use: ProductStandardUseCases) {}
@@ -83,35 +85,52 @@ export class ProductStandardControllers {
   };
 
   public createProductStandard = async (req: Request, res: Response) => {
+    const auth = req.auth;
+    const translations = req.translations;
+    const product = req.body;
+    const lang = req.lang;
+    const query = req.query;
+    const { files } = req;
+
+    let main_image: ProductStandardImage | null = null;
+    let additional_images: ProductStandardImage[] = [];
+
+    if (files && files.additional_images) {
+      const images = getFileImages(files.additional_images);
+      if (images.length > 5) {
+        return res.status(406).json({
+          code: 206,
+          message: 'The limit of additional images is 5',
+          is_error: true,
+          data: undefined,
+        });
+      }
+    }
+
     try {
-      const auth = req.auth;
-      const translations = req.translations;
-      const product = req.body;
-      const lang = req.lang;
-      const query = req.query;
-      const { files } = req;
-
-      let main_image: ProductStandardImage | null = null;
-
-      console.log(files);
-
       if (files && files.main_image) {
-        const filePath =
-          files.main_image instanceof Array
-            ? files.main_image[0].tempFilePath
-            : files.main_image.tempFilePath;
-        const result = await uploadImage(filePath);
-        await fs.remove(filePath);
+        const imageUploaded = await uploadImageCloud(files.main_image);
         main_image = {
-          id: result.public_id,
-          url: result.secure_url,
+          id: imageUploaded.public_id,
+          url: imageUploaded.url,
         };
+      }
+
+      if (files && files.additional_images) {
+        const imagesUploaded = await uploadImagesCloud(files.additional_images);
+        imagesUploaded.forEach((i) => {
+          additional_images.push({
+            id: i.public_id,
+            url: i.url,
+          });
+        });
       }
 
       const data = await this.use.createProductStandard(
         {
           ...product,
           main_image,
+          additional_images: additional_images.length > 0 ? additional_images : null,
           account_id: auth.id,
         },
         {
@@ -123,12 +142,36 @@ export class ProductStandardControllers {
       );
 
       if (data.code !== 201) {
-        await deleteImage(main_image?.id!);
+        if (main_image) {
+          await deleteImage(main_image.id);
+        }
+
+        if (additional_images.length > 0) {
+          for (const image of additional_images) {
+            await deleteImage(image.id);
+          }
+        }
       }
 
       return res.status(data.code || 201).json(data);
     } catch (error) {
-      return res.status(500).json({ message: 'Error al crear el producto estándar', error });
+      if (main_image) {
+        await deleteImage(main_image.id);
+      }
+
+      if (additional_images.length > 0) {
+        for (const image of additional_images) {
+          await deleteImage(image.id);
+        }
+      }
+
+      return res.status(500).json({
+        code: 500,
+        message: 'Error al crear el producto estándar',
+        is_error: true,
+        data: undefined,
+        error,
+      });
     }
   };
 

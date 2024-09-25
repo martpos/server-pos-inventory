@@ -6,7 +6,7 @@ import {
   ResponseDataDocument,
   ResponseDataPagination,
 } from '../../../../models';
-import { pickKeys, responseFormatter } from '../../../../utilities';
+import { addPercentage, pickKeys, responseFormatter } from '../../../../utilities';
 import {
   CreateProductStandardType,
   DocumentPaginationProductStandardResponse,
@@ -206,24 +206,24 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       }
 
       const AllPropertiesProduct = {
-        additional_fees: newProduct.additional_fees,
+        mmid: newProduct.mmid,
+        name: newProduct.name,
+        description: newProduct.description,
+        category: newProduct.category,
+        barcode: newProduct.barcode,
+        main_image: newProduct.main_image,
         additional_images: newProduct.additional_images,
         available_quantity: newProduct.available_quantity,
-        created_at: newProduct.created_at,
-        description: newProduct.description,
-        folder_id: newProduct.folder_id,
-        inventory_id: newProduct.inventory_id,
-        iva: newProduct.iva,
-        main_image: newProduct.main_image,
-        name: newProduct.name,
-        barcode: newProduct.barcode,
-        category: newProduct.category,
-        final_price: newProduct.final_price,
         initial_price: newProduct.initial_price,
+        final_price: addPercentage(newProduct.final_price, newProduct.iva),
+        iva: newProduct.iva,
+        additional_fees: newProduct.additional_fees,
         low_stock_threshold: newProduct.low_stock_threshold,
-        mmid: newProduct.mmid,
         status: newProduct.status,
         temporary_discount: newProduct.temporary_discount,
+        folder_id: newProduct.folder_id,
+        inventory_id: newProduct.inventory_id,
+        created_at: newProduct.created_at,
         updated_at: newProduct.updated_at,
       };
 
