@@ -5,7 +5,7 @@ import morgan from 'morgan';
 import { FolderRoute, InventoryRoute, ProductStandardRoute } from './apps';
 import { about_api_pos } from './data';
 import { translations, VerifyAuth } from './middlewares';
-import { baseURL } from './utilities';
+import { baseURL } from './helpers';
 import { corsConfig, fileuploadConfig } from './config';
 
 export const app = express();
