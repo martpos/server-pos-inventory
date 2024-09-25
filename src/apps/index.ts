@@ -1,3 +1,3 @@
-export * from './inventory/infrastructure/routes/inventory';
-export * from './folder/infrastructure/routes/folder';
+export * from './folder';
+export * from './inventory';
 export * from './products';

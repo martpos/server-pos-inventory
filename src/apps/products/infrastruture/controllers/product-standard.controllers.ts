@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { deleteImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
-import { getFileImages } from '../../../../utilities';
+import { getFileImages } from '../../../../helpers';
 import { ProductStandardUseCases } from '../../app';
 import { ProductStandardImage } from '../../domain';
 import { productStandardModel as model } from '../models';

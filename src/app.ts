@@ -2,10 +2,11 @@ import cors from 'cors';
 import express, { json } from 'express';
 import fileupload from 'express-fileupload';
 import morgan from 'morgan';
-import { FolderRoute, basicProductsRoutes, inventoryRoute, ProductStandardRoute } from './apps';
-import { about_api_pos, corsConfig, fileuploadConfig } from './data';
+import { FolderRoute, InventoryRoute, ProductStandardRoute } from './apps';
+import { about_api_pos } from './data';
 import { translations, VerifyAuth } from './middlewares';
-import { baseURL } from './utilities';
+import { baseURL } from './helpers';
+import { corsConfig, fileuploadConfig } from './config';
 
 export const app = express();
 
@@ -15,10 +16,10 @@ app.use(cors(corsConfig));
 app.use(json());
 app.use(fileupload(fileuploadConfig));
 app.use(translations);
+
 //routes pos
-app.use(baseURL('/inventory'), VerifyAuth, inventoryRoute);
+app.use(baseURL('/inventory'), VerifyAuth, InventoryRoute);
 app.use(baseURL('/folder'), VerifyAuth, FolderRoute);
-app.use(baseURL('/basicProduct'), VerifyAuth, basicProductsRoutes);
 app.use(baseURL('/product-standards'), VerifyAuth, ProductStandardRoute);
 app.use('/', (req, res) => {
   return res.json({
