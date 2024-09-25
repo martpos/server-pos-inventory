@@ -1,10 +1,9 @@
 import { Request, Response } from 'express';
+import { deleteImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
+import { getFileImages } from '../../../../utilities';
 import { ProductStandardUseCases } from '../../app';
-import fs from 'fs-extra';
-import { deleteImage, uploadImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
 import { ProductStandardImage } from '../../domain';
-import fileUpload from 'express-fileupload';
-import { getFileImage, getFileImages } from '../../../../utilities';
+import { productStandardModel as model } from '../models';
 
 export class ProductStandardControllers {
   constructor(private use: ProductStandardUseCases) {}
@@ -176,23 +175,130 @@ export class ProductStandardControllers {
   };
 
   public updateProductStandard = async (req: Request, res: Response) => {
-    try {
-      const auth = req.auth;
-      const translations = req.translations;
-      const { product_id } = req.params;
-      const product = req.body;
-      const lang = req.lang;
-      const query = req.query;
+    const auth = req.auth;
+    const translations = req.translations;
+    const { product_id } = req.params;
+    const product = req.body;
+    const lang = req.lang;
+    const query = req.query;
+    const files = req.files;
 
-      const data = await this.use.updateProductStandard(auth.id, product_id, product, {
-        translations,
-        language: lang,
-        select: query.select ? String(query.select).split(',') : undefined,
-        response_type: query.response_type ? (String(query.response_type) as any) : undefined,
-      });
+    let main_image: ProductStandardImage | null = product.main_image
+      ? JSON.parse(product.main_image)
+      : null;
+    let additional_images: ProductStandardImage[] = product.additional_images
+      ? JSON.parse(product.additional_images)
+      : [];
+
+    const images_id_change: string[] | undefined = product.images_id_change
+      ? product.images_id_change.split(',')
+      : undefined;
+    const image_id: string | undefined = product.image_id;
+
+    if (files && files.additional_images) {
+      const images = getFileImages(files.additional_images);
+      if (images.length > 5) {
+        return res.status(406).json({
+          code: 206,
+          message: 'The limit of additional images is 5',
+          is_error: true,
+          data: undefined,
+        });
+      }
+    }
+
+    try {
+      const productFound = await model.findOne({ account_id: auth.id, mmid: product_id });
+
+      if (!productFound) {
+        return res.status(404).json({
+          code: 404,
+          is_error: true,
+          message: 'Product Standard not found',
+          data: undefined,
+        });
+      }
+
+      if (productFound.additional_images && productFound.additional_images.length >= 5) {
+        return res.status(406).json({
+          code: 406,
+          is_error: true,
+          message: 'The limit of additional images is exceeded',
+          data: undefined,
+        });
+      }
+
+      if (image_id) {
+        await deleteImage(image_id);
+      }
+      if (image_id && files && files.main_image) {
+        const imageUploaded = await uploadImageCloud(files.main_image);
+        main_image = {
+          id: imageUploaded.public_id,
+          url: imageUploaded.url,
+        };
+      }
+
+      if (images_id_change && images_id_change.length !== 0) {
+        await Promise.all(
+          images_id_change.map(async (id) => {
+            await deleteImage(id);
+          }),
+        );
+        additional_images = additional_images.filter(
+          (image) => !images_id_change.includes(image.id),
+        );
+      }
+
+      if (files && files.additional_images) {
+        const imagesUploaded = await uploadImagesCloud(files.additional_images);
+
+        imagesUploaded.forEach((i) => {
+          additional_images.push({
+            id: i.public_id,
+            url: i.url,
+          });
+        });
+      }
+
+      const data = await this.use.updateProductStandard(
+        auth.id,
+        product_id,
+        {
+          ...product,
+          main_image,
+          additional_images: additional_images.length === 0 ? null : additional_images,
+          account_id: auth.id,
+          final_price: Number(product.final_price),
+          iva: Number(product.iva),
+        },
+        {
+          translations,
+          language: lang,
+          select: query.select ? String(query.select).split(',') : undefined,
+          response_type: query.response_type ? (String(query.response_type) as any) : undefined,
+        },
+      );
+
+      if (data.code !== 200) {
+        image_id && (await deleteImage(image_id));
+        images_id_change &&
+          (await Promise.all(
+            images_id_change.map(async (id) => {
+              await deleteImage(id);
+            }),
+          ));
+      }
 
       return res.status(data.code || 200).json(data);
     } catch (error) {
+      image_id && (await deleteImage(image_id));
+      images_id_change &&
+        (await Promise.all(
+          images_id_change.map(async (id) => {
+            await deleteImage(id);
+          }),
+        ));
       return res.status(500).json({ message: 'Error al actualizar el producto estándar', error });
     }
   };

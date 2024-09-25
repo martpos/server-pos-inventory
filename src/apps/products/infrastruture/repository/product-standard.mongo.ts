@@ -259,8 +259,35 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     const rf = (res: ResponseData) => responseFormatter(response_type, res);
 
     try {
+      const productFound = await model.findOne({ account_id, mmid: product_id });
+
+      if (!productFound) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'Product Standard not found',
+          data: undefined,
+        });
+      }
+
+      if (productFound.additional_images && productFound.additional_images.length >= 5) {
+        return rf({
+          code: 404,
+          is_error: true,
+          message: 'The limit of additional images is exceeded',
+          data: undefined,
+        });
+      }
+
       const productUpdated = await model
-        .findOneAndUpdate({ account_id, mmid: product_id }, product, { new: true })
+        .findOneAndUpdate(
+          { account_id, mmid: product_id },
+          {
+            ...product,
+            final_price: addPercentage(product.final_price, product.iva),
+          },
+          { new: true },
+        )
         .select(select);
 
       if (!productUpdated) {

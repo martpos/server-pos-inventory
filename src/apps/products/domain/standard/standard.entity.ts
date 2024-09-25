@@ -74,9 +74,7 @@ export type ProductStandardEditFields =
 
 export type CreateProductStandardType = Pick<ProductStandardEntity, ProductStandardCreateFields>;
 
-export type EditProductStandardType = Partial<
-  Pick<ProductStandardEntity, ProductStandardEditFields>
->;
+export type EditProductStandardType = Pick<ProductStandardEntity, ProductStandardEditFields>;
 
 export type DocumentProductStandardResponse = Partial<
   Omit<ProductStandardEntity, 'account_id' | 'ref'>
