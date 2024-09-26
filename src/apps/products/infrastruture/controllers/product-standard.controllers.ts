@@ -131,6 +131,8 @@ export class ProductStandardControllers {
           main_image,
           additional_images: additional_images.length > 0 ? additional_images : null,
           account_id: auth.id,
+          final_price: Number(product.final_price),
+          iva: Number(product.iva),
         },
         {
           translations,

@@ -203,7 +203,10 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     const rf = (res: ResponseData) => responseFormatter(response_type, res);
 
     try {
-      const newProduct = await model.create(product);
+      const newProduct = await model.create({
+        ...product,
+        final_price: addPercentage(product.final_price, product.iva),
+      });
 
       if (!newProduct) {
         return rf({
@@ -224,7 +227,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         additional_images: newProduct.additional_images,
         available_quantity: newProduct.available_quantity,
         initial_price: newProduct.initial_price,
-        final_price: addPercentage(newProduct.final_price, newProduct.iva),
+        final_price: newProduct.final_price,
         iva: newProduct.iva,
         additional_fees: newProduct.additional_fees,
         low_stock_threshold: newProduct.low_stock_threshold,
