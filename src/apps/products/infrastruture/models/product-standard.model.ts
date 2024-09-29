@@ -6,6 +6,7 @@ interface Entity extends Document, ProductStandardEntity {}
 
 const transform = (_doc: any, ret: any) => {
   delete ret._id;
+  delete ret.id;
   return ret;
 };
 

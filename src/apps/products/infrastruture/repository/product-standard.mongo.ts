@@ -252,6 +252,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         },
       });
     } catch (error) {
+      console.log(error);
       return rf({
         code: 500,
         is_error: true,
