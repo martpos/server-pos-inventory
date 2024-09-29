@@ -25,7 +25,7 @@ export class ProductStandardControllers {
 
       return res.status(data.code || 200).json(data);
     } catch (error) {
-      return res.status(500).json({ message: 'Error al obtener el producto estándar', error });
+      return res.status(500).json({ message: 'Error getting product standard', error });
     }
   };
 
@@ -197,8 +197,8 @@ export class ProductStandardControllers {
       : undefined;
     const image_id: string | undefined = product.image_id;
 
-    if (files && files.additional_images) {
-      const images = getFileImages(files.additional_images);
+    if (files && files.additional_images_files) {
+      const images = getFileImages(files.additional_images_files);
       if (images.length > 5) {
         return res.status(406).json({
           code: 206,
@@ -233,8 +233,8 @@ export class ProductStandardControllers {
       if (image_id) {
         await deleteImage(image_id);
       }
-      if (image_id && files && files.main_image) {
-        const imageUploaded = await uploadImageCloud(files.main_image);
+      if (image_id && files && files.main_image_file) {
+        const imageUploaded = await uploadImageCloud(files.main_image_file);
         main_image = {
           id: imageUploaded.public_id,
           url: imageUploaded.url,
@@ -252,8 +252,8 @@ export class ProductStandardControllers {
         );
       }
 
-      if (files && files.additional_images) {
-        const imagesUploaded = await uploadImagesCloud(files.additional_images);
+      if (files && files.additional_images_files) {
+        const imagesUploaded = await uploadImagesCloud(files.additional_images_files);
 
         imagesUploaded.forEach((i) => {
           additional_images.push({
@@ -270,9 +270,18 @@ export class ProductStandardControllers {
           ...product,
           main_image,
           additional_images: additional_images.length === 0 ? null : additional_images,
-          account_id: auth.id,
           final_price: Number(product.final_price),
           iva: Number(product.iva),
+          additional_fees: Number(product.additional_fees),
+          available_quantity: Number(product.available),
+          initial_price: Number(product.initial_price),
+          low_stock_threshold: Number(product.low_stock_threshold),
+          temporary_discount: product.temporary_discount
+            ? {
+                discount_amount: Number(product.temporary_discount.discount_amount),
+                expiration_date: new Date(product.temporary_discount.expiration_date),
+              }
+            : null,
         },
         {
           translations,
