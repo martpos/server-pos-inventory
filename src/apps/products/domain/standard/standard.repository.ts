@@ -8,6 +8,7 @@ import {
   CreateProductStandardType,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
+  EditProductStandard,
   EditProductStandardType,
 } from './standard.entity';
 
@@ -38,7 +39,7 @@ export interface ProductStandardRepository {
   updateProductStandard(
     account_id: string,
     product_id: string,
-    product: EditProductStandardType,
+    product: EditProductStandard,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>>;
 

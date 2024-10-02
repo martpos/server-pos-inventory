@@ -11,12 +11,14 @@ import {
   CreateProductStandardType,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
+  EditProductStandard,
   EditProductStandardType,
   ProductStandardEntity,
   ProductStandardRepository,
 } from '../../domain';
 import { productStandardModel as model } from '../models';
 import { pickKeys } from '../../../../helpers';
+import { deleteImage, uploadImageCloud } from '../../../../libs';
 
 export class ProductoStandardMongoRepository implements ProductStandardRepository {
   async getProductStandardByID(
@@ -264,7 +266,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
   async updateProductStandard(
     account_id: string,
     product_id: string,
-    product: EditProductStandardType,
+    product: EditProductStandard,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
     const select = [...(options?.select ?? []), '-_id', '-account_id', '-ref'];
@@ -292,12 +294,48 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         });
       }
 
+      let main_image = productFound.main_image;
+
+      console.log(product.main_image);
+      if (
+        product.main_image &&
+        product.main_image.main_image_file &&
+        product.main_image.type_action_image === 'upload'
+      ) {
+        console.log(product.main_image);
+        const imageUploaded = await uploadImageCloud(product.main_image.main_image_file);
+        main_image = {
+          id: imageUploaded.public_id,
+          url: imageUploaded.secure_url,
+        };
+        if (product.main_image.main_image_id) {
+          await deleteImage(product.main_image.main_image_id);
+        }
+      }
+
+      if (product.main_image && product.main_image.type_action_image === 'remove') {
+        if (product.main_image.main_image_id) {
+          await deleteImage(product.main_image.main_image_id);
+          main_image = null;
+        }
+      }
+
       const productUpdated = await model
         .findOneAndUpdate(
           { account_id, mmid: product_id },
           {
-            ...product,
-            final_price: addPercentage(product.final_price, product.iva),
+            name: product.name,
+            description: product.description,
+            initial_price: product.initial_price,
+            final_price: product.initial_price,
+            iva: product.iva,
+            available_quantity: product.available_quantity,
+            low_stock_threshold: product.low_stock_threshold,
+            barcode: product.barcode,
+            temporary_discount: product.temporary_discount,
+            additional_fees: product.additional_fees,
+            category: product.category,
+            main_image,
           },
           { new: true },
         )
@@ -321,6 +359,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         },
       });
     } catch (error) {
+      console.log(error);
       return rf({
         code: 500,
         is_error: true,
@@ -329,6 +368,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       });
     }
   }
+
   async deleteProductStandard(
     account_id: string,
     product_id: string,
