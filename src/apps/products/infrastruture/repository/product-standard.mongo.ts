@@ -392,6 +392,10 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         });
       }
 
+      if (productDelete.main_image?.id) {
+        await deleteImage(productDelete.main_image.id);
+      }
+
       return rf({
         code: 200,
         is_error: false,
