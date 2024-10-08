@@ -12,7 +12,6 @@ import {
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
-  EditProductStandardType,
   ProductStandardEntity,
   ProductStandardRepository,
 } from '../../domain';
@@ -207,7 +206,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     try {
       const newProduct = await model.create({
         ...product,
-        final_price: addPercentage(product.final_price, product.iva),
+        final_price: product.final_price,
+        final_price_plus_iva: addPercentage(product.final_price, product.iva),
       });
 
       if (!newProduct) {
@@ -296,13 +296,11 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
 
       let main_image = productFound.main_image;
 
-      console.log(product.main_image);
       if (
         product.main_image &&
         product.main_image.main_image_file &&
         product.main_image.type_action_image === 'upload'
       ) {
-        console.log(product.main_image);
         const imageUploaded = await uploadImageCloud(product.main_image.main_image_file);
         main_image = {
           id: imageUploaded.public_id,
@@ -327,7 +325,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
             name: product.name,
             description: product.description,
             initial_price: product.initial_price,
-            final_price: product.initial_price,
+            final_price: product.final_price,
+            final_price_plus_iva: addPercentage(product.final_price, product.iva),
             iva: product.iva,
             available_quantity: product.available_quantity,
             low_stock_threshold: product.low_stock_threshold,

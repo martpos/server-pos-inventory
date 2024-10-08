@@ -15,6 +15,7 @@ export class ProductStandardValue implements ProductStandardEntity {
   initial_price: number;
   iva: number;
   final_price: number;
+  final_price_plus_iva: number;
   available_quantity: number;
   low_stock_threshold: number;
   barcode: string;
@@ -45,6 +46,7 @@ export class ProductStandardValue implements ProductStandardEntity {
     this.temporary_discount = data.temporary_discount || null;
     this.main_image = data.main_image;
     this.additional_images = data.additional_images;
+    this.final_price_plus_iva = data.final_price_plus_iva;
     this.status = ProductStandardStatus.ACTIVE;
     this.additional_fees = data.additional_fees;
     this.folder_id = data.folder_id;

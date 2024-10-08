@@ -9,7 +9,6 @@ import {
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
-  EditProductStandardType,
   ProductStandardRepository,
   ProductStandardValue,
 } from '../domain';

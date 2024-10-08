@@ -9,7 +9,6 @@ import {
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
-  EditProductStandardType,
 } from './standard.entity';
 
 export interface ProductStandardRepository {

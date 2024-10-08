@@ -45,6 +45,7 @@ const schema = new Schema<Entity>(
     initial_price: { type: Number, required: true },
     iva: { type: Number, required: true },
     final_price: { type: Number, required: true },
+    final_price_plus_iva: { type: Number, required: true },
     available_quantity: { type: Number, required: true },
     low_stock_threshold: { type: Number, required: true },
     barcode: { type: String, required: true },

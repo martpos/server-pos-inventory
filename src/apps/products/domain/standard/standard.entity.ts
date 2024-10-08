@@ -24,6 +24,7 @@ export interface ProductStandardEntity {
   initial_price: number;
   iva: number;
   final_price: number;
+  final_price_plus_iva: number;
   available_quantity: number;
   low_stock_threshold: number;
   barcode: string;
@@ -46,6 +47,7 @@ export type ProductStandardCreateFields =
   | 'description'
   | 'initial_price'
   | 'final_price'
+  | 'final_price_plus_iva'
   | 'iva'
   | 'available_quantity'
   | 'low_stock_threshold'
@@ -59,20 +61,7 @@ export type ProductStandardCreateFields =
   | 'additional_images'
   | 'main_image';
 
-export type ProductStandardEditFields =
-  | 'low_stock_threshold'
-  | 'barcode'
-  | 'temporary_discount'
-  | 'additional_fees'
-  | 'category'
-  | 'additional_images'
-  | 'main_image';
-
 export type CreateProductStandardType = Pick<ProductStandardEntity, ProductStandardCreateFields>;
-
-export type EditProductStandardType = Partial<
-  Pick<ProductStandardEntity, ProductStandardEditFields>
->;
 
 export interface UpdatedMainImageProductStandard {
   main_image_file: fileUpload.UploadedFile | fileUpload.UploadedFile[] | undefined;
@@ -81,17 +70,17 @@ export interface UpdatedMainImageProductStandard {
 }
 
 export interface EditProductStandard {
-  name?: string;
-  description?: string | null;
-  initial_price?: number;
-  final_price?: number;
-  iva?: number;
-  available_quantity?: number;
-  low_stock_threshold?: number;
-  barcode?: string;
-  temporary_discount?: ProductStandardTemporaryDiscount | null;
+  name: string;
+  description: string | null;
+  initial_price: number;
+  final_price: number;
+  iva: number;
+  available_quantity: number;
+  low_stock_threshold: number;
+  barcode: string;
+  temporary_discount: ProductStandardTemporaryDiscount | null;
   additional_fees?: number;
-  category?: string | null;
+  category: string | null;
   main_image?: UpdatedMainImageProductStandard;
 }
 
@@ -107,6 +96,7 @@ export type DocumentPaginationProductStandardResponse = Partial<
     | 'available_quantity'
     | 'barcode'
     | 'final_price'
+    | 'final_price_plus_iva'
     | 'iva'
     | 'created_at'
     | 'mmid'
