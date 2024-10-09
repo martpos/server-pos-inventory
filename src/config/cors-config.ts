@@ -6,7 +6,6 @@ export const corsConfig: CorsOptions = {
   credentials: true,
   allowedHeaders: [
     'X-ACCESS_TOKEN',
-    'Access-Control-Allow-Origin',
     'Authorization',
     'Origin',
     'x-requested-with',
