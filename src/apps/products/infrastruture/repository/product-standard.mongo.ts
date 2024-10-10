@@ -162,7 +162,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
     const response_type = options.response_type || 'default';
     const isSearch = Boolean(options.search);
-    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
+      responseFormatter(response_type, res);
 
     const search: FilterQuery<ProductStandardEntity>[] = [
       { description: { $regex: options.search, $options: 'i' } },
@@ -209,6 +210,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
             total_items: products.totalDocs,
             limit: products.limit,
             docs: products.docs,
+            canNextPage: products.hasNextPage,
+            canPrevPage: products.hasPrevPage,
           },
         },
       });
@@ -228,7 +231,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
     const response_type = options.response_type || 'default';
     const isSearch = Boolean(options.search);
-    const rf = (res: ResponseData) => responseFormatter(response_type, res);
+    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
+      responseFormatter(response_type, res);
 
     const search: FilterQuery<ProductStandardEntity>[] = [
       { description: { $regex: options.search, $options: 'i' } },
@@ -275,6 +279,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
             total_items: products.totalDocs,
             limit: products.limit,
             docs: products.docs,
+            canNextPage: products.hasNextPage,
+            canPrevPage: products.hasPrevPage,
           },
         },
       });
@@ -458,6 +464,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       });
     }
   }
+
   async deleteProductStandard(
     account_id: string,
     product_id: string,
@@ -479,6 +486,10 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
           message: 'Product Standard not found',
           data: undefined,
         });
+      }
+
+      if (productDelete.main_image?.id) {
+        await deleteImage(productDelete.main_image.id);
       }
 
       return rf({

@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
 import { deleteImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
-import { getFileImages } from '../../../../helpers';
+import { getFileImage, getFileImages } from '../../../../helpers';
 import { ProductStandardUseCases } from '../../app';
 import { ProductStandardImage, UpdatedMainImageProductStandard } from '../../domain';
+import { productStandardModel as model } from '../models';
 
 export class ProductStandardControllers {
   constructor(private use: ProductStandardUseCases) {}
@@ -24,7 +25,7 @@ export class ProductStandardControllers {
 
       return res.status(data.code || 200).json(data);
     } catch (error) {
-      return res.status(500).json({ message: 'Error al obtener el producto estándar', error });
+      return res.status(500).json({ message: 'Error getting product standard', error });
     }
   };
 

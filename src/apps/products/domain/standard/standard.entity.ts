@@ -96,6 +96,7 @@ export type DocumentPaginationProductStandardResponse = Partial<
     | 'available_quantity'
     | 'barcode'
     | 'final_price'
+    | 'final_price_plus_iva'
     | 'iva'
     | 'created_at'
     | 'mmid'

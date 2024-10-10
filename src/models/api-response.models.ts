@@ -14,6 +14,8 @@ export interface Pagination<T = any> {
   total_page?: number;
   total_items?: number;
   limit?: number;
+  canNextPage?: boolean;
+  canPrevPage?: boolean;
 }
 
 export interface ResponseDataDocument<T = any> extends ResponseData {
