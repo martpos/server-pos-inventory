@@ -108,3 +108,8 @@ export type DocumentPaginationProductStandardResponse = Partial<
     | 'low_stock_threshold'
   >
 >;
+
+export interface DeleteManyProductsResponse {
+  deleted_count: number;
+  acknowledged: boolean;
+}

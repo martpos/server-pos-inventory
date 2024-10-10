@@ -29,8 +29,8 @@ export class InventoryUseCase {
     const invCreated = await this.Inventory.updateInventory(data, inventory_id);
     return invCreated;
   };
-  public useDeleteInventory = async (inventory_id: string) => {
-    const invCreated = await this.Inventory.deleteInventory(inventory_id);
+  public useDeleteInventory = async (account_id: string, inventory_id: string) => {
+    const invCreated = await this.Inventory.deleteInventory(account_id, inventory_id);
     return invCreated;
   };
 }

@@ -12,5 +12,5 @@ interface search {
 export interface InventoryRepository extends get, search {
   createInventory(Inventory: Inventory): Promise<any>;
   updateInventory(Inventory: Inventory, inventory_id: string): Promise<any>;
-  deleteInventory(inventory_id: string): Promise<any>;
+  deleteInventory(account_id: string, inventory_id: string): Promise<any>;
 }

@@ -1,4 +1,4 @@
-import { FilterQuery, PaginateOptions } from 'mongoose';
+import mongoose, { FilterQuery, PaginateOptions } from 'mongoose';
 import {
   OptionsDocumentResponse,
   OptionsPaginationResponse,
@@ -9,6 +9,7 @@ import {
 import { addPercentage, responseFormatter } from '../../../../utilities';
 import {
   CreateProductStandardType,
+  DeleteManyProductsResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
@@ -20,6 +21,102 @@ import { pickKeys } from '../../../../helpers';
 import { deleteImage, uploadImageCloud } from '../../../../libs';
 
 export class ProductoStandardMongoRepository implements ProductStandardRepository {
+  async deleteProductStandardsByEntity(
+    account_id: string,
+    entity: 'folder' | 'inventory',
+    entity_id: string,
+    session?: mongoose.ClientSession,
+  ): Promise<ResponseDataDocument<DeleteManyProductsResponse | null>> {
+    const batchSize = 100;
+    let totalDeleted = 0;
+    let acknowledged = true;
+
+    const deleteImageWithRetry = async (imageId: string, retries = 3): Promise<void> => {
+      for (let attempt = 1; attempt <= retries; attempt++) {
+        try {
+          await deleteImage(imageId);
+          console.log(`Image ${imageId} deleted successfully`);
+          return;
+        } catch (error) {
+          console.error(`Attempt ${attempt} to delete image ${imageId} failed:`, error);
+          if (attempt === retries) {
+            throw new Error(`Failed to delete image ${imageId} after ${retries} attempts`);
+          }
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      }
+    };
+
+    try {
+      while (true) {
+        const products = await model
+          .find({
+            account_id,
+            [`${entity}_id`]: entity_id,
+          })
+          .select(['main_image', 'mmid'])
+          .limit(batchSize)
+          .session(session || null);
+
+        if (products.length === 0) {
+          break;
+        }
+
+        await Promise.all(
+          products.map(async (p) => {
+            console.log(p);
+            if (p.main_image !== null) {
+              await deleteImageWithRetry(p.main_image.id);
+            }
+          }),
+        );
+
+        const productsDelete = await model
+          .deleteMany({
+            account_id,
+            [`${entity}_id`]: entity_id,
+            mmid: { $in: products.map((p) => p.mmid) },
+          })
+          .session(session || null);
+
+        totalDeleted += productsDelete.deletedCount;
+        acknowledged = acknowledged && productsDelete.acknowledged;
+      }
+
+      if (totalDeleted === 0) {
+        return {
+          code: 200,
+          data: {
+            document: {
+              deleted_count: 0,
+              acknowledged: acknowledged,
+            },
+          },
+          message: 'No products were deleted',
+        };
+      }
+
+      return {
+        code: 200,
+        message: `${totalDeleted} products have been successfully removed`,
+        data: {
+          document: {
+            deleted_count: totalDeleted,
+            acknowledged: acknowledged,
+          },
+        },
+      };
+    } catch (error) {
+      console.error('Error deleting products:', error);
+      return {
+        code: 500,
+        message: 'Error deleting products',
+        is_error: true,
+        data: undefined,
+      };
+    }
+  }
+
   async getProductStandardByID(
     account_id: string,
     product_id: string,

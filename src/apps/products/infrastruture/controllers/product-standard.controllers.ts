@@ -82,7 +82,6 @@ export class ProductStandardControllers {
         .json({ message: 'Error al obtener productos estándar por inventario', error });
     }
   };
-
   public createProductStandard = async (req: Request, res: Response) => {
     const auth = req.auth;
     const translations = req.translations;

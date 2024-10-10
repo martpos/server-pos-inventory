@@ -6,6 +6,7 @@ import {
 } from '../../../../models';
 import {
   CreateProductStandardType,
+  DeleteManyProductsResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
@@ -47,4 +48,9 @@ export interface ProductStandardRepository {
     product_id: string,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>>;
+  deleteProductStandardsByEntity(
+    account_id: string,
+    entity: 'folder' | 'inventory',
+    entity_id: string,
+  ): Promise<ResponseDataDocument<DeleteManyProductsResponse | null>>;
 }
