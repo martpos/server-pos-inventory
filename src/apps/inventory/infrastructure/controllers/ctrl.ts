@@ -125,8 +125,8 @@ export class InventoryController {
       inventory,
     });
   };
-  public deleteInventory = async ({ params }: Request, res: Response) => {
-    const inventory = await this.useCase.useDeleteInventory(params.id);
+  public deleteInventory = async ({ params, auth }: Request, res: Response) => {
+    const inventory = await this.useCase.useDeleteInventory(auth.id, params.id);
     return res.json({
       code: 200,
       message: 'Inventory has been deleted',

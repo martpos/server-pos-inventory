@@ -1,8 +1,11 @@
 import { Inventory, paginate } from '../../domain/entity';
 import { InventoryRepository } from '../../domain/repository';
 import { Inventory as InventoryModel } from '../models/inventory';
+import { ProductoStandardMongoRepository } from '../../../products';
+import mongoose from 'mongoose';
 
 export class MongoRepository implements InventoryRepository {
+  constructor(private useProducts: ProductoStandardMongoRepository) {}
   async getMultipleInventories(create_by: string, ids: string[]): Promise<any> {
     try {
       // Buscar los inventarios existentes
@@ -71,8 +74,41 @@ export class MongoRepository implements InventoryRepository {
     });
     return inventory;
   }
-  async deleteInventory(uuid: string): Promise<any> {
-    const inventory = await InventoryModel.findOneAndDelete({ uuid }, { new: true });
-    return inventory;
+  async deleteInventory(account_id: string, uuid: string): Promise<any> {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
+    try {
+      const deleteResult = await this.useProducts.deleteProductStandardsByEntity(
+        account_id,
+        'inventory',
+        uuid,
+        session,
+      );
+
+      if (deleteResult.code !== 200) {
+        throw new Error('Failed to delete products, aborting transaction');
+      }
+
+      const inventory = await InventoryModel.findOneAndDelete({ uuid }, { new: true, session });
+
+      if (!inventory) {
+        throw new Error('Failed to delete inventory, aborting transaction');
+      }
+
+      await session.commitTransaction();
+
+      return inventory;
+    } catch (error) {
+      await session.abortTransaction();
+      console.error('Transaction aborted due to an error:', error);
+      return {
+        code: 500,
+        message: 'Failed to delete inventory',
+        data: null,
+      };
+    } finally {
+      session.endSession();
+    }
   }
 }

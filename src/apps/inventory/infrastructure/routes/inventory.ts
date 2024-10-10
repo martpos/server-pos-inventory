@@ -2,10 +2,11 @@ import { Router } from 'express';
 import { MongoRepository as Repository } from '../repository/mongo';
 import { InventoryUseCase as UseCase } from '../../app/use-case';
 import { InventoryController as Controllers } from '../controllers/ctrl';
+import { ProductoStandardMongoRepository } from '../../../products';
 
 export const InventoryRoute = Router();
 
-const MongoInventoryRepository = new Repository();
+const MongoInventoryRepository = new Repository(new ProductoStandardMongoRepository());
 const inventoryUseCase = new UseCase(MongoInventoryRepository);
 const {
   getInventories,

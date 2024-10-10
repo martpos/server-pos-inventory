@@ -1,3 +1,5 @@
+import fileUpload from 'express-fileupload';
+
 // Definitions
 export interface ProductStandardImage {
   url: string;
@@ -22,6 +24,7 @@ export interface ProductStandardEntity {
   initial_price: number;
   iva: number;
   final_price: number;
+  final_price_plus_iva: number;
   available_quantity: number;
   low_stock_threshold: number;
   barcode: string;
@@ -44,6 +47,7 @@ export type ProductStandardCreateFields =
   | 'description'
   | 'initial_price'
   | 'final_price'
+  | 'final_price_plus_iva'
   | 'iva'
   | 'available_quantity'
   | 'low_stock_threshold'
@@ -57,24 +61,28 @@ export type ProductStandardCreateFields =
   | 'additional_images'
   | 'main_image';
 
-export type ProductStandardEditFields =
-  | 'name'
-  | 'description'
-  | 'initial_price'
-  | 'final_price'
-  | 'iva'
-  | 'available_quantity'
-  | 'low_stock_threshold'
-  | 'barcode'
-  | 'temporary_discount'
-  | 'additional_fees'
-  | 'category'
-  | 'additional_images'
-  | 'main_image';
-
 export type CreateProductStandardType = Pick<ProductStandardEntity, ProductStandardCreateFields>;
 
-export type EditProductStandardType = Pick<ProductStandardEntity, ProductStandardEditFields>;
+export interface UpdatedMainImageProductStandard {
+  main_image_file: fileUpload.UploadedFile | fileUpload.UploadedFile[] | undefined;
+  main_image_id: string | null;
+  type_action_image: 'remove' | 'upload';
+}
+
+export interface EditProductStandard {
+  name: string;
+  description: string | null;
+  initial_price: number;
+  final_price: number;
+  iva: number;
+  available_quantity: number;
+  low_stock_threshold: number;
+  barcode: string;
+  temporary_discount: ProductStandardTemporaryDiscount | null;
+  additional_fees?: number;
+  category: string | null;
+  main_image?: UpdatedMainImageProductStandard;
+}
 
 export type DocumentProductStandardResponse = Partial<
   Omit<ProductStandardEntity, 'account_id' | 'ref'>
@@ -99,3 +107,8 @@ export type DocumentPaginationProductStandardResponse = Partial<
     | 'low_stock_threshold'
   >
 >;
+
+export interface DeleteManyProductsResponse {
+  deleted_count: number;
+  acknowledged: boolean;
+}

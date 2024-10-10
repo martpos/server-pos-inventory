@@ -1,4 +1,4 @@
-import { FilterQuery, PaginateOptions } from 'mongoose';
+import mongoose, { FilterQuery, PaginateOptions } from 'mongoose';
 import {
   OptionsDocumentResponse,
   OptionsPaginationResponse,
@@ -9,16 +9,114 @@ import {
 import { addPercentage, responseFormatter } from '../../../../utilities';
 import {
   CreateProductStandardType,
+  DeleteManyProductsResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
-  EditProductStandardType,
+  EditProductStandard,
   ProductStandardEntity,
   ProductStandardRepository,
 } from '../../domain';
 import { productStandardModel as model } from '../models';
 import { pickKeys } from '../../../../helpers';
+import { deleteImage, uploadImageCloud } from '../../../../libs';
 
 export class ProductoStandardMongoRepository implements ProductStandardRepository {
+  async deleteProductStandardsByEntity(
+    account_id: string,
+    entity: 'folder' | 'inventory',
+    entity_id: string,
+    session?: mongoose.ClientSession,
+  ): Promise<ResponseDataDocument<DeleteManyProductsResponse | null>> {
+    const batchSize = 100;
+    let totalDeleted = 0;
+    let acknowledged = true;
+
+    const deleteImageWithRetry = async (imageId: string, retries = 3): Promise<void> => {
+      for (let attempt = 1; attempt <= retries; attempt++) {
+        try {
+          await deleteImage(imageId);
+          console.log(`Image ${imageId} deleted successfully`);
+          return;
+        } catch (error) {
+          console.error(`Attempt ${attempt} to delete image ${imageId} failed:`, error);
+          if (attempt === retries) {
+            throw new Error(`Failed to delete image ${imageId} after ${retries} attempts`);
+          }
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+      }
+    };
+
+    try {
+      while (true) {
+        const products = await model
+          .find({
+            account_id,
+            [`${entity}_id`]: entity_id,
+          })
+          .select(['main_image', 'mmid'])
+          .limit(batchSize)
+          .session(session || null);
+
+        if (products.length === 0) {
+          break;
+        }
+
+        await Promise.all(
+          products.map(async (p) => {
+            console.log(p);
+            if (p.main_image !== null) {
+              await deleteImageWithRetry(p.main_image.id);
+            }
+          }),
+        );
+
+        const productsDelete = await model
+          .deleteMany({
+            account_id,
+            [`${entity}_id`]: entity_id,
+            mmid: { $in: products.map((p) => p.mmid) },
+          })
+          .session(session || null);
+
+        totalDeleted += productsDelete.deletedCount;
+        acknowledged = acknowledged && productsDelete.acknowledged;
+      }
+
+      if (totalDeleted === 0) {
+        return {
+          code: 200,
+          data: {
+            document: {
+              deleted_count: 0,
+              acknowledged: acknowledged,
+            },
+          },
+          message: 'No products were deleted',
+        };
+      }
+
+      return {
+        code: 200,
+        message: `${totalDeleted} products have been successfully removed`,
+        data: {
+          document: {
+            deleted_count: totalDeleted,
+            acknowledged: acknowledged,
+          },
+        },
+      };
+    } catch (error) {
+      console.error('Error deleting products:', error);
+      return {
+        code: 500,
+        message: 'Error deleting products',
+        is_error: true,
+        data: undefined,
+      };
+    }
+  }
+
   async getProductStandardByID(
     account_id: string,
     product_id: string,
@@ -197,7 +295,11 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     const rf = (res: ResponseData) => responseFormatter(response_type, res);
 
     try {
-      const newProduct = await model.create(product);
+      const newProduct = await model.create({
+        ...product,
+        final_price: product.final_price,
+        final_price_plus_iva: addPercentage(product.final_price, product.iva),
+      });
 
       if (!newProduct) {
         return rf({
@@ -218,7 +320,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         additional_images: newProduct.additional_images,
         available_quantity: newProduct.available_quantity,
         initial_price: newProduct.initial_price,
-        final_price: addPercentage(newProduct.final_price, newProduct.iva),
+        final_price: newProduct.final_price,
         iva: newProduct.iva,
         additional_fees: newProduct.additional_fees,
         low_stock_threshold: newProduct.low_stock_threshold,
@@ -243,6 +345,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         },
       });
     } catch (error) {
+      console.log(error);
       return rf({
         code: 500,
         is_error: true,
@@ -254,7 +357,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
   async updateProductStandard(
     account_id: string,
     product_id: string,
-    product: EditProductStandardType,
+    product: EditProductStandard,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> {
     const select = [...(options?.select ?? []), '-_id', '-account_id', '-ref'];
@@ -282,12 +385,47 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         });
       }
 
+      let main_image = productFound.main_image;
+
+      if (
+        product.main_image &&
+        product.main_image.main_image_file &&
+        product.main_image.type_action_image === 'upload'
+      ) {
+        const imageUploaded = await uploadImageCloud(product.main_image.main_image_file);
+        main_image = {
+          id: imageUploaded.public_id,
+          url: imageUploaded.secure_url,
+        };
+        if (product.main_image.main_image_id) {
+          await deleteImage(product.main_image.main_image_id);
+        }
+      }
+
+      if (product.main_image && product.main_image.type_action_image === 'remove') {
+        if (product.main_image.main_image_id) {
+          await deleteImage(product.main_image.main_image_id);
+          main_image = null;
+        }
+      }
+
       const productUpdated = await model
         .findOneAndUpdate(
           { account_id, mmid: product_id },
           {
-            ...product,
-            final_price: addPercentage(product.final_price, product.iva),
+            name: product.name,
+            description: product.description,
+            initial_price: product.initial_price,
+            final_price: product.final_price,
+            final_price_plus_iva: addPercentage(product.final_price, product.iva),
+            iva: product.iva,
+            available_quantity: product.available_quantity,
+            low_stock_threshold: product.low_stock_threshold,
+            barcode: product.barcode,
+            temporary_discount: product.temporary_discount,
+            additional_fees: product.additional_fees,
+            category: product.category,
+            main_image,
           },
           { new: true },
         )
@@ -311,6 +449,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         },
       });
     } catch (error) {
+      console.log(error);
       return rf({
         code: 500,
         is_error: true,

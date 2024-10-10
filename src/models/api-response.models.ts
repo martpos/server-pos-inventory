@@ -18,7 +18,7 @@ export interface Pagination<T = any> {
 
 export interface ResponseDataDocument<T = any> extends ResponseData {
   data?: {
-    document: T;
+    document?: T;
     [key: string]: any;
   };
 }

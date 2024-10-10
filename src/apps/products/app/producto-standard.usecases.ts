@@ -6,9 +6,10 @@ import {
 } from '../../../models';
 import {
   CreateProductStandardType,
+  DeleteManyProductsResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
-  EditProductStandardType,
+  EditProductStandard,
   ProductStandardRepository,
   ProductStandardValue,
 } from '../domain';
@@ -51,7 +52,7 @@ export class ProductStandardUseCases {
   public updateProductStandard = async (
     account_id: string,
     product_id: string,
-    product: EditProductStandardType,
+    product: EditProductStandard,
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> => {
     return await this.repo.updateProductStandard(account_id, product_id, product, options);
@@ -63,5 +64,13 @@ export class ProductStandardUseCases {
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> => {
     return await this.repo.deleteProductStandard(account_id, product_id, options);
+  };
+
+  public deleteProductStandardsByEntity = async (
+    account_id: string,
+    entity: 'folder' | 'inventory',
+    entity_id: string,
+  ): Promise<ResponseDataDocument<DeleteManyProductsResponse | null>> => {
+    return await this.repo.deleteProductStandardsByEntity(account_id, entity, entity_id);
   };
 }
