@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { MongoRepository as Repository } from '../repository/mongo';
+import { FolderMongoRepository as Repository } from '../repository/mongo';
 import { FoldersUseCase as UseCase } from '../../app/useCase';
 import { FolderController as Controllers } from '../controllers';
 

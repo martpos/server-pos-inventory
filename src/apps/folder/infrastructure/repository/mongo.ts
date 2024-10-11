@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Folder } from '../../domain/entity';
 import { FolderRepository, paginate } from '../../domain/repository';
 import { FolderModel } from '../models/folder.schema';
@@ -7,7 +8,7 @@ const Unauthorized = {
   message: 'Unauthorized access',
 };
 
-export class MongoRepository implements FolderRepository {
+export class FolderMongoRepository implements FolderRepository {
   async getFolders(create_by: string): Promise<undefined | any> {
     return await FolderModel.paginate({ create_by });
   }
@@ -90,11 +91,13 @@ export class MongoRepository implements FolderRepository {
     const res = await FolderModel.findOneAndDelete({ uuid: folder_id }, { new: true });
     return res;
   }
-  async deleteInventoryFolders(inventory_id: string, create_by: string): Promise<any> {
-    const product = await FolderModel.findOne({ inventory_id });
-    const res = await FolderModel.deleteMany({ inventory_id });
-    if (product === null) return res;
-    if (product?.create_by !== create_by) return Unauthorized;
+  async deleteInventoryFolders(
+    inventory_id: string,
+    create_by: string,
+    session?: mongoose.ClientSession,
+  ): Promise<any> {
+    const res = await FolderModel.deleteMany({ create_by, inventory_id }).session(session || null);
+    console.log(res)
     return res;
   }
 }

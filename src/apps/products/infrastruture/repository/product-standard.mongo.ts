@@ -26,8 +26,8 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     entity: 'folder' | 'inventory',
     entity_id: string,
     session?: mongoose.ClientSession,
-  ): Promise<ResponseDataDocument<DeleteManyProductsResponse | null>> {
-    const batchSize = 100;
+  ): Promise<ResponseDataDocument<DeleteManyProductsResponse>> {
+    const batchSize = 50;
     let totalDeleted = 0;
     let acknowledged = true;
 
@@ -64,7 +64,6 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
 
         await Promise.all(
           products.map(async (p) => {
-            console.log(p);
             if (p.main_image !== null) {
               await deleteImageWithRetry(p.main_image.id);
             }

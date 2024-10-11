@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Folder } from './entity';
 
 export interface paginate {
@@ -21,5 +22,9 @@ export interface FolderRepository extends get, search {
   createFolder(folderData: Folder): Promise<any>;
   updateFolder(folderData: Folder, folder_id: string): Promise<any>;
   deleteFolder(folder_id: string): Promise<any>;
-  deleteInventoryFolders(inventory_id: string, create_by: string): Promise<any>;
+  deleteInventoryFolders(
+    inventory_id: string,
+    create_by: string,
+    session?: mongoose.ClientSession,
+  ): Promise<any>;
 }

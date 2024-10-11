@@ -3,9 +3,13 @@ import { InventoryRepository } from '../../domain/repository';
 import { Inventory as InventoryModel } from '../models/inventory';
 import { ProductoStandardMongoRepository } from '../../../products';
 import mongoose from 'mongoose';
+import { FolderMongoRepository } from '../../../folder';
 
 export class MongoRepository implements InventoryRepository {
-  constructor(private useProducts: ProductoStandardMongoRepository) {}
+  constructor(
+    private useProducts: ProductoStandardMongoRepository,
+    private useFolder: FolderMongoRepository,
+  ) {}
   async getMultipleInventories(create_by: string, ids: string[]): Promise<any> {
     try {
       // Buscar los inventarios existentes
@@ -89,6 +93,8 @@ export class MongoRepository implements InventoryRepository {
       if (deleteResult.code !== 200) {
         throw new Error('Failed to delete products, aborting transaction');
       }
+
+      await this.useFolder.deleteInventoryFolders(uuid, account_id, session);
 
       const inventory = await InventoryModel.findOneAndDelete({ uuid }, { new: true, session });
 

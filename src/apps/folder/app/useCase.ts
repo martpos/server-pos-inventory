@@ -1,6 +1,7 @@
 import { FolderRepository, paginate } from '../domain/repository';
 import { FolderValue } from '../domain/value';
 import { Folder } from '../domain/entity';
+import mongoose from 'mongoose';
 
 export class FoldersUseCase {
   constructor(private readonly Folder: FolderRepository) {}
@@ -42,7 +43,11 @@ export class FoldersUseCase {
   public useDelete = async (folder_uuid: string) => {
     return await this.Folder.deleteFolder(folder_uuid);
   };
-  public useDeleteInventoryFolders = async (inventory_id: string, create_by: string) => {
-    return await this.Folder.deleteInventoryFolders(inventory_id, create_by);
+  public useDeleteInventoryFolders = async (
+    inventory_id: string,
+    create_by: string,
+    session?: mongoose.ClientSession,
+  ) => {
+    return await this.Folder.deleteInventoryFolders(inventory_id, create_by, session);
   };
 }

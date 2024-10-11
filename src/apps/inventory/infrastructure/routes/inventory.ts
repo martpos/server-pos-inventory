@@ -3,10 +3,14 @@ import { MongoRepository as Repository } from '../repository/mongo';
 import { InventoryUseCase as UseCase } from '../../app/use-case';
 import { InventoryController as Controllers } from '../controllers/ctrl';
 import { ProductoStandardMongoRepository } from '../../../products';
+import { FolderMongoRepository } from '../../../folder';
 
 export const InventoryRoute = Router();
 
-const MongoInventoryRepository = new Repository(new ProductoStandardMongoRepository());
+const MongoInventoryRepository = new Repository(
+  new ProductoStandardMongoRepository(),
+  new FolderMongoRepository(),
+);
 const inventoryUseCase = new UseCase(MongoInventoryRepository);
 const {
   getInventories,
