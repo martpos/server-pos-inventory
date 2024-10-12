@@ -9,7 +9,7 @@ export const InventoryRoute = Router();
 
 const MongoInventoryRepository = new Repository(
   new ProductoStandardMongoRepository(),
-  new FolderMongoRepository(),
+  new FolderMongoRepository(new ProductoStandardMongoRepository()),
 );
 const inventoryUseCase = new UseCase(MongoInventoryRepository);
 const {

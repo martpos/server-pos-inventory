@@ -40,8 +40,8 @@ export class FoldersUseCase {
   public useUpdate = async (data: Folder, folder_uuid: string) => {
     return await this.Folder.updateFolder(data, folder_uuid);
   };
-  public useDelete = async (folder_uuid: string) => {
-    return await this.Folder.deleteFolder(folder_uuid);
+  public useDelete = async (create_by: string, folder_uuid: string) => {
+    return await this.Folder.deleteFolder(create_by, folder_uuid);
   };
   public useDeleteInventoryFolders = async (
     inventory_id: string,

@@ -21,7 +21,7 @@ interface search {
 export interface FolderRepository extends get, search {
   createFolder(folderData: Folder): Promise<any>;
   updateFolder(folderData: Folder, folder_id: string): Promise<any>;
-  deleteFolder(folder_id: string): Promise<any>;
+  deleteFolder(create_by: string, folder_id: string): Promise<any>;
   deleteInventoryFolders(
     inventory_id: string,
     create_by: string,

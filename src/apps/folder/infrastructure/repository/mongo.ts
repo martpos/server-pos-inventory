@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Folder } from '../../domain/entity';
 import { FolderRepository, paginate } from '../../domain/repository';
 import { FolderModel } from '../models/folder.schema';
+import { ProductoStandardMongoRepository } from '../../../products';
 
 const Unauthorized = {
   status: 401,
@@ -9,6 +10,7 @@ const Unauthorized = {
 };
 
 export class FolderMongoRepository implements FolderRepository {
+  constructor(private useProducts: ProductoStandardMongoRepository) {}
   async getFolders(create_by: string): Promise<undefined | any> {
     return await FolderModel.paginate({ create_by });
   }
@@ -87,9 +89,29 @@ export class FolderMongoRepository implements FolderRepository {
 
     return folder;
   }
-  async deleteFolder(folder_id: string): Promise<any> {
-    const res = await FolderModel.findOneAndDelete({ uuid: folder_id }, { new: true });
-    return res;
+  async deleteFolder(create_by: string, folder_id: string): Promise<any> {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
+    try {
+      await this.useProducts.deleteProductStandardsByEntity(
+        create_by,
+        'folder',
+        folder_id,
+        session,
+      );
+
+      const res = await FolderModel.findOneAndDelete({ uuid: folder_id }, { new: true });
+
+      await session.commitTransaction();
+
+      return res;
+    } catch (error) {
+      await session.abortTransaction();
+      return null;
+    } finally {
+      session.endSession();
+    }
   }
   async deleteInventoryFolders(
     inventory_id: string,
@@ -97,7 +119,6 @@ export class FolderMongoRepository implements FolderRepository {
     session?: mongoose.ClientSession,
   ): Promise<any> {
     const res = await FolderModel.deleteMany({ create_by, inventory_id }).session(session || null);
-    console.log(res)
     return res;
   }
 }

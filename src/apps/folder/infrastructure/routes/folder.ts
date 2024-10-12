@@ -2,11 +2,12 @@ import { Router } from 'express';
 import { FolderMongoRepository as Repository } from '../repository/mongo';
 import { FoldersUseCase as UseCase } from '../../app/useCase';
 import { FolderController as Controllers } from '../controllers';
+import { ProductoStandardMongoRepository } from '../../../products';
 
 export const FolderRoute = Router();
 const route = FolderRoute;
 
-const MongoFolderRepository = new Repository();
+const MongoFolderRepository = new Repository(new ProductoStandardMongoRepository());
 const folderUseCase = new UseCase(MongoFolderRepository);
 const {
   getFolders,
