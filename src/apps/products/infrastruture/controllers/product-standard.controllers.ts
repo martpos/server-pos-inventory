@@ -1,9 +1,8 @@
 import { Request, Response } from 'express';
+import { getFileImages } from '../../../../helpers';
 import { deleteImage, uploadImageCloud, uploadImagesCloud } from '../../../../libs';
-import { getFileImage, getFileImages } from '../../../../helpers';
 import { ProductStandardUseCases } from '../../app';
 import { ProductStandardImage, UpdatedMainImageProductStandard } from '../../domain';
-import { productStandardModel as model } from '../models';
 
 export class ProductStandardControllers {
   constructor(private use: ProductStandardUseCases) {}
@@ -53,6 +52,34 @@ export class ProductStandardControllers {
       return res
         .status(500)
         .json({ message: 'Error al obtener productos estándar por carpeta', error });
+    }
+  };
+
+  public getProductsFromMultipleInventories = async (req: Request, res: Response) => {
+    try {
+      const auth = req.auth;
+      const query = req.query;
+      const lang = req.lang;
+      const translations = req.translations;
+
+      let inventories_id = query.inventories_id
+        ? String(query.inventories_id).split(',')
+        : undefined;
+
+      const data = await this.use.getProductsFromMultipleInventories(auth.id, inventories_id, {
+        translations,
+        language: lang,
+        limit: Number(query.limit) || 10,
+        page: Number(query.page) || 1,
+        sort: query.sort ? String(query.sort) : undefined,
+        search: query.search ? String(query.search) : undefined,
+        select: query.select ? String(query.select).split(',') : undefined,
+        response_type: query.response_type ? (String(query.response_type) as any) : undefined,
+      });
+
+      return res.status(data.code || 200).json(data);
+    } catch (error: any) {
+      return res.status(500).json({ message: error.message, error });
     }
   };
 

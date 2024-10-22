@@ -25,6 +25,12 @@ export interface ProductStandardRepository {
     options: OptionsPaginationResponse,
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>>;
 
+  getProductsFromMultipleInventories(
+    account_id: string,
+    inventories_id: string[] | undefined,
+    options: OptionsPaginationResponse,
+  ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>>;
+
   getProductsStandardByInventoryID(
     account_id: string,
     inventory_id: string,

@@ -21,6 +21,81 @@ import { pickKeys } from '../../../../helpers';
 import { deleteImage, uploadImageCloud } from '../../../../libs';
 
 export class ProductoStandardMongoRepository implements ProductStandardRepository {
+  async getProductsFromMultipleInventories(
+    account_id: string,
+    inventories_id: string[] | undefined,
+    options: OptionsPaginationResponse,
+  ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
+    const response_type = options.response_type || 'default';
+    const isSearch = Boolean(options.search);
+    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
+      responseFormatter(response_type, res);
+
+    const search: FilterQuery<ProductStandardEntity>[] = [
+      { barcode: { $regex: options.search, $options: 'i' } },
+      { name: { $regex: options.search, $options: 'i' } },
+    ];
+
+    const queryOptions: FilterQuery<ProductStandardEntity> = {
+      account_id,
+      inventory_id: { $in: inventories_id },
+      ...(isSearch && { $or: search }),
+    };
+
+    const paginateOptions: PaginateOptions = {
+      page: options?.page ?? 1,
+      limit: options?.limit ?? 10,
+      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
+      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
+    };
+
+    if (!inventories_id) {
+      return rf({
+        code: 404,
+        is_error: false,
+        message: 'Products not found',
+        data: undefined,
+      });
+    }
+
+    try {
+      const products = await model.paginate(queryOptions, paginateOptions);
+
+      if (!products || products.docs.length === 0) {
+        return rf({
+          code: 404,
+          is_error: false,
+          message: 'Products not found',
+          data: undefined,
+        });
+      }
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Products successfully found',
+        data: {
+          pagination: {
+            current_page: products.page,
+            total_page: products.totalPages,
+            total_items: products.totalDocs,
+            limit: products.limit,
+            docs: products.docs,
+            canNextPage: products.hasNextPage,
+            canPrevPage: products.hasPrevPage,
+          },
+        },
+      });
+    } catch (error: any) {
+      return rf({
+        code: 500,
+        is_error: true,
+        message: `Error getting products: ${error.message}`,
+        data: undefined,
+      });
+    }
+  }
+
   async deleteProductStandardsByEntity(
     account_id: string,
     entity: 'folder' | 'inventory',
@@ -115,7 +190,6 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       };
     }
   }
-
   async getProductStandardByID(
     account_id: string,
     product_id: string,
@@ -132,7 +206,7 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
         return rf({
           code: 404,
           message: 'Product not found',
-          is_error: true,
+          is_error: false,
           data: undefined,
         });
       }
@@ -463,7 +537,6 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       });
     }
   }
-
   async deleteProductStandard(
     account_id: string,
     product_id: string,

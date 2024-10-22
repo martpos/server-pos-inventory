@@ -33,6 +33,14 @@ export class ProductStandardUseCases {
     return await this.repo.getProductsStandardByFolderID(account_id, folder_id, options);
   };
 
+  public getProductsFromMultipleInventories = async (
+    account_id: string,
+    inventories_id: string[] | undefined,
+    options: OptionsPaginationResponse,
+  ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> => {
+    return await this.repo.getProductsFromMultipleInventories(account_id, inventories_id, options);
+  };
+
   public getProductsStandardByInventoryID = async (
     account_id: string,
     inventory_id: string,
