@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { ProductoStandardMongoRepository as Repository } from '../repository';
+import { schemaValidatorZod } from '../../../../middlewares';
 import { ProductStandardUseCases as UseCase } from '../../app';
 import { ProductStandardControllers as Controllers } from '../controllers';
-import { schemaValidatorZod } from '../../../../middlewares';
+import { ProductoStandardMongoRepository as Repository } from '../repository';
 import { ProductStandardSchema } from '../schemas';
 
 export const ProductStandardRoute = Router();

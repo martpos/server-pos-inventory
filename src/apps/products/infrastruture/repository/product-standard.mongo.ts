@@ -1,4 +1,6 @@
 import mongoose, { FilterQuery, PaginateOptions } from 'mongoose';
+import { pickKeys } from '../../../../helpers';
+import { deleteImage, uploadImageCloud } from '../../../../libs';
 import {
   OptionsDocumentResponse,
   OptionsPaginationResponse,
@@ -16,84 +18,51 @@ import {
   ProductStandardEntity,
   ProductStandardRepository,
 } from '../../domain';
+import { PaginateAndSearchFactory } from '../factories';
 import { productStandardModel as model } from '../models';
-import { pickKeys } from '../../../../helpers';
-import { deleteImage, uploadImageCloud } from '../../../../libs';
 
 export class ProductoStandardMongoRepository implements ProductStandardRepository {
+  private paginateAndSearchFactory = new PaginateAndSearchFactory();
+
+  constructor() {
+    this.paginateAndSearchFactory = new PaginateAndSearchFactory();
+  }
+
   async getProductsFromMultipleInventories(
     account_id: string,
     inventories_id: string[] | undefined,
     options: OptionsPaginationResponse,
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
-    const response_type = options.response_type || 'default';
-    const isSearch = Boolean(options.search);
-    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
-      responseFormatter(response_type, res);
-
-    const search: FilterQuery<ProductStandardEntity>[] = [
-      { barcode: { $regex: options.search, $options: 'i' } },
-      { name: { $regex: options.search, $options: 'i' } },
-    ];
-
-    const queryOptions: FilterQuery<ProductStandardEntity> = {
-      account_id,
-      inventory_id: { $in: inventories_id },
-      ...(isSearch && { $or: search }),
-    };
-
-    const paginateOptions: PaginateOptions = {
-      page: options?.page ?? 1,
-      limit: options?.limit ?? 10,
-      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
-      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
-    };
-
-    if (!inventories_id) {
-      return rf({
+    if (!inventories_id || inventories_id.length === 0) {
+      return {
         code: 404,
         is_error: false,
         message: 'Products not found',
         data: undefined,
-      });
+      };
     }
 
-    try {
-      const products = await model.paginate(queryOptions, paginateOptions);
+    const paginateAndSearch = this.paginateAndSearchFactory.create<
+      ProductStandardEntity,
+      DocumentPaginationProductStandardResponse
+    >(model);
 
-      if (!products || products.docs.length === 0) {
-        return rf({
-          code: 404,
-          is_error: false,
-          message: 'Products not found',
-          data: undefined,
-        });
-      }
-
-      return rf({
-        code: 200,
-        is_error: false,
-        message: 'Products successfully found',
-        data: {
-          pagination: {
-            current_page: products.page,
-            total_page: products.totalPages,
-            total_items: products.totalDocs,
-            limit: products.limit,
-            docs: products.docs,
-            canNextPage: products.hasNextPage,
-            canPrevPage: products.hasPrevPage,
-          },
-        },
-      });
-    } catch (error: any) {
-      return rf({
-        code: 500,
-        is_error: true,
-        message: `Error getting products: ${error.message}`,
-        data: undefined,
-      });
-    }
+    return paginateAndSearch.paginateAndSearch({
+      options: options,
+      filters: {
+        account_id,
+        inventory_id: { $in: inventories_id },
+      },
+      searchFields: [
+        { field: 'barcode', value: options.search },
+        { field: 'name', value: options.search },
+      ],
+      messages: {
+        notFound: 'Products not found',
+        found: 'Products successfully found',
+        error: 'Error getting products',
+      },
+    });
   }
 
   async deleteProductStandardsByEntity(
@@ -233,138 +202,54 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     folder_id: string,
     options: OptionsPaginationResponse,
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
-    const response_type = options.response_type || 'default';
-    const isSearch = Boolean(options.search);
-    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
-      responseFormatter(response_type, res);
+    const paginateAndSearch = this.paginateAndSearchFactory.create<
+      ProductStandardEntity,
+      DocumentPaginationProductStandardResponse
+    >(model);
 
-    const search: FilterQuery<ProductStandardEntity>[] = [
-      { description: { $regex: options.search, $options: 'i' } },
-      { category: { $regex: options.search, $options: 'i' } },
-      { barcode: { $regex: options.search, $options: 'i' } },
-      { status: { $regex: options.search, $options: 'i' } },
-      { name: { $regex: options.search, $options: 'i' } },
-      { mmid: { $regex: options.search, $options: 'i' } },
-    ];
-
-    const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
-      folder_id,
-      account_id,
-      ...(isSearch && { $or: search }),
-    };
-
-    const paginateOptions: PaginateOptions = {
-      page: options?.page ?? 1,
-      limit: options?.limit ?? 10,
-      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
-      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
-    };
-
-    try {
-      const products = await model.paginate(queryOptions, paginateOptions);
-
-      if (!products) {
-        return rf({
-          code: 404,
-          is_error: true,
-          message: 'Products Standard not founds',
-          data: undefined,
-        });
-      }
-
-      return rf({
-        code: 200,
-        is_error: false,
-        message: 'Products Standard successfully found',
-        data: {
-          pagination: {
-            current_page: products.page,
-            total_page: products.totalPages,
-            total_items: products.totalDocs,
-            limit: products.limit,
-            docs: products.docs,
-            canNextPage: products.hasNextPage,
-            canPrevPage: products.hasPrevPage,
-          },
-        },
-      });
-    } catch (error) {
-      return rf({
-        code: 500,
-        is_error: true,
-        message: 'Error getting products standard',
-        data: undefined,
-      });
-    }
+    return paginateAndSearch.paginateAndSearch({
+      options,
+      filters: { folder_id, account_id },
+      searchFields: [
+        { field: 'description', value: options.search },
+        { field: 'category', value: options.search },
+        { field: 'status', value: options.search },
+        { field: 'name', value: options.search },
+        { field: 'barcode', value: options.search },
+      ],
+      messages: {
+        notFound: 'Products not found',
+        found: 'Products successfully found',
+        error: 'Error getting products',
+      },
+    });
   }
   async getProductsStandardByInventoryID(
     account_id: string,
     inventory_id: string,
     options: OptionsPaginationResponse,
   ): Promise<ResponseDataPagination<DocumentPaginationProductStandardResponse>> {
-    const response_type = options.response_type || 'default';
-    const isSearch = Boolean(options.search);
-    const rf = (res: ResponseDataPagination<DocumentPaginationProductStandardResponse>) =>
-      responseFormatter(response_type, res);
+    const paginateAndSearch = this.paginateAndSearchFactory.create<
+      ProductStandardEntity,
+      DocumentPaginationProductStandardResponse
+    >(model);
 
-    const search: FilterQuery<ProductStandardEntity>[] = [
-      { description: { $regex: options.search, $options: 'i' } },
-      { category: { $regex: options.search, $options: 'i' } },
-      { barcode: { $regex: options.search, $options: 'i' } },
-      { status: { $regex: options.search, $options: 'i' } },
-      { name: { $regex: options.search, $options: 'i' } },
-      { mmid: { $regex: options.search, $options: 'i' } },
-    ];
-
-    const queryOptions: FilterQuery<ProductStandardEntity> | undefined = {
-      inventory_id,
-      account_id,
-      ...(isSearch && { $or: search }),
-    };
-
-    const paginateOptions: PaginateOptions = {
-      page: options?.page ?? 1,
-      limit: options?.limit ?? 10,
-      sort: options?.sort ? { [options.sort]: -1 } : { created_at: -1 },
-      select: Array.isArray(options?.select) ? [...options.select, '-_id'] : ['-_id'],
-    };
-
-    try {
-      const products = await model.paginate(queryOptions, paginateOptions);
-
-      if (!products) {
-        return rf({
-          code: 404,
-          is_error: true,
-          message: 'Products Standard not founds',
-          data: undefined,
-        });
-      }
-
-      return rf({
-        code: 200,
-        is_error: false,
-        message: 'Products Standard successfully found',
-        data: {
-          pagination: {
-            current_page: products.page,
-            total_page: products.totalPages,
-            total_items: products.totalDocs,
-            limit: products.limit,
-            docs: products.docs,
-            canNextPage: products.hasNextPage,
-            canPrevPage: products.hasPrevPage,
-          },
-        },
-      });
-    } catch (error) {
-      return rf({
-        code: 500,
-        is_error: true,
-        message: 'Error getting products standard',
-        data: undefined,
-      });
-    }
+    return paginateAndSearch.paginateAndSearch({
+      options,
+      filters: { inventory_id, account_id },
+      searchFields: [
+        { field: 'description', value: options.search },
+        { field: 'category', value: options.search },
+        { field: 'status', value: options.search },
+        { field: 'name', value: options.search },
+        { field: 'barcode', value: options.search },
+      ],
+      messages: {
+        notFound: 'Products not found',
+        found: 'Products successfully found',
+        error: 'Error getting products',
+      },
+    });
   }
   async createProductStandard(
     product: CreateProductStandardType,
