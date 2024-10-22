@@ -17,11 +17,13 @@ const {
   getProductsStandardByFolderID,
   getProductsStandardByInventoryID,
   updateProductStandard,
+  getProductsFromMultipleInventories,
 } = new Controllers(UseCases);
 
 ProductStandardRoute.post('/', schemaValidatorZod(ProductStandardSchema), createProductStandard);
-ProductStandardRoute.get('/:product_id', getProductStandardByID);
+ProductStandardRoute.get('/product/:product_id', getProductStandardByID);
 ProductStandardRoute.get('/folder/:folder_id', getProductsStandardByFolderID);
 ProductStandardRoute.get('/inventory/:inventory_id', getProductsStandardByInventoryID);
+ProductStandardRoute.get('/multipleInventories', getProductsFromMultipleInventories);
 ProductStandardRoute.put('/:product_id', updateProductStandard);
 ProductStandardRoute.delete('/:product_id', deleteProductStandard);
