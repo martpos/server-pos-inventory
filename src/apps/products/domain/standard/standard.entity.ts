@@ -41,7 +41,20 @@ export interface ProductStandardEntity {
   updated_at: Date;
 }
 
+export interface DecreaseQuantityProduct {
+  mmid: string;
+  decrease_quantity: number;
+}
+
 // Operations
+
+export interface DocumentDecreaseQuantityProductResponse {
+  acknowledged: boolean;
+  matched_count: number;
+  modified_count: number;
+  upserted_count: number;
+}
+
 export type ProductStandardCreateFields =
   | 'name'
   | 'description'

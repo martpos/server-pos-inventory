@@ -18,6 +18,7 @@ const {
   getProductsStandardByInventoryID,
   updateProductStandard,
   getProductsFromMultipleInventories,
+  decreaseQuantityProductStandards,
 } = new Controllers(UseCases);
 
 ProductStandardRoute.post('/', schemaValidatorZod(ProductStandardSchema), createProductStandard);
@@ -25,5 +26,6 @@ ProductStandardRoute.get('/product/:product_id', getProductStandardByID);
 ProductStandardRoute.get('/folder/:folder_id', getProductsStandardByFolderID);
 ProductStandardRoute.get('/inventory/:inventory_id', getProductsStandardByInventoryID);
 ProductStandardRoute.get('/multipleInventories', getProductsFromMultipleInventories);
-ProductStandardRoute.put('/:product_id', updateProductStandard);
+ProductStandardRoute.put('/product/:product_id', updateProductStandard);
+ProductStandardRoute.put('/decrease_product_quantity', decreaseQuantityProductStandards);
 ProductStandardRoute.delete('/:product_id', deleteProductStandard);

@@ -6,7 +6,9 @@ import {
 } from '../../../models';
 import {
   CreateProductStandardType,
+  DecreaseQuantityProduct,
   DeleteManyProductsResponse,
+  DocumentDecreaseQuantityProductResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
@@ -64,6 +66,14 @@ export class ProductStandardUseCases {
     options: OptionsDocumentResponse,
   ): Promise<ResponseDataDocument<DocumentProductStandardResponse>> => {
     return await this.repo.updateProductStandard(account_id, product_id, product, options);
+  };
+
+  public decreaseQuantityProductStandards = async (
+    account_id: string,
+    decrease_products: DecreaseQuantityProduct[],
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentDecreaseQuantityProductResponse>> => {
+    return await this.repo.decreaseQuantityProductStandards(account_id, decrease_products, options);
   };
 
   public deleteProductStandard = async (

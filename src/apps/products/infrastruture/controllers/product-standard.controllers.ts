@@ -109,6 +109,7 @@ export class ProductStandardControllers {
         .json({ message: 'Error al obtener productos estándar por inventario', error });
     }
   };
+
   public createProductStandard = async (req: Request, res: Response) => {
     const auth = req.auth;
     const translations = req.translations;
@@ -252,6 +253,25 @@ export class ProductStandardControllers {
       return res.status(data.code || 200).json(data);
     } catch (error) {
       return res.status(500).json({ message: 'Error al actualizar el producto estándar', error });
+    }
+  };
+
+  public decreaseQuantityProductStandards = async (req: Request, res: Response) => {
+    const auth = req.auth;
+    const translations = req.translations;
+    const lang = req.lang;
+    const query = req.query;
+    const { decrease_products } = req.body;
+    try {
+      const data = await this.use.decreaseQuantityProductStandards(auth.id, decrease_products, {
+        translations,
+        language: lang,
+        select: query.select ? String(query.select).split(',') : undefined,
+        response_type: query.response_type ? (String(query.response_type) as any) : undefined,
+      });
+      return res.status(data.code || 200).json(data);
+    } catch (error) {
+      return res.status(500).json({ message: 'Error decrease products', error });
     }
   };
 

@@ -11,7 +11,9 @@ import {
 import { addPercentage, responseFormatter } from '../../../../utilities';
 import {
   CreateProductStandardType,
+  DecreaseQuantityProduct,
   DeleteManyProductsResponse,
+  DocumentDecreaseQuantityProductResponse,
   DocumentPaginationProductStandardResponse,
   DocumentProductStandardResponse,
   EditProductStandard,
@@ -28,6 +30,75 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
     this.paginateAndSearchFactory = new PaginateAndSearchFactory();
   }
 
+  async decreaseQuantityProductStandards(
+    account_id: string,
+    decrease_products: DecreaseQuantityProduct[],
+    options: OptionsDocumentResponse,
+  ): Promise<ResponseDataDocument<DocumentDecreaseQuantityProductResponse>> {
+    if (!decrease_products.length) {
+      return {
+        code: 400,
+        is_error: true,
+        message: 'No products provided to decrease quantity',
+        data: undefined,
+      };
+    }
+
+    const response_type = options.response_type || 'default';
+    const rf = (res: ResponseDataDocument<DocumentDecreaseQuantityProductResponse>) =>
+      responseFormatter(response_type, res);
+
+    try {
+      const bulkOperations = await Promise.all(
+        decrease_products.map(async (product) => {
+          const currentProduct = await model
+            .findOne({ account_id, mmid: product.mmid })
+            .select(['mmid', 'available_quantity', '-_id']);
+          const newQuantity = Math.max(
+            (currentProduct?.available_quantity || 0) - product.decrease_quantity,
+            0,
+          );
+
+          return {
+            updateOne: {
+              filter: { account_id, mmid: product.mmid },
+              update: { $set: { available_quantity: newQuantity } },
+            },
+          };
+        }),
+      );
+
+      const productsDecreased = await model.bulkWrite(bulkOperations);
+
+      const allProperties = {
+        acknowledged: productsDecreased.ok === 1,
+        matched_count: productsDecreased.matchedCount,
+        modified_count: productsDecreased.modifiedCount,
+        upserted_count: productsDecreased.upsertedCount,
+      };
+
+      const dataProductsDecreaseResponse = options?.select
+        ? pickKeys(allProperties, options?.select as any)
+        : allProperties;
+
+      return rf({
+        code: 200,
+        is_error: false,
+        message: 'Product quantities decreased successfully',
+        data: {
+          document: dataProductsDecreaseResponse,
+        },
+      });
+    } catch (error) {
+      console.error('Error decreasing product quantities:', error);
+      return rf({
+        code: 500,
+        is_error: true,
+        message: 'Error decreasing product quantities',
+        data: undefined,
+      });
+    }
+  }
   async getProductsFromMultipleInventories(
     account_id: string,
     inventories_id: string[] | undefined,
@@ -64,7 +135,6 @@ export class ProductoStandardMongoRepository implements ProductStandardRepositor
       },
     });
   }
-
   async deleteProductStandardsByEntity(
     account_id: string,
     entity: 'folder' | 'inventory',
