@@ -32,7 +32,6 @@ export const ProductStandardSchema = z
       .nonnegative({ message: 'Additional fees must be a positive number.' }),
     folder_id: z.string().min(1, { message: 'The folder ID is required.' }),
     inventory_id: z.string().min(1, { message: 'The inventory ID is required.' }),
-    account_id: z.string().min(1, { message: 'The account ID is required.' }),
     description: z.string().nullable().optional(),
     temporary_discount: ProductStandardTemporaryDiscountSchema.nullable().optional(),
     category: z.string().nullable().optional(),
